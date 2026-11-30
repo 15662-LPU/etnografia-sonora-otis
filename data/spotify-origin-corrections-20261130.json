@@ -1,0 +1,369 @@
+{
+  "review_date": "2026-11-30",
+  "criterion": "Origen del programa o emisora; origen artístico en pistas musicales.",
+  "base_commit": "ca13011e82624e4fa162dedede7714fab84051dd",
+  "precision": "Referencias aproximadas de localidad; no coordenadas de estudio ni lugar de grabación.",
+  "changes": [
+    {
+      "id": 8,
+      "program": "Derecho en Contexto",
+      "spotify": "https://open.spotify.com/episode/5RFjW6Hk0cDqVgFVGx87k4",
+      "before": {
+        "location": "Chilpancingo, Guerrero",
+        "coords": [
+          -99.5004,
+          17.5517
+        ]
+      },
+      "after": {
+        "location": "Chihuahua, Chihuahua",
+        "coords": [
+          -106.07675,
+          28.63687
+        ],
+        "content_place": "Acapulco y Guerrero",
+        "location_review": {
+          "date": "2026-11-30",
+          "basis": "program_origin",
+          "precision": "locality",
+          "note": "Ubicación aproximada de la ciudad de origen del programa o emisora; no identifica el lugar de los testimonios ni un estudio exacto.",
+          "sources": [
+            {
+              "title": "Derecho en Contexto: Anulación del Plan B",
+              "url": "https://www.ivoox.com/anulacion-del-plan-b-audios-mp3_rf_111438064_1.html"
+            }
+          ],
+          "geocoding": {
+            "provider": "OpenStreetMap / Nominatim",
+            "query_url": "https://nominatim.openstreetmap.org/search?q=Chihuahua%2C+Chihuahua%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+            "osm_type": "node",
+            "osm_id": 273587922,
+            "display_name": "Chihuahua, Municipio de Chihuahua, Chihuahua, 31000, México"
+          }
+        }
+      }
+    },
+    {
+      "id": 9,
+      "program": "Delirio Arquitectonico",
+      "spotify": "https://open.spotify.com/episode/1TmNoMq7S1Q3IN9loTn1Z7",
+      "before": {
+        "location": "Col. Renacimiento, Acapulco, Guerrero",
+        "coords": [
+          -99.86,
+          16.89
+        ]
+      },
+      "after": {
+        "location": "Metepec, Estado de México",
+        "coords": [
+          -99.60548,
+          19.25227
+        ],
+        "content_place": "Acapulco, Guerrero",
+        "location_review": {
+          "date": "2026-11-30",
+          "basis": "producer_base",
+          "precision": "locality",
+          "note": "Ubicación aproximada de la localidad donde se establece el productor NM14; no identifica el estudio de este episodio.",
+          "sources": [
+            {
+              "title": "NM14: contacto en Metepec",
+              "url": "https://nm14.com/site/"
+            }
+          ],
+          "geocoding": {
+            "provider": "OpenStreetMap / Nominatim",
+            "query_url": "https://nominatim.openstreetmap.org/search?q=Metepec%2C+Estado+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+            "osm_type": "node",
+            "osm_id": 2141796682,
+            "display_name": "Metepec, Estado de México, 52140, México"
+          }
+        }
+      }
+    },
+    {
+      "id": 15,
+      "program": "Parmenas Radio",
+      "spotify": "https://open.spotify.com/episode/3N7vTNXpQ94uJGBj897qRn",
+      "before": {
+        "location": "Ciudad de Mexico",
+        "coords": [
+          -99.16,
+          19.44
+        ]
+      },
+      "after": {
+        "location": "Puebla, Puebla",
+        "coords": [
+          -98.19815,
+          19.0438
+        ],
+        "content_place": "Acapulco y Guerrero",
+        "location_review": {
+          "date": "2026-11-30",
+          "basis": "station_origin",
+          "precision": "locality",
+          "note": "Ubicación aproximada de la ciudad de origen del programa o emisora; no identifica el lugar de los testimonios ni un estudio exacto.",
+          "sources": [
+            {
+              "title": "Pármenas Radio: presentación y contacto",
+              "url": "https://parmenasradio.org/"
+            }
+          ],
+          "geocoding": {
+            "provider": "OpenStreetMap / Nominatim",
+            "query_url": "https://nominatim.openstreetmap.org/search?q=Puebla%2C+Puebla%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+            "osm_type": "node",
+            "osm_id": 245792117,
+            "display_name": "Puebla, Municipio de Puebla, Puebla, 72000, México"
+          }
+        }
+      }
+    },
+    {
+      "id": 26,
+      "program": "Los Donnys de Guerrero",
+      "spotify": "https://open.spotify.com/track/6orJCgkvZJbTcShb7So29C",
+      "before": {
+        "location": "Iguala, Guerrero",
+        "coords": [
+          -99.5397,
+          18.3456
+        ]
+      },
+      "after": {
+        "location": "Piedra Ancha, Ometepec, Guerrero",
+        "coords": [
+          -98.36167,
+          16.58778
+        ],
+        "content_place": "Acapulco y Guerrero",
+        "location_review": {
+          "date": "2026-11-30",
+          "basis": "artist_origin",
+          "precision": "locality",
+          "note": "Ubicación aproximada de la localidad de origen del artista; no identifica el estudio de grabación.",
+          "sources": [
+            {
+              "title": "AMS Records: biografía de Los Donnys de Guerrero",
+              "url": "https://amsrecords.com.mx/losdonysdeguerrero/"
+            }
+          ],
+          "geocoding": {
+            "provider": "OpenStreetMap / Nominatim",
+            "query_url": "https://nominatim.openstreetmap.org/search?q=Piedra+Ancha%2C+Ometepec%2C+Guerrero%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+            "osm_type": "node",
+            "osm_id": 849908994,
+            "display_name": "Piedra Ancha, Ometepec, Guerrero, México"
+          }
+        }
+      }
+    },
+    {
+      "id": 33,
+      "program": "Delirios Crónicos",
+      "spotify": "https://open.spotify.com/episode/4p0XBCS9vUS1hsmdtDXp47",
+      "before": {
+        "location": "Acapulco - Bahía",
+        "coords": [
+          -99.91,
+          16.85
+        ]
+      },
+      "after": {
+        "location": "Ciudad de México",
+        "coords": [
+          -99.13318,
+          19.43263
+        ],
+        "content_place": "Bahía de Acapulco, Guerrero",
+        "location_review": {
+          "date": "2026-11-30",
+          "basis": "station_origin",
+          "precision": "locality",
+          "note": "Ubicación aproximada de la ciudad de origen del programa o emisora; no identifica el lugar de los testimonios ni un estudio exacto.",
+          "sources": [
+            {
+              "title": "Ibero 90.9: Delirios Crónicos",
+              "url": "https://ibero909.fm/la-redaccion-dice/delirios-cronicos-busca-historias-para-su-tercera-temporada-podcast-ibero-909/"
+            },
+            {
+              "title": "Ibero 90.9: domicilio institucional",
+              "url": "https://ibero909.fm/legales/aviso-legal-y-de-privacidad/"
+            }
+          ],
+          "geocoding": {
+            "provider": "OpenStreetMap / Nominatim",
+            "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+            "osm_type": "relation",
+            "osm_id": 17483459,
+            "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+          }
+        }
+      }
+    },
+    {
+      "id": 46,
+      "program": "López-Dóriga",
+      "spotify": "https://open.spotify.com/episode/46UlLVd0GgZRD1Nn9TV2OW",
+      "before": {
+        "location": "Acapulco, Guerrero",
+        "coords": [
+          -99.87,
+          16.86
+        ]
+      },
+      "after": {
+        "location": "Ciudad de México",
+        "coords": [
+          -99.13318,
+          19.43263
+        ],
+        "content_place": "Acapulco, Guerrero",
+        "location_review": {
+          "date": "2026-11-30",
+          "basis": "station_origin",
+          "precision": "locality",
+          "note": "Ubicación aproximada de la ciudad de origen del programa o emisora; no identifica el lugar de los testimonios ni un estudio exacto.",
+          "sources": [
+            {
+              "title": "IEEM: noticiarios transmitidos desde Ciudad de México",
+              "url": "https://www.ieem.org.mx/consejo_general/cg/2023/AC_23/a115_23.pdf"
+            }
+          ],
+          "geocoding": {
+            "provider": "OpenStreetMap / Nominatim",
+            "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+            "osm_type": "relation",
+            "osm_id": 17483459,
+            "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+          }
+        }
+      }
+    },
+    {
+      "id": 55,
+      "program": "Chuy Diaz Y Su Estilo Huehueteco",
+      "spotify": "https://open.spotify.com/track/0eB5yOiVoW2Up9qWcbgaxe",
+      "before": {
+        "location": "Guerrero",
+        "coords": [
+          -99.9,
+          16.82
+        ]
+      },
+      "after": {
+        "location": "Huehuetán, Azoyú, Guerrero",
+        "coords": [
+          -98.56139,
+          16.63472
+        ],
+        "content_place": "Acapulco y Guerrero",
+        "location_review": {
+          "date": "2026-11-30",
+          "basis": "artist_origin",
+          "precision": "locality",
+          "note": "Ubicación aproximada de la localidad de origen del artista; no identifica el estudio de grabación.",
+          "sources": [
+            {
+              "title": "El Faro de la Costa Chica: identificación territorial de Chuy Díaz",
+              "url": "https://www.elfarodelacostachica.com.mx/2021/10/liberan-al-musico-chuy-diaz-detenido-por-la-upoeg/"
+            }
+          ],
+          "geocoding": {
+            "provider": "OpenStreetMap / Nominatim",
+            "query_url": "https://nominatim.openstreetmap.org/search?q=Huehuetan%2C+Guerrero%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+            "osm_type": "node",
+            "osm_id": 849911996,
+            "display_name": "Huehuetán, Azoyú, Guerrero, México"
+          }
+        }
+      }
+    },
+    {
+      "id": 57,
+      "program": "Chuy Diaz Y Su Estilo Huehueteco",
+      "spotify": "https://open.spotify.com/track/49uzfO7GknFf7AcO80xjiK",
+      "before": {
+        "location": "Guerrero",
+        "coords": [
+          -99.92,
+          16.84
+        ]
+      },
+      "after": {
+        "location": "Huehuetán, Azoyú, Guerrero",
+        "coords": [
+          -98.56139,
+          16.63472
+        ],
+        "content_place": "Acapulco y Guerrero",
+        "location_review": {
+          "date": "2026-11-30",
+          "basis": "artist_origin",
+          "precision": "locality",
+          "note": "Ubicación aproximada de la localidad de origen del artista; no identifica el estudio de grabación.",
+          "sources": [
+            {
+              "title": "El Faro de la Costa Chica: identificación territorial de Chuy Díaz",
+              "url": "https://www.elfarodelacostachica.com.mx/2021/10/liberan-al-musico-chuy-diaz-detenido-por-la-upoeg/"
+            }
+          ],
+          "geocoding": {
+            "provider": "OpenStreetMap / Nominatim",
+            "query_url": "https://nominatim.openstreetmap.org/search?q=Huehuetan%2C+Guerrero%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+            "osm_type": "node",
+            "osm_id": 849911996,
+            "display_name": "Huehuetán, Azoyú, Guerrero, México"
+          }
+        }
+      }
+    }
+  ],
+  "deferred_ids": [
+    1,
+    2,
+    5,
+    7,
+    10,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    22,
+    24,
+    25,
+    27,
+    30,
+    32,
+    34,
+    35,
+    36,
+    37,
+    40,
+    41,
+    42,
+    44,
+    45,
+    49,
+    51,
+    52,
+    53,
+    54,
+    56,
+    58,
+    59,
+    60,
+    61
+  ],
+  "unchanged_existing_corrections": [
+    38,
+    47,
+    48
+  ]
+}

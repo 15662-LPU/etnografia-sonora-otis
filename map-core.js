@@ -75,14 +75,16 @@ var SOUND_POINTS = [
   {
     id: 9,
     title: 'Testimonio: Casa AFECTADA por el huracan Otis',
-    location: 'Col. Renacimiento, Acapulco, Guerrero',
+    location: "Metepec, Estado de México",
     category: 'trabajo',
     description: 'Recorrido testimonial por una vivienda popular en la Colonia Renacimiento, una de las zonas mas damnificadas. Producido por Delirio Arquitectonico, documenta el dano estructural y la perdida habitacional.',
     recorder: 'Delirio Arquitectonico',
     date: 'Nov 2023',
     duration: '12:38',
     tags: ['vivienda', 'perdida habitacional', 'dano estructural', 'Renacimiento'],
-    coords: [-99.8600, 16.8900],
+    coords: [-99.60548, 19.25227],
+    content_place: "Acapulco, Guerrero",
+    location_review: {"date": "2026-11-30", "basis": "producer_base", "precision": "locality", "note": "Ubicación aproximada de la localidad donde se establece el productor NM14; no identifica el estudio de este episodio.", "sources": [{"title": "NM14: contacto en Metepec", "url": "https://nm14.com/site/"}], "geocoding": {"provider": "OpenStreetMap / Nominatim", "query_url": "https://nominatim.openstreetmap.org/search?q=Metepec%2C+Estado+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1", "osm_type": "node", "osm_id": 2141796682, "display_name": "Metepec, Estado de México, 52140, México"}},
     spotify: 'https://open.spotify.com/episode/1TmNoMq7S1Q3IN9loTn1Z7',
   },
   {
@@ -164,14 +166,16 @@ var SOUND_POINTS = [
   {
     id: 8,
     title: 'Huracan Otis â€” Derecho en Contexto',
-    location: 'Chilpancingo, Guerrero',
+    location: "Chihuahua, Chihuahua",
     category: 'urbano',
     description: 'Episodio del podcast juridico Derecho en Contexto que analiza el marco legal de la respuesta al desastre, los derechos de los afectados y las obligaciones del Estado mexicano ante la catastrofe.',
     recorder: 'Derecho en Contexto',
     date: 'Nov 2023',
     duration: '49:23',
     tags: ['derecho', 'institucional', 'Guerrero', 'afectados'],
-    coords: [-99.5004, 17.5517],
+    coords: [-106.07675, 28.63687],
+    content_place: "Acapulco y Guerrero",
+    location_review: {"date": "2026-11-30", "basis": "program_origin", "precision": "locality", "note": "Ubicación aproximada de la ciudad de origen del programa o emisora; no identifica el lugar de los testimonios ni un estudio exacto.", "sources": [{"title": "Derecho en Contexto: Anulación del Plan B", "url": "https://www.ivoox.com/anulacion-del-plan-b-audios-mp3_rf_111438064_1.html"}], "geocoding": {"provider": "OpenStreetMap / Nominatim", "query_url": "https://nominatim.openstreetmap.org/search?q=Chihuahua%2C+Chihuahua%2C+Mexico&format=jsonv2&limit=3&addressdetails=1", "osm_type": "node", "osm_id": 273587922, "display_name": "Chihuahua, Municipio de Chihuahua, Chihuahua, 31000, México"}},
     spotify: 'https://open.spotify.com/episode/5RFjW6Hk0cDqVgFVGx87k4',
   },
   {
@@ -212,14 +216,16 @@ var SOUND_POINTS = [
   {
     id: 26,
     title: 'El Corrido del Huracan Otis',
-    location: 'Iguala, Guerrero',
+    location: "Piedra Ancha, Ometepec, Guerrero",
     category: 'cultural',
     description: 'Corrido popular de Los Donnys de Guerrero que narra la noche del huracan, el miedo de la gente y la destruccion de Acapulco al ritmo de la musica de banda guerrerense. Narrativa popular del desastre.',
     recorder: 'Los Donnys de Guerrero',
     date: 'Nov 2023',
     duration: '4:15',
     tags: ['corrido', 'musica popular', 'Guerrero', 'narrativa popular'],
-    coords: [-99.5397, 18.3456],
+    coords: [-98.36167, 16.58778],
+    content_place: "Acapulco y Guerrero",
+    location_review: {"date": "2026-11-30", "basis": "artist_origin", "precision": "locality", "note": "Ubicación aproximada de la localidad de origen del artista; no identifica el estudio de grabación.", "sources": [{"title": "AMS Records: biografía de Los Donnys de Guerrero", "url": "https://amsrecords.com.mx/losdonysdeguerrero/"}], "geocoding": {"provider": "OpenStreetMap / Nominatim", "query_url": "https://nominatim.openstreetmap.org/search?q=Piedra+Ancha%2C+Ometepec%2C+Guerrero%2C+Mexico&format=jsonv2&limit=3&addressdetails=1", "osm_type": "node", "osm_id": 849908994, "display_name": "Piedra Ancha, Ometepec, Guerrero, México"}},
     spotify: 'https://open.spotify.com/track/6orJCgkvZJbTcShb7So29C',
   },
 
@@ -327,14 +333,16 @@ var SOUND_POINTS = [
   {
     id: 15,
     title: 'Las lecciones que nos dejo el huracan Otis en materia de riesgos asegurados',
-    location: 'Ciudad de Mexico',
+    location: "Puebla, Puebla",
     category: 'trabajo',
     description: 'Analisis de Parmenas Radio sobre el mercado de seguros y las lecciones del huracan Otis: cobertura insuficiente en zonas costeras, riesgos no asegurados y el futuro de la proteccion financiera ante desastres.',
     recorder: 'Parmenas Radio',
     date: 'Dic 2023',
     duration: '27:48',
     tags: ['seguros', 'riesgo', 'aprendizajes', 'finanzas'],
-    coords: [-99.1600, 19.4400],
+    coords: [-98.19815, 19.0438],
+    content_place: "Acapulco y Guerrero",
+    location_review: {"date": "2026-11-30", "basis": "station_origin", "precision": "locality", "note": "Ubicación aproximada de la ciudad de origen del programa o emisora; no identifica el lugar de los testimonios ni un estudio exacto.", "sources": [{"title": "Pármenas Radio: presentación y contacto", "url": "https://parmenasradio.org/"}], "geocoding": {"provider": "OpenStreetMap / Nominatim", "query_url": "https://nominatim.openstreetmap.org/search?q=Puebla%2C+Puebla%2C+Mexico&format=jsonv2&limit=3&addressdetails=1", "osm_type": "node", "osm_id": 245792117, "display_name": "Puebla, Municipio de Puebla, Puebla, 72000, México"}},
     spotify: 'https://open.spotify.com/episode/3N7vTNXpQ94uJGBj897qRn',
   },
   {
@@ -499,14 +507,16 @@ var SOUND_POINTS = [
   {
     id: 33,
     title: 'La noche que Acapulco murió',
-    location: 'Acapulco - Bahía',
+    location: "Ciudad de México",
     category: 'ritual',
     description: 'Testimonio del marinero Ulises, quien naufragó durante el huracán Otis. Relato de supervivencia en el mar durante la noche del impacto del ciclón categoría 5.',
     recorder: 'Delirios Crónicos',
     date: 'Abr 21, 2024',
     duration: '49 min',
     tags: ['testimonio', 'marinero', 'náufrago', 'bahía', 'Otis'],
-    coords: [-99.91, 16.85],
+    coords: [-99.13318, 19.43263],
+    content_place: "Bahía de Acapulco, Guerrero",
+    location_review: {"date": "2026-11-30", "basis": "station_origin", "precision": "locality", "note": "Ubicación aproximada de la ciudad de origen del programa o emisora; no identifica el lugar de los testimonios ni un estudio exacto.", "sources": [{"title": "Ibero 90.9: Delirios Crónicos", "url": "https://ibero909.fm/la-redaccion-dice/delirios-cronicos-busca-historias-para-su-tercera-temporada-podcast-ibero-909/"}, {"title": "Ibero 90.9: domicilio institucional", "url": "https://ibero909.fm/legales/aviso-legal-y-de-privacidad/"}], "geocoding": {"provider": "OpenStreetMap / Nominatim", "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1", "osm_type": "relation", "osm_id": 17483459, "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"}},
     spotify: 'https://open.spotify.com/episode/4p0XBCS9vUS1hsmdtDXp47',
   },
   {
@@ -668,14 +678,16 @@ var SOUND_POINTS = [
   {
     id: 46,
     title: 'Acapulco devastado e incomunicado por huracán \'Otis\' | Miércoles 25 de Octubre de 2023',
-    location: 'Acapulco, Guerrero',
+    location: "Ciudad de México",
     category: 'urbano',
     description: 'Edición especial de López-Dóriga: el huracán Otis tocó tierra con vientos de más de 220 km/h. La costa quedó sin comunicación e internet. Récord de intensificación en menos de 10 horas.',
     recorder: 'López-Dóriga',
     date: 'Oct 25, 2023',
     duration: '1 hr 28 min',
     tags: ['noticias', 'impacto', 'Acapulco', 'SMN', 'Otis'],
-    coords: [-99.87, 16.86],
+    coords: [-99.13318, 19.43263],
+    content_place: "Acapulco, Guerrero",
+    location_review: {"date": "2026-11-30", "basis": "station_origin", "precision": "locality", "note": "Ubicación aproximada de la ciudad de origen del programa o emisora; no identifica el lugar de los testimonios ni un estudio exacto.", "sources": [{"title": "IEEM: noticiarios transmitidos desde Ciudad de México", "url": "https://www.ieem.org.mx/consejo_general/cg/2023/AC_23/a115_23.pdf"}], "geocoding": {"provider": "OpenStreetMap / Nominatim", "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1", "osm_type": "relation", "osm_id": 17483459, "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"}},
     spotify: 'https://open.spotify.com/episode/46UlLVd0GgZRD1Nn9TV2OW',
   },
   {
@@ -785,14 +797,16 @@ var SOUND_POINTS = [
   {
     id: 55,
     title: 'El Huracán Otis (Chuy Diaz)',
-    location: 'Guerrero',
+    location: "Huehuetán, Azoyú, Guerrero",
     category: 'cultural',
     description: 'Corrido interpretado por Chuy Diaz Y Su Estilo Huehueteco sobre el huracán Otis, publicado en 2023 desde la perspectiva de la música tradicional de Guerrero.',
     recorder: 'Chuy Diaz Y Su Estilo Huehueteco',
     date: '2023',
     duration: '4:08',
     tags: ['corrido', 'música', 'Guerrero', 'huapango', 'Otis'],
-    coords: [-99.90, 16.82],
+    coords: [-98.56139, 16.63472],
+    content_place: "Acapulco y Guerrero",
+    location_review: {"date": "2026-11-30", "basis": "artist_origin", "precision": "locality", "note": "Ubicación aproximada de la localidad de origen del artista; no identifica el estudio de grabación.", "sources": [{"title": "El Faro de la Costa Chica: identificación territorial de Chuy Díaz", "url": "https://www.elfarodelacostachica.com.mx/2021/10/liberan-al-musico-chuy-diaz-detenido-por-la-upoeg/"}], "geocoding": {"provider": "OpenStreetMap / Nominatim", "query_url": "https://nominatim.openstreetmap.org/search?q=Huehuetan%2C+Guerrero%2C+Mexico&format=jsonv2&limit=3&addressdetails=1", "osm_type": "node", "osm_id": 849911996, "display_name": "Huehuetán, Azoyú, Guerrero, México"}},
     spotify: 'https://open.spotify.com/track/0eB5yOiVoW2Up9qWcbgaxe',
   },
   {
@@ -811,14 +825,16 @@ var SOUND_POINTS = [
   {
     id: 57,
     title: 'Corrido del Huracan Otis / Laurita Garza / Aquilino Petatan',
-    location: 'Guerrero',
+    location: "Huehuetán, Azoyú, Guerrero",
     category: 'cultural',
     description: 'Corrido en vivo de Chuy Diaz Y Su Estilo Huehueteco con los temas "Corrido del Huracan Otis", "Laurita Garza" y "Aquilino Petatan". Música regional guerrerense.',
     recorder: 'Chuy Diaz Y Su Estilo Huehueteco',
     date: '2025',
     duration: '7:58',
     tags: ['corrido', 'música en vivo', 'Guerrero', 'regional', 'Otis'],
-    coords: [-99.92, 16.84],
+    coords: [-98.56139, 16.63472],
+    content_place: "Acapulco y Guerrero",
+    location_review: {"date": "2026-11-30", "basis": "artist_origin", "precision": "locality", "note": "Ubicación aproximada de la localidad de origen del artista; no identifica el estudio de grabación.", "sources": [{"title": "El Faro de la Costa Chica: identificación territorial de Chuy Díaz", "url": "https://www.elfarodelacostachica.com.mx/2021/10/liberan-al-musico-chuy-diaz-detenido-por-la-upoeg/"}], "geocoding": {"provider": "OpenStreetMap / Nominatim", "query_url": "https://nominatim.openstreetmap.org/search?q=Huehuetan%2C+Guerrero%2C+Mexico&format=jsonv2&limit=3&addressdetails=1", "osm_type": "node", "osm_id": 849911996, "display_name": "Huehuetán, Azoyú, Guerrero, México"}},
     spotify: 'https://open.spotify.com/track/49uzfO7GknFf7AcO80xjiK',
   },
   {
@@ -2954,6 +2970,28 @@ function getSourceType(p) {
   return { label: 'Documental', color: '#8b949e', icon: '🎧' };
 }
 
+function soundLocationDetailsHTML(p) {
+  if (!p.location_review) return '';
+  function escapeText(value) {
+    return String(value || '').replace(/[&<>"']/g, function(c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  var review = p.location_review;
+  var label = review.basis === 'artist_origin' ? 'Origen del artista' :
+    (review.basis === 'producer_base' ? 'Sede del productor' : 'Origen del programa o emisora');
+  var links = (review.sources || []).filter(function(s) {
+    return /^https:\/\//i.test(s.url || '');
+  }).map(function(s) {
+    return '<a href="' + escapeText(s.url) + '" target="_blank" rel="noopener noreferrer" style="color:#79b8ff">' + escapeText(s.title) + '</a>';
+  }).join(' · ');
+  return '<div class="sound-location-details" style="font-size:.875rem;line-height:1.5;color:#b5c0ce;margin:8px 0">' +
+    '<div><strong>' + label + ':</strong> ' + escapeText(p.location) + '</div>' +
+    '<div><strong>Lugar narrado:</strong> ' + escapeText(p.content_place) + '</div>' +
+    '<div>' + escapeText(review.note) + '</div>' +
+    (links ? '<div>Fuentes: ' + links + '</div>' : '') + '</div>';
+}
+
 function buildPopupHTML(p) {
   var cat = CATEGORIES[p.category] || { color: '#8b949e', label: 'Otro', emoji: '' };
   var srcType = getSourceType(p);
@@ -3075,6 +3113,7 @@ function buildPopupHTML(p) {
       (mins !== null ? '<span>⏱ ' + (Math.round(mins)) + ' min</span>' : '') +
     '</div>' +
     '<div style="border-top:1px solid #21262d;padding-top:8px;margin-bottom:8px">' +
+      soundLocationDetailsHTML(p) +
       '<div class="popup-desc">' + p.description + '</div>' +
     '</div>' +
     durBar +
@@ -3160,6 +3199,7 @@ function buildMobileSheetHTML(p) {
     '</div>' +
     '<h2 class="mobile-sheet-title">' + p.title + '</h2>' +
     '<div class="mobile-sheet-location">' + p.location + '</div>' +
+    soundLocationDetailsHTML(p) +
     player +
     listenButton +
     '<p class="mobile-sheet-desc">' + p.description + '</p>' +
@@ -3204,7 +3244,9 @@ document.getElementById('btn-export').addEventListener('click', function() {
           category: p.category, recorder: p.recorder,
           date: p.date, duration: p.duration,
           description: p.description, tags: p.tags.join(', '),
-          spotify: p.spotify || ''
+          spotify: p.spotify || '',
+          content_place: p.content_place || '',
+          location_review: p.location_review || null
         }
       };
     })

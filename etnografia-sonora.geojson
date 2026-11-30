@@ -124,11 +124,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-99.5004, 17.5517] },
+      "geometry": { "type": "Point", "coordinates": [-106.07675, 28.63687] },
       "properties": {
         "id": 8, "no_lista": 8,
         "title": "Huracan Otis — Derecho en Contexto",
-        "location": "Chilpancingo, Guerrero",
+        "location": "Chihuahua, Chihuahua",
+        "content_place": "Acapulco y Guerrero",
+        "location_review": {"date": "2026-11-30", "basis": "program_origin", "precision": "locality", "note": "Ubicación aproximada de la ciudad de origen del programa o emisora; no identifica el lugar de los testimonios ni un estudio exacto.", "sources": [{"title": "Derecho en Contexto: Anulación del Plan B", "url": "https://www.ivoox.com/anulacion-del-plan-b-audios-mp3_rf_111438064_1.html"}], "geocoding": {"provider": "OpenStreetMap / Nominatim", "query_url": "https://nominatim.openstreetmap.org/search?q=Chihuahua%2C+Chihuahua%2C+Mexico&format=jsonv2&limit=3&addressdetails=1", "osm_type": "node", "osm_id": 273587922, "display_name": "Chihuahua, Municipio de Chihuahua, Chihuahua, 31000, México"}},
         "category": "urbano",
         "tipo_audio": "Podcast juridico-social",
         "categoria_preliminar": "Lectura institucional",
@@ -141,11 +143,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-99.8600, 16.8900] },
+      "geometry": { "type": "Point", "coordinates": [-99.60548, 19.25227] },
       "properties": {
         "id": 9, "no_lista": 9,
         "title": "Testimonio: Casa AFECTADA por el huracan Otis",
-        "location": "Col. Renacimiento, Acapulco, Guerrero",
+        "location": "Metepec, Estado de México",
+        "content_place": "Acapulco, Guerrero",
+        "location_review": {"date": "2026-11-30", "basis": "producer_base", "precision": "locality", "note": "Ubicación aproximada de la localidad donde se establece el productor NM14; no identifica el estudio de este episodio.", "sources": [{"title": "NM14: contacto en Metepec", "url": "https://nm14.com/site/"}], "geocoding": {"provider": "OpenStreetMap / Nominatim", "query_url": "https://nominatim.openstreetmap.org/search?q=Metepec%2C+Estado+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1", "osm_type": "node", "osm_id": 2141796682, "display_name": "Metepec, Estado de México, 52140, México"}},
         "category": "trabajo",
         "tipo_audio": "Testimonio ciudadano",
         "categoria_preliminar": "Perdida habitacional",
@@ -243,11 +247,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-99.1600, 19.4400] },
+      "geometry": { "type": "Point", "coordinates": [-98.19815, 19.0438] },
       "properties": {
         "id": 15, "no_lista": 15,
         "title": "Las lecciones que nos dejo el huracan Otis en materia de riesgos asegurados",
-        "location": "Ciudad de Mexico",
+        "location": "Puebla, Puebla",
+        "content_place": "Acapulco y Guerrero",
+        "location_review": {"date": "2026-11-30", "basis": "station_origin", "precision": "locality", "note": "Ubicación aproximada de la ciudad de origen del programa o emisora; no identifica el lugar de los testimonios ni un estudio exacto.", "sources": [{"title": "Pármenas Radio: presentación y contacto", "url": "https://parmenasradio.org/"}], "geocoding": {"provider": "OpenStreetMap / Nominatim", "query_url": "https://nominatim.openstreetmap.org/search?q=Puebla%2C+Puebla%2C+Mexico&format=jsonv2&limit=3&addressdetails=1", "osm_type": "node", "osm_id": 245792117, "display_name": "Puebla, Municipio de Puebla, Puebla, 72000, México"}},
         "category": "trabajo",
         "tipo_audio": "Radio reflexiva",
         "categoria_preliminar": "Aprendizajes",
@@ -430,11 +436,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [-99.5397, 18.3456] },
+      "geometry": { "type": "Point", "coordinates": [-98.36167, 16.58778] },
       "properties": {
         "id": 26, "no_lista": 26,
         "title": "El Corrido del Huracan Otis",
-        "location": "Iguala, Guerrero",
+        "location": "Piedra Ancha, Ometepec, Guerrero",
+        "content_place": "Acapulco y Guerrero",
+        "location_review": {"date": "2026-11-30", "basis": "artist_origin", "precision": "locality", "note": "Ubicación aproximada de la localidad de origen del artista; no identifica el estudio de grabación.", "sources": [{"title": "AMS Records: biografía de Los Donnys de Guerrero", "url": "https://amsrecords.com.mx/losdonysdeguerrero/"}], "geocoding": {"provider": "OpenStreetMap / Nominatim", "query_url": "https://nominatim.openstreetmap.org/search?q=Piedra+Ancha%2C+Ometepec%2C+Guerrero%2C+Mexico&format=jsonv2&limit=3&addressdetails=1", "osm_type": "node", "osm_id": 849908994, "display_name": "Piedra Ancha, Ometepec, Guerrero, México"}},
         "category": "cultural",
         "tipo_audio": "Corrido popular",
         "categoria_preliminar": "Narrativa popular",

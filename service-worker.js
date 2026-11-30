@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'punto-cero-';
-const CACHE_NAME = 'punto-cero-shell-v12';
+const CACHE_NAME = 'punto-cero-shell-v13-spotify-origin';
 const SHELL_ASSETS = [
   './',
   './index.html'
