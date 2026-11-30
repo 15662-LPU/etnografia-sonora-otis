@@ -10,15 +10,9 @@ var STYLES = {
   positron:'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
 };
 
-/* CATEGORIAS */
-var CATEGORIES = {
-  urbano:   { label: 'Urbano',   color: '#58a6ff', emoji: 'Ciudad' },
-  natural:  { label: 'Natural',  color: '#3fb950', emoji: 'Natura' },
-  cultural: { label: 'Cultural', color: '#d2a8ff', emoji: 'Arte'   },
-  ritual:   { label: 'Ritual',   color: '#ff7b72', emoji: 'Ritual' },
-  trabajo:  { label: 'Trabajo',  color: '#ffa657', emoji: 'Oficio' },
-  mercado:  { label: 'Mercado',  color: '#f2cc60', emoji: 'Mercado'},
-};
+/* Colores de procedencia documentada; no representan categorías analíticas. */
+var MEDIA_POINT_COLOR = '#58a6ff';
+var CITIZEN_POINT_COLOR = '#a66a3f';
 
 /* =================================================================
    PAISAJES SONOROS — Mexico
@@ -2859,7 +2853,6 @@ function approvedRowToPoint(row) {
     id: 'supabase-' + row.id,
     title: row.public_name_or_alias ? 'Historia de ' + row.public_name_or_alias : 'Historia comunitaria',
     location: label,
-    category: 'cultural',
     description: row.description || 'Testimonio comunitario aprobado por el equipo de Punto Cero.',
     recorder: row.public_name_or_alias || 'Testimonio comunitario',
     date: row.interview_date || 'Fecha no registrada',
@@ -3004,20 +2997,6 @@ function updateStats(pts) {
   document.getElementById('sp-avg').textContent = mins.length ? fmtMinutes(totalMin / mins.length) : '—';
   document.getElementById('sp-spotify').textContent = pts.filter(function(p) { return !!p.spotify; }).length;
 
-  /* Por categoría */
-  var catCounts = {};
-  pts.forEach(function(p) { catCounts[p.category] = (catCounts[p.category] || 0) + 1; });
-  var maxCat = Math.max.apply(null, Object.values(catCounts).concat([1]));
-  var catsEl = document.getElementById('sp-cats');
-  catsEl.innerHTML = Object.keys(catCounts).sort(function(a, b) { return catCounts[b] - catCounts[a]; }).map(function(cat) {
-    var c = CATEGORIES[cat] || { color: '#8b949e', label: cat };
-    var pct = Math.round((catCounts[cat] / maxCat) * 100);
-    return '<div class="stat-bar-wrap">' +
-      '<div class="stat-bar-label"><span>' + c.label + '</span><span>' + catCounts[cat] + '</span></div>' +
-      '<div class="stat-bar-bg"><div class="stat-bar-fill" style="width:' + pct + '%;background:' + c.color + '"></div></div>' +
-    '</div>';
-  }).join('');
-
   /* Por zona geográfica */
   var zones = { 'Acapulco / Guerrero': 0, 'Ciudad de México': 0, 'Otro': 0 };
   pts.forEach(function(p) {
@@ -3138,7 +3117,6 @@ document.getElementById('stats-toggle').addEventListener('click', function() {
 /* =================================================================
    ESTADO GLOBAL
 ================================================================= */
-var activeCategory = 'all';
 var activeImportance = 'all';  /* Filtro de importancia: 'all' o 'clave' */
 var activePeriod = 'all';      /* Filtro de período temporal */
 var routeMode = false;
@@ -3168,9 +3146,6 @@ function syncMobileControls() {
   document.querySelectorAll('#mobile-type-filters .mobile-chip').forEach(function(btn) {
     btn.classList.toggle('active', btn.dataset.type === mobileContentType);
   });
-  document.querySelectorAll('#mobile-category-filters .mobile-chip').forEach(function(btn) {
-    btn.classList.toggle('active', btn.dataset.cat === activeCategory);
-  });
   document.querySelectorAll('#mobile-period-filters .mobile-chip').forEach(function(btn) {
     btn.classList.toggle('active', btn.dataset.period === activePeriod);
   });
@@ -3188,13 +3163,17 @@ function getSourceTypeKey(p) {
   return 'archive';
 }
 
+function getNarrativePointColor(p) {
+  return getSourceTypeKey(p) === 'citizen_submission' ? CITIZEN_POINT_COLOR : MEDIA_POINT_COLOR;
+}
+
 function getOriginInfo(p) {
   if (getSourceTypeKey(p) === 'citizen_submission') {
     return {
       key: 'citizen_submission',
       label: 'Participación ciudadana',
       shortLabel: 'Ciudadano',
-      color: '#f0883e',
+      color: CITIZEN_POINT_COLOR,
       dotClass: 'citizen'
     };
   }
@@ -3202,7 +3181,7 @@ function getOriginInfo(p) {
     key: 'archive',
     label: 'Archivo sonoro',
     shortLabel: 'Archivo',
-    color: '#58a6ff',
+    color: MEDIA_POINT_COLOR,
     dotClass: 'archive'
   };
 }
@@ -3349,7 +3328,6 @@ function pointsToGeoJSON(pts) {
   return {
     type: 'FeatureCollection',
     features: pts.map(function(p) {
-      var cat = CATEGORIES[p.category] || { color: '#8b949e' };
       var sourceType = getSourceTypeKey(p);
       var audioType = sourceType === 'citizen_submission' ? 'community' : (p.spotify ? 'spotify' : (p.audio ? 'file' : 'none'));
       return {
@@ -3357,8 +3335,7 @@ function pointsToGeoJSON(pts) {
         geometry: { type: 'Point', coordinates: p.coords },
         properties: {
           id: p.id,
-          color: cat.color,
-          category: p.category,
+          color: getNarrativePointColor(p),
           source: p.source || 'static',
           source_type: sourceType,
           origin: p.origin || (sourceType === 'citizen_submission' ? 'participacion_ciudadana' : 'archivo_sonoro'),
@@ -3395,20 +3372,6 @@ map.addControl(new maplibregl.FullscreenControl(), 'top-left');
    FILTROS
 ================================================================= */
 var filtersEl = document.getElementById('filters');
-var usedCats = [];
-SOUND_POINTS.forEach(function(p) {
-  if (usedCats.indexOf(p.category) === -1) usedCats.push(p.category);
-});
-usedCats.forEach(function(cat) {
-  if (!CATEGORIES[cat]) return;
-  var c = CATEGORIES[cat];
-  var btn = document.createElement('button');
-  btn.className = 'filter-btn';
-  btn.dataset.cat = cat;
-  btn.textContent = c.label;
-  btn.style.cssText = 'background:' + c.color + '22;color:' + c.color + ';border-color:' + c.color + '44';
-  filtersEl.appendChild(btn);
-});
 filtersEl.addEventListener('click', function(e) {
   var btn = e.target.closest('.filter-btn');
   if (!btn) return;
@@ -3427,11 +3390,14 @@ filtersEl.addEventListener('click', function(e) {
     return;
   }
 
-  activeCategory = btn.dataset.cat;
-  document.querySelectorAll('.filter-btn[data-cat]').forEach(function(b) { b.classList.remove('active'); });
+  if (btn.id !== 'all-points') return;
+  document.querySelectorAll('#all-points').forEach(function(b) { b.classList.remove('active'); });
   btn.classList.add('active');
   /* Al volver a "Todos", resetear también importancia y período */
-  if (activeCategory === 'all') {
+  if (btn.id === 'all-points') {
+    routeMode = false;
+    document.getElementById('route-toggle').classList.remove('active');
+    hideRoutePath();
     activeImportance = 'all';
     activePeriod = 'all';
     document.getElementById('importance-toggle').classList.remove('active');
@@ -3444,7 +3410,7 @@ filtersEl.addEventListener('click', function(e) {
     document.getElementById('timeline-track').querySelectorAll('.tl-dot').forEach(function(d) { d.classList.remove('active'); });
   }
   applyFilter();
-  if (activeCategory === 'all') {
+  if (btn.id === 'all-points') {
     var pts = getFilteredPoints();
     if (pts.length) {
       var bounds = new maplibregl.LngLatBounds(pts[0].coords, pts[0].coords);
@@ -3452,15 +3418,6 @@ filtersEl.addEventListener('click', function(e) {
       map.fitBounds(bounds, { padding: 60, maxZoom: 10, duration: 1200 });
     }
   }
-});
-
-/* =================================================================
-   LEYENDA
-================================================================= */
-var legendEl = document.getElementById('legend-items');
-usedCats.forEach(function(cat) {
-  var c = CATEGORIES[cat];
-  legendEl.innerHTML += '<div class="legend-item"><div class="legend-dot" style="background:' + c.color + ';box-shadow:0 0 5px ' + c.color + '"></div>' + c.label + '</div>';
 });
 
 /* =================================================================
@@ -3486,11 +3443,9 @@ searchClear.addEventListener('click', function() {
    MOBILE NAV — bottom sheet, filtros táctiles y búsqueda
 ================================================================= */
 (function () {
-  var mobSel = document.getElementById('mob-cat-sel');
   var mobInp = document.getElementById('mob-search-inp');
   var filterBtn = document.getElementById('mobile-filters-btn');
   var listBtn = document.getElementById('mobile-list-btn');
-  var catWrap = document.getElementById('mobile-category-filters');
   var periodWrap = document.getElementById('mobile-period-filters');
   var typeWrap = document.getElementById('mobile-type-filters');
   var exploreWrap = document.getElementById('mobile-explore-filters');
@@ -3504,31 +3459,6 @@ searchClear.addEventListener('click', function() {
     pts.forEach(function (p) { bounds.extend(p.coords); });
     map.fitBounds(bounds, { padding: 60, maxZoom: 10, duration: 900 });
   }
-
-  Object.keys(CATEGORIES).forEach(function (key) {
-    var opt = document.createElement('option');
-    opt.value = key;
-    opt.textContent = CATEGORIES[key].label;
-    mobSel.appendChild(opt);
-  });
-
-  var allCat = document.createElement('button');
-  allCat.type = 'button';
-  allCat.className = 'mobile-chip active';
-  allCat.dataset.cat = 'all';
-  allCat.textContent = 'Todas';
-  catWrap.appendChild(allCat);
-
-  usedCats.forEach(function(cat) {
-    var c = CATEGORIES[cat];
-    if (!c) return;
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'mobile-chip';
-    btn.dataset.cat = cat;
-    btn.textContent = c.label;
-    catWrap.appendChild(btn);
-  });
 
   var allPeriod = document.createElement('button');
   allPeriod.type = 'button';
@@ -3555,12 +3485,6 @@ searchClear.addEventListener('click', function() {
     syncMobileControls();
   });
 
-  mobSel.addEventListener('change', function () {
-    activeCategory = this.value;
-    applyFilter();
-    syncMobileControls();
-    if (activeCategory === 'all') fitFilteredMobile();
-  });
 
   mobInp.addEventListener('focus', function() {
     setMobileSheetState('mid');
@@ -3579,15 +3503,6 @@ searchClear.addEventListener('click', function() {
     syncMobileControls();
   });
 
-  catWrap.addEventListener('click', function(e) {
-    var btn = e.target.closest('.mobile-chip');
-    if (!btn) return;
-    activeCategory = btn.dataset.cat || 'all';
-    mobSel.value = activeCategory;
-    applyFilter();
-    syncMobileControls();
-    if (activeCategory === 'all') fitFilteredMobile();
-  });
 
   periodWrap.addEventListener('click', function(e) {
     var btn = e.target.closest('.mobile-chip');
@@ -3610,10 +3525,8 @@ searchClear.addEventListener('click', function() {
     } else {
       routeMode = false;
       activeImportance = 'all';
-      activeCategory = 'all';
       activePeriod = 'all';
       mobileContentType = 'all';
-      mobSel.value = 'all';
       hideRoutePath();
       applyFilter();
       fitFilteredMobile();
@@ -3631,23 +3544,22 @@ function renderList(points) {
   listEl.innerHTML = '';
   listEl.appendChild(noResults);
   points.forEach(function(p) {
-    var cat = CATEGORIES[p.category] || { color: '#8b949e', label: 'Otro', emoji: '' };
     var item = document.createElement('div');
     item.className = 'point-item' + (String(p.id) === String(activePointId) ? ' active' : '');
     item.dataset.id = p.id;
     item.setAttribute('role', 'button');
     item.setAttribute('tabindex', '0');
     item.setAttribute('aria-label', 'Escuchar ' + p.title);
-    item.style.setProperty('--cat-color', cat.color);
+    item.style.setProperty('--point-color', getNarrativePointColor(p));
     var origin = getOriginInfo(p);
     var participantInfo = getParticipantInfo(p);
     var badge = origin.key === 'citizen_submission'
-      ? ' <span style="color:#f0883e;font-size:.65rem">[' + (participantInfo && participantInfo.primary ? participantInfo.primary : 'Participación ciudadana') + ']</span>'
+      ? ' <span style="color:#dfb18c;font-size:.65rem">[' + (participantInfo && participantInfo.primary ? participantInfo.primary : 'Participación ciudadana') + ']</span>'
       : (p.spotify ? ' <span style="color:#1db954;font-size:.65rem">[Spotify]</span>' : '');
     item.innerHTML =
       '<div class="point-dot"></div>' +
       '<div class="point-body"><h3>' + p.title + badge + '</h3>' +
-      '<span class="point-meta">' + origin.label + ' &middot; ' + cat.label + ' &middot; ' + p.location + '</span>' +
+      '<span class="point-meta">' + origin.label + ' &middot; ' + p.location + '</span>' +
       '<span class="point-source-mobile">' + mobileSourceLabel(p) + ' &middot; ' + p.recorder + '</span>' +
       '<span class="point-tap">Tocar para escuchar</span></div>' +
       '<span class="point-action" aria-hidden="true">&#9654; Escuchar</span>';
@@ -3678,7 +3590,7 @@ function getPeriod(p) {
 }
 
 function getFilteredPoints() {
-  var pts = activeCategory === 'all' ? SOUND_POINTS : SOUND_POINTS.filter(function(p) { return p.category === activeCategory; });
+  var pts = SOUND_POINTS;
   if (activeImportance === 'clave') {
     pts = pts.filter(function(p) { return p.importance && p.importance >= 4; });
   }
@@ -3835,7 +3747,10 @@ function addMapLayers() {
     data: pointsToGeoJSON(SOUND_POINTS.filter(function(p) { return p.id !== 28; })),
     cluster: true,
     clusterMaxZoom: 17,
-    clusterRadius: 28
+    clusterRadius: 28,
+    clusterProperties: {
+      citizen_count: ['+', ['case', ['==', ['get', 'source_type'], 'citizen_submission'], 1, 0]]
+    }
   });
 
   /* Capa CLUSTERS — círculos que agrupan puntos cercanos */
@@ -3845,12 +3760,7 @@ function addMapLayers() {
     source: 'sounds',
     filter: ['has', 'point_count'],
     paint: {
-      'circle-color': [
-        'step', ['get', 'point_count'],
-        '#58a6ff',   /* azul: < 10 puntos */
-        10, '#3fb950', /* verde: 10–29 */
-        30, '#ffa657'  /* naranja: >= 30 */
-      ],
+      'circle-color': ['case', ['==', ['get', 'citizen_count'], ['get', 'point_count']], CITIZEN_POINT_COLOR, MEDIA_POINT_COLOR],
       'circle-radius': [
         'step', ['get', 'point_count'],
         18,
@@ -3858,7 +3768,7 @@ function addMapLayers() {
         30, 30
       ],
       'circle-stroke-width': 3,
-      'circle-stroke-color': 'rgba(255,255,255,0.85)'
+      'circle-stroke-color': ['case', ['all', ['>', ['get', 'citizen_count'], 0], ['<', ['get', 'citizen_count'], ['get', 'point_count']]], CITIZEN_POINT_COLOR, 'rgba(255,255,255,0.85)']
     }
   });
 
@@ -3889,7 +3799,7 @@ function addMapLayers() {
     }
   });
 
-  /* Anillo verde para puntos individuales con Spotify */
+  /* Anillo de procedencia para puntos individuales con Spotify */
   map.addLayer({
     id: 'spotify-ring',
     type: 'circle',
@@ -3899,11 +3809,11 @@ function addMapLayers() {
       'circle-color': 'rgba(0,0,0,0)',
       'circle-radius': 15,
       'circle-stroke-width': 2.5,
-      'circle-stroke-color': '#1db954'
+      'circle-stroke-color': ['get', 'color']
     }
   });
 
-  /* Anillo ambar para testimonios ciudadanos aprobados desde Supabase */
+  /* Anillo café para testimonios ciudadanos aprobados desde Supabase */
   map.addLayer({
     id: 'community-testimony-ring',
     type: 'circle',
@@ -3913,7 +3823,7 @@ function addMapLayers() {
       'circle-color': 'rgba(0,0,0,0)',
       'circle-radius': 18,
       'circle-stroke-width': 4,
-      'circle-stroke-color': '#f0883e'
+      'circle-stroke-color': CITIZEN_POINT_COLOR
     }
   });
 
@@ -3924,12 +3834,7 @@ function addMapLayers() {
     source: 'sounds',
     filter: ['!has', 'point_count'],
     paint: {
-      'circle-color': [
-        'case',
-        ['==', ['get', 'source_type'], 'citizen_submission'],
-        '#f0883e',
-        ['get', 'color']
-      ],
+      'circle-color': ['get', 'color'],
       'circle-radius': [
         'case',
         ['==', ['get', 'source_type'], 'citizen_submission'],
@@ -3976,7 +3881,7 @@ function addMapLayers() {
     },
     paint: {
       'text-color': '#0d1117',
-      'text-halo-color': '#f0f6fc',
+      'text-halo-color': CITIZEN_POINT_COLOR,
       'text-halo-width': .8
     }
   });
@@ -4043,10 +3948,8 @@ map.on('load', function() {
     var props = e.features[0].properties;
     var p = SOUND_POINTS.find(function(sp) { return String(sp.id) === String(props.id); });
     if (!p) return;
-    var cat = CATEGORIES[p.category] || { color: '#8b949e', label: 'Otro' };
     var mins = parseDurationMinutes(p.duration);
     tooltip.innerHTML =
-      '<div class="tt-cat" style="color:' + cat.color + '">' + cat.label + '</div>' +
       '<div class="tt-title">' + p.title + '</div>' +
       '<div class="tt-meta">' + p.recorder + (mins ? ' &middot; ' + Math.round(mins) + ' min' : '') + '</div>';
     tooltip.classList.add('visible');
@@ -4347,7 +4250,7 @@ function openMobilePointDetails(p) {
 function renderMobilePointCard(p) {
   var card = document.getElementById('mobile-point-card');
   if (!card) return;
-  var cat = CATEGORIES[p.category] || { color: '#8b949e', label: 'Otro', emoji: '' };
+  card.style.setProperty('--point-color', getNarrativePointColor(p));
   var srcType = getSourceType(p);
   var origin = getOriginInfo(p);
   var participantBadges = participantBadgeHTML(p);
@@ -4358,7 +4261,6 @@ function renderMobilePointCard(p) {
       '<span class="origin-pill ' + origin.dotClass + '"><span class="origin-dot ' + origin.dotClass + '"></span>' + origin.label + '</span>' +
       participantBadges +
     '</div>' +
-    '<div class="mobile-point-kicker" style="color:' + cat.color + '">' + cat.emoji + ' ' + cat.label + '</div>' +
     '<div class="mobile-point-title">' + p.title + '</div>' +
     '<div class="mobile-point-meta">' + srcType.label + ' &middot; ' + origin.label + ' &middot; ' + p.location + '<br>' + p.recorder + '</div>' +
     '<div class="mobile-point-actions">' +
@@ -4508,7 +4410,7 @@ var soundGroupContext = null;
 var soundGroupRequest = 0;
 
 function soundGroupFilterKey() {
-  return JSON.stringify([activeCategory, activeImportance, activePeriod, isMobileViewport() ? mobileContentType : 'all', searchQuery]);
+  return JSON.stringify([activeImportance, activePeriod, isMobileViewport() ? mobileContentType : 'all', searchQuery]);
 }
 
 function pointsForSoundFeatures(features) {
@@ -4554,6 +4456,7 @@ function openSoundGroup(points, coordinates) {
     var button = document.createElement('button');
     button.type = 'button';
     button.className = 'sound-group-item';
+    button.style.setProperty('--point-color', getNarrativePointColor(p));
     button.dataset.soundPointId = String(p.id);
     button.setAttribute('aria-label', 'Escuchar ' + (p.recorder || p.title) + ': ' + p.title);
     var name = document.createElement('strong');
@@ -4764,10 +4667,10 @@ function parseDurationMinutes(dur) {
   return null;
 }
 
-/* Clasifica el tipo de fuente por categoría y tags */
+/* Presentación del tipo de fuente; independiente de la taxonomía histórica. */
 function getSourceType(p) {
   if (p.id === 28) return { label: 'Autoetnografía', color: '#d2a8ff', icon: '✍️' };
-  if (getSourceTypeKey(p) === 'citizen_submission') return { label: 'Testimonio ciudadano', color: '#f0883e', icon: '🎙️' };
+  if (getSourceTypeKey(p) === 'citizen_submission') return { label: 'Testimonio ciudadano', color: CITIZEN_POINT_COLOR, icon: '🎙️' };
   var tags = p.tags.join(' ').toLowerCase();
   var title = p.title.toLowerCase();
   if (tags.includes('corrido') || tags.includes('cancion') || tags.includes('musica')) return { label: 'Música Popular', color: '#1db954', icon: '🎵' };
@@ -4777,7 +4680,6 @@ function getSourceType(p) {
   if (tags.includes('periodismo') || tags.includes('cronica') || tags.includes('noticias')) return { label: 'Periodismo', color: '#ff7b72', icon: '📰' };
   if (tags.includes('radio')) return { label: 'Radio', color: '#3fb950', icon: '📻' };
   if (tags.includes('reflexion') || tags.includes('elaboracion')) return { label: 'Reflexión', color: '#d2a8ff', icon: '🔍' };
-  if (p.category === 'natural') return { label: 'Divulgación', color: '#3fb950', icon: '🌿' };
   return { label: 'Documental', color: '#8b949e', icon: '🎧' };
 }
 
@@ -4822,7 +4724,6 @@ function soundLocationDetailsHTML(p) {
 }
 
 function buildPopupHTML(p) {
-  var cat = CATEGORIES[p.category] || { color: '#8b949e', label: 'Otro', emoji: '' };
   var srcType = getSourceType(p);
   var origin = getOriginInfo(p);
   var participantBadges = participantBadgeHTML(p);
@@ -4861,7 +4762,7 @@ function buildPopupHTML(p) {
           '<span>⏱ Duración</span><span>' + durLabel + '</span>' +
         '</div>' +
         '<div style="background:#21262d;border-radius:4px;height:4px;overflow:hidden">' +
-          '<div style="width:' + pct + '%;height:100%;background:' + cat.color + ';opacity:.7"></div>' +
+          '<div style="width:' + pct + '%;height:100%;background:' + getNarrativePointColor(p) + ';opacity:.7"></div>' +
         '</div>' +
       '</div>';
   }
@@ -4923,9 +4824,8 @@ function buildPopupHTML(p) {
       '<span class="origin-pill ' + origin.dotClass + '"><span class="origin-dot ' + origin.dotClass + '"></span>' + origin.label + '</span>' +
       participantBadges +
     '</div>' +
-    /* Cabecera con categoría y tipo de fuente */
+    /* Tipo de fuente */
     '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">' +
-      '<div class="popup-category" style="color:' + cat.color + ';margin:0">' + cat.emoji + ' ' + cat.label + '</div>' +
       '<span style="font-size:.68rem;color:' + srcType.color + ';font-weight:600">' + srcType.icon + ' ' + srcType.label + '</span>' +
     '</div>' +
     /* Badge de importancia, período y ruta */
@@ -4963,7 +4863,6 @@ function buildPopupHTML(p) {
 }
 
 function buildMobileSheetHTML(p) {
-  var cat = CATEGORIES[p.category] || { color: '#8b949e', label: 'Otro', emoji: '' };
   var srcType = getSourceType(p);
   var origin = getOriginInfo(p);
   var participantBadges = participantBadgeHTML(p);
@@ -5024,7 +4923,6 @@ function buildMobileSheetHTML(p) {
       participantBadges +
     '</div>' +
     '<div class="mobile-sheet-kicker">' +
-      '<span style="color:' + cat.color + '">' + cat.emoji + ' ' + cat.label + '</span>' +
       '<span style="color:' + srcType.color + '">' + srcType.icon + ' ' + srcType.label + '</span>' +
     '</div>' +
     '<h2 class="mobile-sheet-title">' + p.title + '</h2>' +
@@ -5072,7 +4970,7 @@ document.getElementById('btn-export').addEventListener('click', function() {
         geometry: { type: 'Point', coordinates: p.coords },
         properties: {
           id: p.id, title: p.title, location: p.location,
-          category: p.category, recorder: p.recorder,
+          recorder: p.recorder,
           date: p.date, duration: p.duration,
           description: p.description, tags: p.tags.join(', '),
           spotify: p.spotify || '',
@@ -5108,15 +5006,6 @@ var nextId        = SOUND_POINTS.reduce(function(maxId, point) {
   var id = Number(point.id);
   return Number.isFinite(id) ? Math.max(maxId, id) : maxId;
 }, 0) + 1;
-
-/* Poblar categorias en modal */
-var catSelect = document.getElementById('f-category');
-Object.keys(CATEGORIES).forEach(function(key) {
-  var opt = document.createElement('option');
-  opt.value = key;
-  opt.textContent = CATEGORIES[key].label;
-  catSelect.appendChild(opt);
-});
 
 fabBtn.addEventListener('click', function() {
   if (window.matchMedia('(max-width: 768px)').matches) {
@@ -5160,7 +5049,6 @@ modalOverlay.addEventListener('click', function(e) { if (e.target === modalOverl
 document.getElementById('modal-save').addEventListener('click', function() {
   var title    = document.getElementById('f-title').value.trim();
   var location = document.getElementById('f-location').value.trim();
-  var category = document.getElementById('f-category').value;
   if (!title || !location || !pendingCoords) {
     alert('Completa los campos obligatorios (*) y coloca el punto en el mapa.');
     return;
@@ -5173,7 +5061,6 @@ document.getElementById('modal-save').addEventListener('click', function() {
     id:          nextId++,
     title:       title,
     location:    location,
-    category:    category,
     description: document.getElementById('f-desc').value.trim() || 'Sin descripcion.',
     recorder:    document.getElementById('f-recorder').value.trim() || 'Anonimo',
     date:        new Date().toLocaleDateString('es-MX', { month: 'long', year: 'numeric' }),

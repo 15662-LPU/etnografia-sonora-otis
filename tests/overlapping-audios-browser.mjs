@@ -119,7 +119,7 @@ try {
     await mapClick([-99.13318,19.43263],width);
     await waitFor('document.querySelectorAll(".sound-group-item").length>1','overlapping point selector');
     const highIds=await evaluate('Array.from(document.querySelectorAll(".sound-group-item")).map(b=>b.dataset.soundPointId)');assert.deepEqual(highIds.slice().sort(),overlaps.slice().sort());
-    await evaluate('document.querySelector(".filter-btn[data-cat=cultural]").click();true');
+    await evaluate('document.querySelector("#importance-toggle").click();true');
     assert.equal(await evaluate('Boolean(document.querySelector(".sound-group"))'),false);
     results.push({width,highZoomOverlaps:highIds.length,allOverlapsSelectable:true,filterClearsGroup:true});
     console.log(JSON.stringify({width,clusterCount:ids.length,playersOpened:ids.length,highZoomOverlaps:highIds.length}));
