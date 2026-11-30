@@ -473,56 +473,52 @@
     #mobile-bottom-nav { display: none; }
     #mobile-filter-panel { display: none; }
     #mobile-point-card { display: none; }
+    #cover-menu-toggle, #mobile-panel-close { display: none; }
 
     @media (max-width: 768px) {
-      body { display: block; height: 100vh; overflow: hidden; }
+      body { display: flex; flex-direction: column; height: auto; min-height: 100dvh; overflow-x: clip; overflow-y: auto; }
+      body.map-cover-active { height:100dvh; overflow:hidden; }
+      body:has(#audio-sheet.open) { height:100dvh; overflow:hidden; }
 
       /* UX móvil: mapa protagonista y controles como bottom sheet. */
       #map {
-        position: fixed;
-        inset: 0;
-        width: 100vw;
-        height: 100dvh;
-        min-height: 100vh;
+        order: 0;
+        position: relative;
+        flex: none;
+        width: 100%;
+        height: calc(100dvh - 76px - env(safe-area-inset-bottom));
+        min-height: 0;
         border-bottom: none;
       }
 
       /* SIDEBAR móvil — bottom sheet con estados */
       #sidebar {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
+        order: 1;
+        position: relative;
+        flex: none;
         width: 100%;
         min-width: 0;
         min-height: 0;
-        height: 104px;
-        max-height: 88dvh;
+        height: auto;
         border-right: none;
         border-top: 1px solid #30363d;
         border-radius: 16px 16px 0 0;
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
+        overflow: visible;
+        display: block;
         z-index: 430;
         background: #0d1117ee;
         box-shadow: 0 -8px 32px #000c;
         backdrop-filter: blur(10px);
-        transition: height .28s ease, border-radius .2s ease;
       }
-      #sidebar.sheet-collapsed { height: 104px; }
-      #sidebar.sheet-collapsed.point-card-open { height: 236px; }
-      #sidebar.sheet-mid { height: 48dvh; }
-      #sidebar.sheet-expanded { height: 86dvh; }
+      #sidebar.sheet-mid, #sidebar.sheet-expanded { min-height: 100dvh; }
       #sidebar::before {
         content: '';
         width: 46px;
         height: 4px;
         border-radius: 999px;
         background: #484f58;
-        align-self: center;
-        margin: 8px 0 4px;
-        flex: 0 0 auto;
+        display: block;
+        margin: 8px auto 4px;
       }
 
       /* Ocultar elementos pesados en móvil */
@@ -537,13 +533,16 @@
 
       /* Barra compacta de navegación del bottom sheet */
       #mobile-nav {
+        position: sticky;
+        top: 0;
+        z-index: 2;
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto auto auto;
         gap: 7px;
         align-items: center;
         padding: 6px 10px 9px;
         flex-shrink: 0;
-        background: transparent;
+        background: #0d1117;
         border-bottom: 1px solid #30363d;
       }
       #mob-search-inp {
@@ -552,15 +551,15 @@
         border: 1px solid #30363d;
         border-radius: 999px;
         color: #f0f6fc;
-        font-size: .8rem;
-        min-height: 40px;
+        font-size: 16px;
+        min-height: 44px;
         padding: 0 12px;
         outline: none;
         font-family: inherit;
       }
       #mob-search-inp::placeholder { color: #484f58; }
       .mobile-sheet-btn {
-        min-height: 40px;
+        min-height: 44px;
         padding: 0 10px;
         border: 1px solid #30363d;
         border-radius: 999px;
@@ -572,11 +571,14 @@
         white-space: nowrap;
       }
       .mobile-sheet-btn.primary {
+        display: grid;
+        place-items: center;
         color: #58a6ff;
         background: #1f6feb22;
         border-color: #1f6feb66;
         text-decoration: none;
       }
+      #sidebar:is(.sheet-mid,.sheet-expanded) #mobile-panel-close { display:block; grid-column:1/-1; }
 
       #mobile-filter-panel {
         display: none;
@@ -584,8 +586,7 @@
         padding: 10px;
         border-bottom: 1px solid #30363d;
         background: #0d1117;
-        max-height: 48dvh;
-        overflow-y: auto;
+        overflow: visible;
       }
       #sidebar.filters-open #mobile-filter-panel { display: block; }
       #sidebar.filters-open #mobile-story-guide,
@@ -645,13 +646,12 @@
       /* Lista de puntos scrollable */
       #point-list {
         flex: 1;
-        overflow-y: auto;
+        overflow: visible;
         min-height: 0;
-        padding: 10px 10px 84px;
+        padding: 10px;
       }
       #sidebar.sheet-collapsed #point-list { display: none; }
-      #sidebar.sheet-mid #archive-about,
-      #sidebar.sheet-expanded #archive-about {
+      #sidebar #archive-about {
         display: grid;
         flex: 0 0 auto;
         padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
@@ -735,14 +735,15 @@
       #content-legend {
         left: 10px;
         right: 10px;
-        bottom: 114px;
-        grid-template-columns: repeat(4, 1fr);
+        bottom: 24px;
+        grid-template-columns: repeat(2, minmax(0,1fr));
         gap: 6px;
         padding: 8px 10px;
         font-size: .65rem;
       }
       .content-legend-item {
-        justify-content: center;
+        white-space: normal;
+        min-width: 0;
         gap: 4px;
       }
       #sidebar.point-card-open ~ #map #content-legend { bottom: 246px; }
@@ -834,21 +835,23 @@
         transform: translateY(0);
       }
       #audio-sheet-bar {
-        justify-content: flex-end;
-        padding: 8px 12px 6px;
+        order: 1;
+        padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
+        border-top: 1px solid #30363d;
+        border-bottom: 0;
         cursor: default;
         touch-action: manipulation;
       }
       #audio-sheet-close {
-        width: 40px;
-        min-height: 40px;
-        padding: 0;
-        border-radius: 50%;
-        font-size: 1.2rem;
+        width: 100%;
+        min-height: 44px;
+        border-radius: 8px;
+        font-size: .93rem;
         font-weight: 800;
       }
       #audio-sheet-body {
-        padding: 12px 14px calc(28px + env(safe-area-inset-bottom));
+        padding: 14px;
+        overflow-wrap: anywhere;
         min-height: 0;
         overflow-y: auto;
         touch-action: pan-y;
@@ -1246,12 +1249,10 @@
 
     @media (max-width: 768px) {
       #cover-splash {
-        inset: 0 0 auto;
-        min-height: 0;
-        height: 66vh;
-        height: 66dvh;
-        border-radius: 0 0 18px 18px;
-        box-shadow: 0 12px 36px rgba(0,0,0,.7);
+        inset: 0;
+        height: 100dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
       }
       #cover-bg {
         background-position: center 38%;
@@ -1269,9 +1270,12 @@
         width: 100%;
         max-width: none;
         justify-content: flex-start;
-        padding: calc(18px + env(safe-area-inset-top)) 18px 16px;
+        margin-block: auto;
+        padding: calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));
         animation: none;
       }
+      #cover-menu-toggle { display:block; align-self:flex-start; min-height:44px; padding:0 16px; margin-bottom:8px; border:1px solid #8b949e; color:#f0f6fc; background:#161b22; border-radius:24px; font:inherit; font-weight:650; }
+      #cover-menu-toggle[aria-expanded="false"] + #cover-links { display:none; }
       .cover-eyebrow {
         margin-bottom: 9px;
         font-size: .68rem;
@@ -1488,10 +1492,13 @@
     </div>
     <button id="cover-enter" type="button">Explorar el mapa <span class="cover-arrow">→</span></button>
     <div id="cover-map-status" class="cover-map-status" role="status" aria-live="polite"></div>
+    <button id="cover-menu-toggle" type="button" aria-controls="cover-links" aria-expanded="false">Menú</button>
+    <div id="cover-links">
     <div class="cover-secondary-actions">
       <a id="cover-capture" href="captura.html">🎙️ Comparte tu historia</a>
     </div>
     <div class="cover-footer">MapLibre GL JS &nbsp;&middot;&nbsp; Spotify &nbsp;&middot;&nbsp; Guerrero, México &nbsp;&middot;&nbsp; 2023&ndash;2025 &nbsp;&middot;&nbsp; <a href="metodologia.html">Metodología y ética</a> &nbsp;&middot;&nbsp; <a href="curaduria.html">Curaduría</a></div>
+    </div>
   </div>
 </div>
 
@@ -1499,10 +1506,11 @@
 <aside id="sidebar">
   <!-- MOBILE NAV: solo visible en móvil -->
   <div id="mobile-nav">
-    <input id="mob-search-inp" type="text" placeholder="Buscar voces o lugares..." autocomplete="off" />
-    <button id="mobile-filters-btn" class="mobile-sheet-btn" type="button">Filtros</button>
-    <button id="mobile-list-btn" class="mobile-sheet-btn" type="button">Lista</button>
+    <input id="mob-search-inp" type="search" placeholder="Buscar" aria-label="Buscar voces o lugares" enterkeyhint="search" autocomplete="off" />
+    <button id="mobile-filters-btn" class="mobile-sheet-btn" type="button" aria-controls="mobile-filter-panel" aria-expanded="false">Filtros</button>
+    <button id="mobile-list-btn" class="mobile-sheet-btn" type="button" aria-controls="point-list" aria-expanded="false">Lista</button>
     <a id="mobile-capture-btn" class="mobile-sheet-btn primary" href="captura.html">Aportar</a>
+    <button id="mobile-panel-close" class="mobile-sheet-btn" type="button">↑ Volver al mapa</button>
   </div>
   <div id="mobile-filter-panel" aria-label="Filtros móviles">
     <div class="mobile-filter-section">
@@ -1688,11 +1696,11 @@
 </div>
 
 <!-- AUDIO SHEET (móvil) — panel fijo fuera del DOM de MapLibre -->
-<div id="audio-sheet" aria-hidden="true">
-  <div id="audio-sheet-bar">
-    <button id="audio-sheet-close" aria-label="Cerrar ficha sonora">&#10005;</button>
-  </div>
+<div id="audio-sheet" role="dialog" aria-modal="true" aria-label="Ficha sonora" aria-hidden="true">
   <div id="audio-sheet-body"></div>
+  <div id="audio-sheet-bar">
+    <button id="audio-sheet-close" type="button">← Volver al mapa</button>
+  </div>
 </div>
 
 <nav id="mobile-bottom-nav" aria-label="Navegación móvil">
@@ -1707,7 +1715,7 @@
 (function () {
   var MAPLIBRE_CSS = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';
   var MAPLIBRE_JS = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js';
-  var MAP_CORE_JS = 'map-core.js?v=provenance-colors-20261130-local';
+  var MAP_CORE_JS = 'map-core.js?v=navegacion-movil-1';
   var mapAssetsPromise = null;
   var mapCorePromise = null;
   var mapInitPromise = null;
@@ -1718,6 +1726,72 @@
   var sndLabel = document.getElementById('snd-label');
   var enterBtn = document.getElementById('cover-enter');
   var mapStatus = document.getElementById('cover-map-status');
+  var mobile = window.matchMedia('(max-width: 768px)');
+  var menu = document.getElementById('cover-menu-toggle');
+  var selection = new URLSearchParams(location.search);
+  var directEntry = selection.has('id') || selection.get('elegir') === 'audio';
+  function view() { return history.state && history.state.puntoCeroView; }
+  function record(method, next, url) {
+    history[method](Object.assign({},history.state,{puntoCeroView:next}),'',url || location.href);
+  }
+  if (mobile.matches) {
+    history.scrollRestoration = 'manual';
+    if (!view()) record('replaceState',{name:directEntry ? 'map' : 'cover'});
+  }
+  function coverVisible(visible) {
+    document.body.classList.toggle('map-cover-active',visible);
+    document.getElementById('sidebar').inert = visible;
+    document.getElementById('map').inert = visible;
+    if (visible) {
+      splash.classList.remove('exiting');
+      splash.style.display = '';
+      enterBtn.disabled = false;
+      enterBtn.innerHTML = 'Explorar el mapa <span class="cover-arrow">→</span>';
+      setMapStatus('',false);
+    } else splash.style.display = 'none';
+  }
+  if (mobile.matches) coverVisible(true);
+  menu.addEventListener('click',function() {
+    var open = menu.getAttribute('aria-expanded') !== 'true';
+    menu.setAttribute('aria-expanded',String(open));
+    if (open) record('pushState',{name:'menu'});
+    else if (view() && view().name === 'menu') history.back();
+  });
+  function enterMapHistory() {
+    if (!mobile.matches) return;
+    var prev = view();
+    if (!prev || prev.name === 'cover' || prev.name === 'menu') {
+      record(prev && prev.name === 'menu' ? 'replaceState' : 'pushState',{name:'map'});
+    }
+  }
+  window.mapMobileNavigation = {
+    panel:function(next) {
+      if (!mobile.matches) return;
+      var prev = view();
+      if (!prev || prev.name === 'cover' || prev.name === 'menu') enterMapHistory();
+      prev = view();
+      var url = new URL(location.href);
+      url.searchParams.delete('id');
+      if (prev.name === 'map' && location.search !== url.search) record('replaceState',prev,url);
+      if (next.name === 'detail') url.searchParams.set('id',next.id);
+      record(prev.name === 'map' ? 'pushState' : 'replaceState',next,url);
+    },
+    back:function() {
+      if (mobile.matches && view() && !['cover','menu','map'].includes(view().name)) history.back();
+      else if (window.restoreMobileMapView) window.restoreMobileMapView({name:'map'});
+    }
+  };
+  window.addEventListener('popstate',function() {
+    if (!mobile.matches) return;
+    var state = view() || {name:'cover'};
+    var cover = state.name === 'cover' || state.name === 'menu';
+    if (!cover) coverVisible(false);
+    if (window.restoreMobileMapView) window.restoreMobileMapView(state);
+    menu.setAttribute('aria-expanded',String(state.name === 'menu'));
+    if (cover) coverVisible(true);
+    if (cover) (state.name === 'menu' ? menu : enterBtn).focus({preventScroll:true});
+    else if (!mapInitPromise) enterMap();
+  });
 
   function ensureAudioSource(media) {
     if (!media || media.src || !media.dataset.src) return;
@@ -1899,7 +1973,10 @@
   }
 
   function enterMap() {
-    if (mapInitPromise) return mapInitPromise;
+    if (mapInitPromise) {
+      if (window.puntoCeroMap) { enterMapHistory(); coverVisible(false); window.puntoCeroMap.resize(); }
+      return mapInitPromise;
+    }
 
     if (enterBtn) {
       enterBtn.disabled = true;
@@ -1910,6 +1987,7 @@
     mapInitPromise = Promise.all([loadMapAssets(), loadMapCore()])
       .then(function() {
         if (typeof window.initPuntoCeroMap === 'function') window.initPuntoCeroMap();
+        enterMapHistory();
         if (typeof window.trackMapVisitOnce === 'function') window.trackMapVisitOnce();
         stopBlowing();
         splash.classList.add('exiting');
@@ -1925,7 +2003,8 @@
           }
         }, 40);
         setTimeout(function () {
-          splash.style.display = 'none';
+          if (mobile.matches && view() && ['cover','menu'].includes(view().name)) return;
+          coverVisible(false);
           if (window.puntoCeroMap) window.puntoCeroMap.resize();
         }, 680);
       })
@@ -1992,6 +2071,8 @@
 
 
   if (enterBtn) enterBtn.addEventListener('click', enterMap);
+  if (view() && view().name === 'menu') menu.setAttribute('aria-expanded','true');
+  if (directEntry || (mobile.matches && view() && !['cover','menu'].includes(view().name))) enterMap();
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

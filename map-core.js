@@ -3137,9 +3137,16 @@ function setMobileSheetState(state, options) {
   sidebar.classList.add('sheet-' + state);
   if (opts.filters) sidebar.classList.add('filters-open');
   if (opts.pointCard) sidebar.classList.add('point-card-open');
-  window.setTimeout(function() {
-    if (map && map.resize) map.resize();
-  }, 320);
+  document.getElementById('mobile-filters-btn').setAttribute('aria-expanded',String(!!opts.filters));
+  document.getElementById('mobile-list-btn').setAttribute('aria-expanded',String(state === 'mid'));
+}
+
+function openMobilePanel(name) {
+  if (!isMobileViewport()) return;
+  var filters = name === 'filters';
+  setMobileSheetState(filters ? 'expanded' : 'mid',{filters:filters});
+  window.mapMobileNavigation.panel({name:name});
+  document.getElementById('sidebar').scrollIntoView({block:'start'});
 }
 
 function syncMobileControls() {
@@ -3361,6 +3368,12 @@ var map = new maplibregl.Map({
   minZoom: 3,
   maxZoom: 18,
   maxBounds: [[-122.0, 12.0], [-75.0, 41.0]],
+  cooperativeGestures: isMobileViewport(),
+  locale: {
+    'CooperativeGesturesHandler.MobileHelpText':'Usa dos dedos para mover el mapa',
+    'CooperativeGesturesHandler.WindowsHelpText':'Usa Ctrl y la rueda para cambiar el zoom',
+    'CooperativeGesturesHandler.MacHelpText':'Usa ⌘ y la rueda para cambiar el zoom'
+  },
 });
 window.puntoCeroMap = map;
 
@@ -3476,23 +3489,29 @@ searchClear.addEventListener('click', function() {
   });
 
   filterBtn.addEventListener('click', function() {
-    setMobileSheetState('expanded', { filters: true });
+    if (filterBtn.getAttribute('aria-expanded') === 'true') { window.mapMobileNavigation.back(); return; }
+    openMobilePanel('filters');
     syncMobileControls();
   });
 
   listBtn.addEventListener('click', function() {
-    setMobileSheetState('mid');
+    if (listBtn.getAttribute('aria-expanded') === 'true') { window.mapMobileNavigation.back(); return; }
+    openMobilePanel('list');
     syncMobileControls();
   });
 
 
   mobInp.addEventListener('focus', function() {
-    setMobileSheetState('mid');
+    openMobilePanel('list');
   });
+  document.getElementById('mobile-panel-close').addEventListener('click',window.mapMobileNavigation.back);
 
   mobInp.addEventListener('input', function () {
     searchQuery = this.value.trim();
     applyFilter();
+  });
+  mobInp.addEventListener('keydown',function(event) {
+    if (event.key === 'Enter') mobInp.blur();
   });
 
   typeWrap.addEventListener('click', function(e) {
@@ -3906,8 +3925,7 @@ function initPcMarker() {
     .addTo(map);
   pcEl.addEventListener('pointerdown', function(e) { e.stopPropagation(); });
   pcEl.addEventListener('pointerup',   function(e) { e.stopPropagation(); });
-  pcEl.addEventListener('click',       function(e) { e.stopPropagation(); flyToPoint(p28); });
-  pcEl.addEventListener('touchend',    function(e) { e.preventDefault(); e.stopPropagation(); flyToPoint(p28); });
+  pcEl.addEventListener('click',       function(e) { e.stopPropagation(); flyToPoint(p28, {mapTap:true}); });
 }
 
 map.on('load', function() {
@@ -3915,26 +3933,12 @@ map.on('load', function() {
   initPcMarker();
 
   /* Los grupos se abren como lista: el zoom no separa coordenadas idénticas. */
-  var groupTouchAt = 0;
-  map.on('touchend', 'clusters', function(e) {
-    groupTouchAt = Date.now();
-    openSoundCluster(e);
-  });
   map.on('click', 'clusters', function(e) {
-    if (Date.now() - groupTouchAt < 600) return;
     openSoundCluster(e);
   });
 
-  /* Clic/tap en PUNTO INDIVIDUAL — abrir popup.
-     En móvil el primer toque dispara mouseenter (tooltip) y el segundo dispara click.
-     Con touchend respondemos al primer toque; el flag evita doble apertura. */
-  var _ptTouchTs = 0;
-  map.on('touchend', 'unclustered-point', function(e) {
-    _ptTouchTs = Date.now();
-    openSoundPointSelection(e);
-  });
+  /* MapLibre emite click al tocar un punto, también con gestos cooperativos. */
   map.on('click', 'unclustered-point', function(e) {
-    if (Date.now() - _ptTouchTs < 600) return; // ya manejado por touchend
     openSoundPointSelection(e);
   });
 
@@ -3979,8 +3983,26 @@ map.on('load', function() {
     if (idParam) {
       initialApprovedLoad.then(function() {
         var p = SOUND_POINTS.find(function(sp) { return String(sp.id) === String(idParam) || (sp.merged_point_ids || []).some(function(id) { return String(id) === String(idParam); }); });
-        if (p) setTimeout(function() { flyToPoint(p); }, 900);
+        if (p) setTimeout(function() {
+          if (isMobileViewport()) {
+            if (new URLSearchParams(location.search).get('id') !== rawId) return;
+            var savedDetail = history.state?.puntoCeroView;
+            if (savedDetail?.name === 'detail' && savedDetail.id === rawId) {
+              mobileReturnCamera = savedDetail.returnCamera;
+              soundGroupContext = savedDetail.group;
+            }
+            map.jumpTo({center:p.coords,zoom:Math.max(map.getZoom(),11)});
+          }
+          flyToPoint(p,{mapTap:true});
+        }, 900);
       });
+    } else if (isMobileViewport() && history.state && history.state.puntoCeroView) {
+      var savedView = history.state.puntoCeroView;
+      if (['list','filters','group'].includes(savedView.name)) {
+        initialApprovedLoad.then(function() {
+          if (history.state?.puntoCeroView?.name === savedView.name) window.restoreMobileMapView(savedView);
+        });
+      }
     }
   })();
 });
@@ -4033,14 +4055,19 @@ function openOnboarding(options) {
   if (!overlay) return;
   onboardingShouldSpotlight = !!(options && options.spotlightOnClose);
   onboardingLastFocus = document.activeElement;
+  if (isMobileViewport()) window.mapMobileNavigation.panel({name:'help'});
   overlay.classList.add('open');
   overlay.setAttribute('aria-hidden', 'false');
   setTimeout(function() { if (start) start.focus(); }, 40);
 }
 
-function closeOnboarding() {
+function closeOnboarding(fromHistory) {
   var overlay = document.getElementById('onboarding-overlay');
   if (!overlay || !overlay.classList.contains('open')) return;
+  if (fromHistory !== true && isMobileViewport() && history.state?.puntoCeroView?.name === 'help') {
+    window.mapMobileNavigation.back();
+    return;
+  }
   overlay.classList.remove('open');
   overlay.setAttribute('aria-hidden', 'true');
   markOnboardingSeen();
@@ -4058,6 +4085,7 @@ function scheduleFirstVisitOnboarding() {
   setTimeout(function() {
     var splash = document.getElementById('cover-splash');
     if (splash && splash.style.display !== 'none') return;
+    if (isMobileViewport() && history.state?.puntoCeroView?.name !== 'map') return;
     openOnboarding({ spotlightOnClose: true });
   }, 780);
 }
@@ -4096,6 +4124,7 @@ function showSpotlightLabel(point) {
 }
 
 function spotlightFirstVisiblePoint() {
+  if (isMobileViewport() && history.state?.puntoCeroView?.name !== 'map') return;
   if (!map || !map.loaded) return;
   if (!map.loaded()) {
     map.once('load', spotlightFirstVisiblePoint);
@@ -4190,17 +4219,10 @@ function clearMobilePointCard() {
   }
 }
 
-function focusMobileSheetPlayer(container) {
-  if (!container) return;
-  var player = container.querySelector('.mobile-sheet-player');
-  if (!player) return;
-  window.requestAnimationFrame(function() {
-    player.scrollIntoView({ block: 'start', behavior: 'smooth' });
-    var focusTarget = player.querySelector('audio, iframe, button') || player;
-    if (focusTarget && focusTarget.focus) {
-      try { focusTarget.focus({ preventScroll: true }); } catch (err) { focusTarget.focus(); }
-    }
-  });
+var mobileReturnCamera = null;
+function setSheetBackground(inert) {
+  document.getElementById('map').inert = inert;
+  document.getElementById('sidebar').inert = inert;
 }
 
 function closeMobilePointDetails(options) {
@@ -4212,11 +4234,17 @@ function closeMobilePointDetails(options) {
     sheet.setAttribute('aria-hidden', 'true');
   }
   if (sheetBody) {
+    sheetBody.querySelectorAll('audio').forEach(function(audio) { audio.pause(); });
     sheetBody.innerHTML = '';
     sheetBody.scrollTop = 0;
   }
+  if (bottomSheet.state === 'open') setSheetBackground(false);
   bottomSheet.state = 'closed';
   clearMobilePointCard();
+  if (mobileReturnCamera) {
+    map.stop().jumpTo(mobileReturnCamera);
+    mobileReturnCamera = null;
+  }
   if (!(options && options.keepActive)) activePointId = null;
 }
 
@@ -4241,10 +4269,13 @@ function openMobilePointDetails(p) {
   bottomSheet.sheet.classList.add('open');
   bottomSheet.sheet.setAttribute('aria-hidden', 'false');
   bottomSheet.state = 'open';
+  setSheetBackground(true);
   sheetBody.scrollTop = 0;
   clearMobilePointCard();
-  if (isMobileViewport()) setMobileSheetState('collapsed');
-  focusMobileSheetPlayer(sheetBody);
+  window.mapMobileNavigation.panel({name:'detail',id:String(p.id),returnCamera:mobileReturnCamera,
+    group:soundGroupContext && soundGroupContext.ids.includes(String(p.id)) ? soundGroupContext : null});
+  window.scrollTo(0,0);
+  sheetBody.querySelector('.mobile-sheet-title').focus({preventScroll:true});
 }
 
 function renderMobilePointCard(p) {
@@ -4279,112 +4310,28 @@ function renderMobilePointCard(p) {
 }
 
 function bindMobileSheetControls(container) {
-  if (!container) return;
-  container.querySelectorAll('[data-mobile-action="focus-player"], [data-mobile-action="play-inline"]').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var player = container.querySelector('.mobile-sheet-player');
-      if (player && player.scrollIntoView) {
-        player.scrollIntoView({ block: 'start', behavior: 'smooth' });
-      }
-      if (btn.dataset.mobileAction === 'play-inline') {
-        var audio = container.querySelector('.mobile-sheet-player audio');
-        var status = container.querySelector('[data-mobile-audio-status]');
-        if (audio) {
-          if (audio.dataset.mobileAudioBound !== 'true') {
-            audio.dataset.mobileAudioBound = 'true';
-            audio.addEventListener('waiting', function() {
-              if (status) {
-                status.textContent = 'Cargando audio...';
-                status.classList.remove('error');
-              }
-            });
-            audio.addEventListener('canplay', function() {
-              if (status && audio.paused) {
-                status.textContent = 'Audio listo. Toca reproducir si no inicia.';
-                status.classList.remove('error');
-              }
-            });
-            audio.addEventListener('play', function() {
-              btn.disabled = false;
-              btn.innerHTML = '&#9208; Pausar';
-              if (status) {
-                status.textContent = 'Reproduciendo...';
-                status.classList.remove('error');
-              }
-            });
-            audio.addEventListener('playing', function() {
-              btn.disabled = false;
-              btn.innerHTML = '&#9208; Pausar';
-              if (status) {
-                status.textContent = 'Reproduciendo...';
-                status.classList.remove('error');
-              }
-            });
-            audio.addEventListener('pause', function() {
-              btn.disabled = false;
-              if (!audio.ended) btn.innerHTML = '&#9654; Reanudar';
-              if (status && !audio.ended) {
-                status.textContent = 'Pausado.';
-                status.classList.remove('error');
-              }
-            });
-            audio.addEventListener('ended', function() {
-              btn.disabled = false;
-              btn.innerHTML = '&#8635; Reproducir de nuevo';
-              if (status) {
-                status.textContent = 'Reproduccion finalizada.';
-                status.classList.remove('error');
-              }
-            });
-            audio.addEventListener('error', function() {
-              btn.disabled = false;
-              btn.innerHTML = '&#8635; Reintentar';
-              if (status) {
-                status.textContent = 'No se pudo cargar el audio. Revisa tu conexion e intenta de nuevo.';
-                status.classList.add('error');
-              }
-            });
-          }
-
-          if (!audio.paused) {
-            audio.pause();
-            return;
-          }
-
-          btn.disabled = true;
-          btn.textContent = 'Cargando audio...';
-          if (status) {
-            status.textContent = 'Cargando audio...';
-            status.classList.remove('error');
-          }
-          var pendingSrc = audio.getAttribute('data-audio-src');
-          if (!audio.getAttribute('src') && pendingSrc) {
-            audio.setAttribute('src', pendingSrc);
-          }
-          audio.preload = 'auto';
-          audio.dataset.playAttempt = String(Date.now());
-          var playAttempt = audio.dataset.playAttempt;
-          if (audio.readyState === 0) audio.load();
-          window.setTimeout(function() {
-            if (audio.dataset.playAttempt === playAttempt && audio.paused && !audio.error) {
-              btn.disabled = false;
-              btn.innerHTML = '&#8635; Reintentar';
-              if (status) {
-                status.textContent = 'La red esta tardando en cargar el audio. Puedes reintentar o abrir el audio en otra pestana.';
-                status.classList.add('error');
-              }
-            }
-          }, 12000);
-          audio.play().catch(function() {
-            btn.disabled = false;
-            btn.innerHTML = '&#8635; Reintentar';
-            if (status) {
-              status.textContent = 'El navegador no pudo iniciar el audio. Toca reintentar o usa el control nativo.';
-              status.classList.add('error');
-            }
-          });
-        }
-      }
+  var button = container.querySelector('[data-mobile-action="play-inline"]');
+  if (!button) return;
+  var audio = container.querySelector('.mobile-sheet-player audio');
+  var status = container.querySelector('[data-mobile-audio-status]');
+  function update(label,message,error) {
+    button.textContent = label;
+    status.textContent = message;
+    status.classList.toggle('error',!!error);
+  }
+  audio.addEventListener('playing',function() { update('❚❚ Pausar','Reproduciendo…'); });
+  audio.addEventListener('waiting',function() { status.textContent = 'Cargando audio…'; });
+  audio.addEventListener('pause',function() {
+    if (!audio.ended) update('▶ Reanudar','Pausado.');
+  });
+  audio.addEventListener('ended',function() { update('↻ Reproducir de nuevo','Reproducción finalizada.'); });
+  audio.addEventListener('error',function() { update('↻ Reintentar','No se pudo cargar el audio. Puedes reintentar o abrir la fuente.',true); });
+  button.addEventListener('click',function() {
+    if (!audio.paused) { audio.pause(); return; }
+    if (audio.error) audio.load();
+    status.textContent = 'Cargando audio…';
+    audio.play().catch(function() {
+      update('↻ Reintentar','Puedes reintentar o usar el control del reproductor.',true);
     });
   });
 }
@@ -4398,7 +4345,14 @@ function initMobileAudioSheet() {
   bottomSheet.close.addEventListener('click', function(e) {
     e.preventDefault();
     e.stopPropagation();
-    closeMobilePointDetails();
+    window.mapMobileNavigation.back();
+  });
+  bottomSheet.sheet.addEventListener('keydown',function(event) {
+    if (event.key === 'Escape') { event.preventDefault(); window.mapMobileNavigation.back(); }
+  });
+  window.matchMedia('(max-width: 768px)').addEventListener('change',function(event) {
+    if (event.matches) map.cooperativeGestures.enable();
+    else { map.cooperativeGestures.disable(); closeMobilePointDetails(); }
   });
 }
 
@@ -4466,7 +4420,7 @@ function openSoundGroup(points, coordinates) {
     var action = document.createElement('small');
     action.textContent = p.location + ' · Escuchar →';
     button.appendChild(name); button.appendChild(title); button.appendChild(action);
-    button.addEventListener('click', function() { flyToPoint(p); });
+    button.addEventListener('click', function() { flyToPoint(p,{mapTap:true}); });
     item.appendChild(button); list.appendChild(item);
   });
   root.appendChild(list);
@@ -4477,8 +4431,11 @@ function openSoundGroup(points, coordinates) {
     sheet.classList.add('open', 'sound-group-sheet');
     sheet.setAttribute('aria-hidden', 'false');
     bottomSheet.state = 'open';
+    setSheetBackground(true);
     body.scrollTop = 0;
     setMobileSheetState('collapsed');
+    window.mapMobileNavigation.panel({name:'group',ids:soundGroupContext.ids,coordinates:coordinates});
+    window.scrollTo(0,0);
   } else {
     map.easeTo({ center: coordinates, duration: 200 });
     var popup = new maplibregl.Popup({ className: 'sound-group-popup', closeButton: true, closeOnClick: false, maxWidth: '420px', anchor: 'center' })
@@ -4514,7 +4471,7 @@ function openSoundPointSelection(event) {
   var features = map.queryRenderedFeatures(event.point, { layers: ['unclustered-point'] });
   var points = pointsForSoundFeatures(features);
   if (points.length > 1) openSoundGroup(points, features[0].geometry.coordinates);
-  else if (points.length === 1) flyToPoint(points[0]);
+  else if (points.length === 1) flyToPoint(points[0],{mapTap:true});
 }
 
 function soundGroupBackHTML(p) {
@@ -4533,17 +4490,22 @@ function bindSoundGroupBack(container) {
   });
 }
 
-function flyToPoint(p) {
+function flyToPoint(p, options) {
   soundGroupRequest++;
   if (currentPopup) { currentPopup.remove(); currentPopup = null; }
   activePointId = p.id;
   trackAnalyticsEvent('open_point', p.id);
-  map.flyTo({ center: p.coords, zoom: Math.max(map.getZoom(), 11), speed: 1.2, curve: 1.4 });
+  var isMobile = isMobileViewport();
+  if (!isMobile) {
+    map.flyTo({ center: p.coords, zoom: Math.max(map.getZoom(), 11), speed: 1.2, curve: 1.4 });
+  } else {
+    map.stop();
+    mobileReturnCamera = mobileReturnCamera || {center:map.getCenter().toArray(),zoom:map.getZoom(),bearing:map.getBearing(),pitch:map.getPitch()};
+    if (!(options && options.mapTap)) map.jumpTo({center:p.coords,zoom:Math.max(map.getZoom(),11)});
+  }
   document.querySelectorAll('.point-item').forEach(function(el) {
     el.classList.toggle('active', String(el.dataset.id) === String(p.id));
   });
-  var isMobile = window.matchMedia('(max-width: 768px)').matches;
-
   if (isMobile) {
     openMobilePointDetails(p);
   } else {
@@ -4556,6 +4518,26 @@ function flyToPoint(p) {
     currentPopup.on('close', function() { activePointId = null; currentPopup = null; });
   }
 }
+
+window.restoreMobileMapView = function(state) {
+  soundGroupRequest++;
+  if (state.name !== 'help') closeOnboarding(true);
+  closeMobilePointDetails();
+  window.scrollTo(0,0);
+  if (state.name === 'list' || state.name === 'filters') openMobilePanel(state.name);
+  else if (state.name === 'help') openOnboarding();
+  else if (state.name === 'detail') {
+    var point = SOUND_POINTS.find(function(p){ return String(p.id) === state.id; });
+    soundGroupContext = state.group || null;
+    mobileReturnCamera = state.returnCamera || null;
+    if (point) flyToPoint(point,{mapTap:true});
+  } else if (state.name === 'group') {
+    openSoundGroup(getFilteredPoints().filter(function(p){return state.ids.includes(String(p.id));}),state.coordinates);
+  } else {
+    soundGroupContext = null;
+    if (state.name === 'map') map.getCanvas().focus({preventScroll:true});
+  }
+};
 
 function bindAudioAnalytics(container, point) {
   if (!container || !point) return;
@@ -4879,36 +4861,27 @@ function buildMobileSheetHTML(p) {
     var embedUrl = convertToSpotifyEmbed(p.spotify);
     var isLong = p.spotify.indexOf('/playlist/') !== -1 || p.spotify.indexOf('/show/') !== -1;
     var h = isLong ? 232 : 152;
-    listenButton =
-      '<button class="mobile-listen-primary" type="button" data-mobile-action="focus-player">' +
-        '&#9654; Escuchar aqui' +
-      '</button>';
+    listenButton = '';
     player =
         '<div class="mobile-sheet-player spotify-wrap" tabindex="-1">' +
-        '<iframe src="' + embedUrl + '" height="' + h + '" ' +
+        '<iframe src="' + embedUrl + '" height="' + h + '" title="Reproductor de Spotify" ' +
           'allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" ' +
-          'loading="lazy"></iframe>' +
+          'loading="lazy"></iframe><a class="audio-link" target="_blank" rel="noopener noreferrer" href="' + p.spotify + '">Abrir en Spotify ↗</a>' +
       '</div>';
   } else if (pointHasAudio(p)) {
     if (p.audio_kind === 'file') {
       var mobileAudioSrc = getAudioSource(p);
-      listenButton =
-        '<button class="mobile-listen-primary" type="button" data-mobile-action="' + (isCitizenSubmission(p) ? 'focus-player' : 'play-inline') + '">' +
-          '&#9654; Escuchar' +
-        '</button>';
+      listenButton = isCitizenSubmission(p) ? '' : '<button class="mobile-listen-primary" type="button" data-mobile-action="play-inline">&#9654; Escuchar</button>';
       player =
         '<div class="mobile-sheet-player audio-wrap" tabindex="-1">' +
           (isCitizenSubmission(p)
             ? protectedAudioPlayerHTML(p)
-            : '<audio controls preload="none" playsinline data-audio-src="' + mobileAudioSrc + '"></audio>' +
+            : '<audio controls preload="none" playsinline src="' + mobileAudioSrc + '"></audio>' +
               '<div class="mobile-audio-status" data-mobile-audio-status>Listo para cargar al reproducir.</div>' +
               '<a class="audio-link" data-analytics-audio="1" href="' + mobileAudioSrc + '" target="_blank" rel="noopener noreferrer">Abrir audio</a>') +
         '</div>';
     } else {
-      listenButton =
-        '<button class="mobile-listen-primary" type="button" data-mobile-action="focus-player">' +
-          '&#9654; Escuchar aqui' +
-        '</button>';
+      listenButton = '';
       player =
         '<div class="mobile-sheet-player audio-wrap" tabindex="-1">' +
           '<iframe src="' + p.audio + '" width="100%" height="180" frameborder="0" scrolling="no" allowfullscreen ' +
@@ -4925,11 +4898,10 @@ function buildMobileSheetHTML(p) {
     '<div class="mobile-sheet-kicker">' +
       '<span style="color:' + srcType.color + '">' + srcType.icon + ' ' + srcType.label + '</span>' +
     '</div>' +
-    '<h2 class="mobile-sheet-title">' + p.title + '</h2>' +
+    '<h2 class="mobile-sheet-title" tabindex="-1">' + p.title + '</h2>' +
     '<div class="mobile-sheet-location">' + p.location + '</div>' +
+    listenButton + player +
     soundLocationDetailsHTML(p) +
-    player +
-    listenButton +
     programEpisodesHTML(p) +
     '<p class="mobile-sheet-desc">' + p.description + '</p>' +
     '<div class="mobile-sheet-meta">' +
