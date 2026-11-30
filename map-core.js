@@ -3254,7 +3254,10 @@ var fabBtn       = document.getElementById('fab-add');
 var modalOverlay = document.getElementById('modal-overlay');
 var pendingCoords = null;
 var tempMarker    = null;
-var nextId        = SOUND_POINTS.length + 1;
+var nextId        = SOUND_POINTS.reduce(function(maxId, point) {
+  var id = Number(point.id);
+  return Number.isFinite(id) ? Math.max(maxId, id) : maxId;
+}, 0) + 1;
 
 /* Poblar categorias en modal */
 var catSelect = document.getElementById('f-category');
