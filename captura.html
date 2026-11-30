@@ -1551,7 +1551,7 @@
             <span id="recording-indicator" class="recording-indicator" hidden><span class="recording-dot" aria-hidden="true"></span><span>Grabación activa</span> <output id="recording-clock" aria-label="Tiempo grabado" aria-live="off">00:00:00</output> <output id="recording-size" aria-label="Tamaño registrado" aria-live="off"></output></span>
             <button type="button" id="stop-recording" class="big-action record-action" hidden>DETENER GRABACIÓN</button>
           </div>
-          <p class="recording-local-note">Mientras grabas se conserva un borrador temporal en este dispositivo para recuperar el audio ante una interrupción. Puedes descargarlo o eliminarlo antes de decidir si deseas enviarlo. Máximo: 100 MB.</p>
+          <p class="recording-local-note">Mientras grabas se conserva un borrador temporal en este dispositivo para recuperar el audio ante una interrupción. Puedes descargarlo o eliminarlo antes de decidir si deseas enviarlo. Puedes grabar y descargar hasta 100 MB. El servidor admite actualmente envíos de hasta 50 MB; si tu audio supera ese tamaño, descárgalo para conservarlo.</p>
           <div id="recording-recovery" class="recording-recovery" hidden><a id="download-recording">Descargar mi audio</a> <button type="button" id="discard-recording">Eliminar borrador</button></div>
           <button type="button" id="restore-recording" hidden>Recuperar borrador local</button>
 
@@ -2767,6 +2767,10 @@
     function userFacingSubmitError(error) {
       var detail = error && error.message ? error.message : '';
       var lower = detail.toLowerCase();
+
+      if ((error && error.status === 413) || lower.indexOf('entitytoolarge') !== -1 || lower.indexOf('exceeded the maximum allowed size') !== -1) {
+        return 'El servidor admite actualmente envíos de hasta 50 MB. Tu audio sigue disponible en esta página: descárgalo antes de cerrarla.';
+      }
 
       if (lower.indexOf('failed to fetch') !== -1 || lower.indexOf('networkerror') !== -1) {
         return 'No pudimos conectar con el servidor. Revisa tu internet e intenta de nuevo.';
