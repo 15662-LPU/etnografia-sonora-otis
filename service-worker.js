@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'punto-cero-';
-const CACHE_NAME = 'punto-cero-shell-v15-remove-unrelated';
+const CACHE_NAME = 'punto-cero-shell-v16-program-origins';
 const SHELL_ASSETS = [
   './',
   './index.html'

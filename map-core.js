@@ -26,856 +26,2545 @@ var CATEGORIES = {
    El link se convierte automaticamente al formato embed.
 ================================================================= */
 var SOUND_POINTS = [
-
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     ACAPULCO, GUERRERO â€” zona cero del huracan
-  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
   {
-    id: 1,
-    title: 'Clavados al vacio: la Quebrada despues de Otis',
-    location: 'La Quebrada, Acapulco, Guerrero',
-    category: 'cultural',
-    description: 'Podcast testimonial de Asi como suena sobre los clavadistas de La Quebrada y su lucha por mantener viva la tradicion despues de que el huracan destruyera el mirador y las instalaciones.',
-    recorder: 'Asi como suena',
-    date: 'Nov 2023',
-    duration: '32:42',
-    tags: ['La Quebrada', 'clavadistas', 'tradicion', 'reconstruccion simbolica'],
-    coords: [-99.9047, 16.8447],
-    spotify: 'https://open.spotify.com/episode/4k4Enz9OeGWukxB2Rrqqav',
-    importance: 4,
+    "id": 1,
+    "title": "Clavados al vacio: la Quebrada despues de Otis",
+    "location": "Ciudad de México",
+    "category": "cultural",
+    "description": "Podcast testimonial de Asi como suena sobre los clavadistas de La Quebrada y su lucha por mantener viva la tradicion despues de que el huracan destruyera el mirador y las instalaciones.",
+    "recorder": "Asi como suena",
+    "date": "Nov 2023",
+    "duration": "32:42",
+    "tags": [
+      "La Quebrada",
+      "clavadistas",
+      "tradicion",
+      "reconstruccion simbolica"
+    ],
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "spotify": "https://open.spotify.com/episode/4k4Enz9OeGWukxB2Rrqqav",
+    "importance": 4,
+    "program_identity": "spotify:show:1GYHuElvtebmLW5SRT1xAV",
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. La directora de producción declara su actividad en Así Como Suena/Puro Contenido en CDMX. La Quebrada es lugar de reporteo; se propone separar ambos. Confirmar base editorial del programa para este episodio; la reportería en La Quebrada sí está documentada. No certificar que todo se grabó en CDMX.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://lalista.asicomosuena.mx/el-equipo"
+        },
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://mx.linkedin.com/in/yissel-ibarra-63b1a04"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
   },
   {
-    id: 2,
-    title: 'Ciclon Otis Acapulco',
-    location: 'Acapulco de Juarez, Guerrero',
-    category: 'urbano',
-    description: 'Testimonio descriptivo de los primeros momentos tras el impacto del huracan categoria 5. Audio documental desde el centro de Acapulco con voces de testigos directos.',
-    recorder: 'Huracan Otis (podcast)',
-    date: 'Oct 2023',
-    duration: '6:23',
-    tags: ['devastacion', 'categoria 5', 'Acapulco', 'testimonio'],
-    coords: [-99.8945, 16.8531],
-    spotify: 'https://open.spotify.com/episode/1asX0QjjOpAPsE5y2GwwtT',
-    importance: 5,
+    "id": 2,
+    "title": "Ciclon Otis Acapulco",
+    "location": "Acapulco de Juarez, Guerrero",
+    "category": "urbano",
+    "description": "Testimonio descriptivo de los primeros momentos tras el impacto del huracan categoria 5. Audio documental desde el centro de Acapulco con voces de testigos directos.",
+    "recorder": "Huracan Otis (podcast)",
+    "date": "Oct 2023",
+    "duration": "6:23",
+    "tags": [
+      "devastacion",
+      "categoria 5",
+      "Acapulco",
+      "testimonio"
+    ],
+    "coords": [
+      -99.8945,
+      16.8531
+    ],
+    "spotify": "https://open.spotify.com/episode/1asX0QjjOpAPsE5y2GwwtT",
+    "importance": 5,
+    "program_identity": "spotify:show:7lyPljwwaWPRd18I9nYXp7"
   },
   {
-    id: 5,
-    title: 'Los efectos del huracan Otis a los empresarios de Acapulco',
-    location: 'Zona Diamante, Acapulco, Guerrero',
-    category: 'trabajo',
-    description: 'Episodio del podcast EL CEO sobre el impacto economico en el sector empresarial y hotelero de la Zona Diamante, la zona turistica de mayor inversion en Acapulco.',
-    recorder: 'EL CEO',
-    date: 'Nov 2023',
-    duration: '1:47',
-    tags: ['economia', 'turismo', 'empresarios', 'Zona Diamante'],
-    coords: [-99.8600, 16.7900],
-    spotify: 'https://open.spotify.com/episode/1AB0zxMU6AFGLqQNI3mM7V',
-    importance: 5,
+    "id": 5,
+    "title": "Los efectos del huracan Otis a los empresarios de Acapulco",
+    "location": "Ciudad de México",
+    "category": "trabajo",
+    "description": "Episodio del podcast EL CEO sobre el impacto economico en el sector empresarial y hotelero de la Zona Diamante, la zona turistica de mayor inversion en Acapulco.",
+    "recorder": "EL CEO",
+    "date": "Nov 2023",
+    "duration": "1:47",
+    "tags": [
+      "economia",
+      "turismo",
+      "empresarios",
+      "Zona Diamante"
+    ],
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "spotify": "https://open.spotify.com/episode/1AB0zxMU6AFGLqQNI3mM7V",
+    "importance": 5,
+    "program_identity": "spotify:show:34AnhByT4CaKEcraejcISB",
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. EL CEO declara sede en Santa Fe, CDMX. Zona Diamante corresponde al tema empresarial del episodio. Estudio y coordenadas exactas sin acreditar.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://mx.linkedin.com/company/el-ceo"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
   },
   {
-    id: 9,
-    title: 'Testimonio: Casa AFECTADA por el huracan Otis',
-    location: "Metepec, Estado de México",
-    category: 'trabajo',
-    description: 'Recorrido testimonial por una vivienda popular en la Colonia Renacimiento, una de las zonas mas damnificadas. Producido por Delirio Arquitectonico, documenta el dano estructural y la perdida habitacional.',
-    recorder: 'Delirio Arquitectonico',
-    date: 'Nov 2023',
-    duration: '12:38',
-    tags: ['vivienda', 'perdida habitacional', 'dano estructural', 'Renacimiento'],
-    coords: [-99.60548, 19.25227],
-    content_place: "Acapulco, Guerrero",
-    location_review: {"date": "2026-11-30", "basis": "producer_base", "precision": "locality", "note": "Ubicación aproximada de la localidad donde se establece el productor NM14; no identifica el estudio de este episodio.", "sources": [{"title": "NM14: contacto en Metepec", "url": "https://nm14.com/site/"}], "geocoding": {"provider": "OpenStreetMap / Nominatim", "query_url": "https://nominatim.openstreetmap.org/search?q=Metepec%2C+Estado+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1", "osm_type": "node", "osm_id": 2141796682, "display_name": "Metepec, Estado de México, 52140, México"}},
-    spotify: 'https://open.spotify.com/episode/1TmNoMq7S1Q3IN9loTn1Z7',
+    "id": 9,
+    "title": "Testimonio: Casa AFECTADA por el huracan Otis",
+    "location": "Metepec, Estado de México",
+    "category": "trabajo",
+    "description": "Recorrido testimonial por una vivienda popular en la Colonia Renacimiento, una de las zonas mas damnificadas. Producido por Delirio Arquitectonico, documenta el dano estructural y la perdida habitacional.",
+    "recorder": "Delirio Arquitectonico",
+    "date": "Nov 2023",
+    "duration": "12:38",
+    "tags": [
+      "vivienda",
+      "perdida habitacional",
+      "dano estructural",
+      "Renacimiento"
+    ],
+    "coords": [
+      -99.60548,
+      19.25227
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. Spotify vincula Delirio Arquitectónico con NM14 y su web; NM14 declara contacto en Metepec. La colonia Renacimiento representa el inmueble narrado, no la base del productor. Destino referido a la base pública del productor; falta verificar estudio específico y continuidad histórica.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://nm14.com/site/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Metepec%2C+Estado+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "node",
+        "osm_id": 2141796682,
+        "display_name": "Metepec, Estado de México, 52140, México"
+      }
+    },
+    "spotify": "https://open.spotify.com/episode/1TmNoMq7S1Q3IN9loTn1Z7",
+    "program_identity": "spotify:show:6ZO6sGuZMfdq5QqhjOPP2V"
   },
   {
-    id: 10,
-    title: 'Ep. 32 | Vivimos un apocalipsis con el huracan Otis',
-    location: 'Acapulco de Juarez, Guerrero',
-    category: 'ritual',
-    description: 'Testimonio vivencial extendido de Radical Podcast. Sobrevivientes narran la noche del impacto, el colapso de los servicios basicos y el trauma colectivo vivido en los dias sin luz, agua ni comunicacion.',
-    recorder: 'Radical Podcast',
-    date: 'Nov 2023',
-    duration: '1:21:24',
-    tags: ['trauma colectivo', 'sobrevivientes', 'colapso', 'Acapulco'],
-    coords: [-99.9100, 16.8200],
-    spotify: 'https://open.spotify.com/episode/6WBlF4TE7iKMCNA2OWtOdV',
-    importance: 5,
+    "id": 10,
+    "title": "Ep. 32 | Vivimos un apocalipsis con el huracan Otis",
+    "location": "Acapulco de Juarez, Guerrero",
+    "category": "ritual",
+    "description": "Testimonio vivencial extendido de Radical Podcast. Sobrevivientes narran la noche del impacto, el colapso de los servicios basicos y el trauma colectivo vivido en los dias sin luz, agua ni comunicacion.",
+    "recorder": "Radical Podcast",
+    "date": "Nov 2023",
+    "duration": "1:21:24",
+    "tags": [
+      "trauma colectivo",
+      "sobrevivientes",
+      "colapso",
+      "Acapulco"
+    ],
+    "coords": [
+      -99.91,
+      16.82
+    ],
+    "spotify": "https://open.spotify.com/episode/6WBlF4TE7iKMCNA2OWtOdV",
+    "importance": 5,
+    "program_identity": "spotify:show:4sVitJnfpYbMvhv5jpo6cE"
   },
   {
-    id: 14,
-    title: 'Acceso 95.7 EP128: El poder de la radio tras el huracan Otis',
-    location: 'Acapulco, Guerrero',
-    category: 'cultural',
-    description: 'La estacion Acceso 95.7 FM documenta como la radio local se convirtio en el unico medio de comunicacion cuando internet y la telefonia colapsaron. La fractura comunicacional y el papel de la radio de emergencia.',
-    recorder: 'Acceso 95.7',
-    date: 'Nov 2023',
-    duration: '27:22',
-    tags: ['radio', 'emergencia', 'comunicacion', 'fractura comunicacional'],
-    coords: [-99.8800, 16.8350],
-    spotify: 'https://open.spotify.com/episode/7z4ut2sgaCVrixu9NWE9XJ',
-    importance: 5,
+    "id": 14,
+    "title": "Acceso 95.7 EP128: El poder de la radio tras el huracan Otis",
+    "location": "Acapulco, Guerrero",
+    "category": "cultural",
+    "description": "La estacion Acceso 95.7 FM documenta como la radio local se convirtio en el unico medio de comunicacion cuando internet y la telefonia colapsaron. La fractura comunicacional y el papel de la radio de emergencia.",
+    "recorder": "Acceso 95.7",
+    "date": "Nov 2023",
+    "duration": "27:22",
+    "tags": [
+      "radio",
+      "emergencia",
+      "comunicacion",
+      "fractura comunicacional"
+    ],
+    "coords": [
+      -99.88,
+      16.835
+    ],
+    "spotify": "https://open.spotify.com/episode/7z4ut2sgaCVrixu9NWE9XJ",
+    "importance": 5
   },
   {
-    id: 16,
-    title: 'Huracan Otis: Como se vio y se sintio la ayuda',
-    location: 'Acapulco de Juarez, Guerrero',
-    category: 'cultural',
-    description: 'Podcast vivencial de Rapidamente y a la moda sobre como llego la ayuda humanitaria a las colonias populares de Acapulco: quienes la distribuyeron, quienes quedaron fuera y como se organizaron los vecinos.',
-    recorder: 'Rapidamente y a la moda',
-    date: 'Nov 2023',
-    duration: '15:53',
-    tags: ['ayuda humanitaria', 'solidaridad', 'colonias', 'organizacion'],
-    coords: [-99.8750, 16.8650],
-    spotify: 'https://open.spotify.com/episode/3cSt2tR26HH1lk1hUf2cbK',
+    "id": 16,
+    "title": "Huracan Otis: Como se vio y se sintio la ayuda",
+    "location": "Acapulco de Juarez, Guerrero",
+    "category": "cultural",
+    "description": "Podcast vivencial de Rapidamente y a la moda sobre como llego la ayuda humanitaria a las colonias populares de Acapulco: quienes la distribuyeron, quienes quedaron fuera y como se organizaron los vecinos.",
+    "recorder": "Rapidamente y a la moda",
+    "date": "Nov 2023",
+    "duration": "15:53",
+    "tags": [
+      "ayuda humanitaria",
+      "solidaridad",
+      "colonias",
+      "organizacion"
+    ],
+    "coords": [
+      -99.875,
+      16.865
+    ],
+    "spotify": "https://open.spotify.com/episode/3cSt2tR26HH1lk1hUf2cbK",
+    "program_identity": "spotify:show:4HCKlxhMJRUBDo7pH8deAg"
   },
   {
-    id: 17,
-    title: 'Acapulco en el ojo del huracan Otis. Como reconstruirlo?',
-    location: 'Acapulco de Juarez, Guerrero',
-    category: 'urbano',
-    description: 'Podcast testimonial de Palabras en Movimiento con voces de arquitectos, vecinos y funcionarios sobre el proceso de reconstruccion urbana: para quien, como y con que recursos se reconstruye Acapulco.',
-    recorder: 'Palabras en Movimiento',
-    date: 'Nov 2023',
-    duration: '49:12',
-    tags: ['reconstruccion', 'urbanismo', 'Acapulco', 'experiencia territorial'],
-    coords: [-99.9000, 16.8600],
-    spotify: 'https://open.spotify.com/episode/1D9gm3qRLrtcroicGKXyGJ',
-    importance: 4,
-  },
-
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     COYUCA DE BENITEZ, GUERRERO â€” zona costera afectada
-  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-  {
-    id: 20,
-    title: 'Del huracan a la reconstruccion participativa: reflexiones a un ano de Otis',
-    location: 'Coyuca de Benitez, Guerrero',
-    category: 'trabajo',
-    description: 'Podcast comunitario de Cooperacion Comunitaria sobre el proceso de reconstruccion participativa en municipios costeros de Guerrero: asambleas vecinales, toma de decisiones colectiva y organizacion social desde abajo.',
-    recorder: 'Cooperacion Comunitaria',
-    date: 'Oct 2024',
-    duration: '8:47',
-    tags: ['reconstruccion participativa', 'comunidad', 'Costa Grande', 'Guerrero'],
-    coords: [-100.0833, 16.9833],
-    spotify: 'https://open.spotify.com/episode/5CDFXH4A6XNTXHjPjLRyHc',
-  },
-
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     CHILPANCINGO, GUERRERO â€” capital del estado
-  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-  {
-    id: 8,
-    title: 'Huracan Otis â€” Derecho en Contexto',
-    location: "Chihuahua, Chihuahua",
-    category: 'urbano',
-    description: 'Episodio del podcast juridico Derecho en Contexto que analiza el marco legal de la respuesta al desastre, los derechos de los afectados y las obligaciones del Estado mexicano ante la catastrofe.',
-    recorder: 'Derecho en Contexto',
-    date: 'Nov 2023',
-    duration: '49:23',
-    tags: ['derecho', 'institucional', 'Guerrero', 'afectados'],
-    coords: [-106.07675, 28.63687],
-    content_place: "Acapulco y Guerrero",
-    location_review: {"date": "2026-11-30", "basis": "program_origin", "precision": "locality", "note": "Ubicación aproximada de la ciudad de origen del programa o emisora; no identifica el lugar de los testimonios ni un estudio exacto.", "sources": [{"title": "Derecho en Contexto: Anulación del Plan B", "url": "https://www.ivoox.com/anulacion-del-plan-b-audios-mp3_rf_111438064_1.html"}], "geocoding": {"provider": "OpenStreetMap / Nominatim", "query_url": "https://nominatim.openstreetmap.org/search?q=Chihuahua%2C+Chihuahua%2C+Mexico&format=jsonv2&limit=3&addressdetails=1", "osm_type": "node", "osm_id": 273587922, "display_name": "Chihuahua, Municipio de Chihuahua, Chihuahua, 31000, México"}},
-    spotify: 'https://open.spotify.com/episode/5RFjW6Hk0cDqVgFVGx87k4',
+    "id": 17,
+    "title": "Acapulco en el ojo del huracan Otis. Como reconstruirlo?",
+    "location": "Ciudad de México",
+    "category": "urbano",
+    "description": "Podcast testimonial de Palabras en Movimiento con voces de arquitectos, vecinos y funcionarios sobre el proceso de reconstruccion urbana: para quien, como y con que recursos se reconstruye Acapulco.",
+    "recorder": "Palabras en Movimiento",
+    "date": "Nov 2023",
+    "duration": "49:12",
+    "tags": [
+      "reconstruccion",
+      "urbanismo",
+      "Acapulco",
+      "experiencia territorial"
+    ],
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "spotify": "https://open.spotify.com/episode/1D9gm3qRLrtcroicGKXyGJ",
+    "importance": 4,
+    "program_identity": "spotify:show:09jgsN8dEIQZ7tyMFMffWo",
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. Spotify y el sitio de Movimiento Ciudadano identifican al productor nacional. Debe verificarse la sede concreta del programa antes de reemplazar Acapulco. Identidad del productor confirmada; su oficina nacional no acredita por sí sola lugar de grabación o emisión.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://movimientociudadano.mx/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
   },
   {
-    id: 12,
-    title: 'Huracan Otis - Resiliencia del estado de Guerrero',
-    location: 'Chilpancingo, Guerrero',
-    category: 'cultural',
-    description: 'Reflexion sobre la capacidad de recuperacion del estado de Guerrero: narrativa de resiliencia comunitaria, memoria del desastre y esperanza en la reconstruccion desde la capital guerrerense.',
-    recorder: 'Huracan Otis â€“ Resiliencia Guerrero',
-    date: 'Nov 2023',
-    duration: '3:18',
-    tags: ['resiliencia', 'Guerrero', 'recuperacion', 'memoria'],
-    coords: [-99.5100, 17.5400],
-    spotify: 'https://open.spotify.com/episode/3V25DWHV9kwdJscC5iAleH',
-  },
-
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     TAXCO, GUERRERO â€” polo cultural
-  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-  {
-    id: 24,
-    title: 'Huracan Otis la ultima leccion',
-    location: 'Taxco, Guerrero',
-    category: 'cultural',
-    description: 'Ensayo sonoro del podcast Escalona Poetas en extincion. Reflexiona sobre la memoria, el aprendizaje y lo que el huracan Otis revela sobre la fragilidad de lo construido y la permanencia de lo humano en Guerrero.',
-    recorder: 'Escalona Poetas en extincion',
-    date: 'Nov 2023',
-    duration: '18:04',
-    tags: ['ensayo', 'memoria', 'poesia', 'Guerrero'],
-    coords: [-99.6011, 18.5571],
-    spotify: 'https://open.spotify.com/episode/3eoS94a4IlUKUSq03iJFlz',
-    importance: 5,
-  },
-
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     IGUALA, GUERRERO â€” musica popular
-  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-  {
-    id: 26,
-    title: 'El Corrido del Huracan Otis',
-    location: "Piedra Ancha, Ometepec, Guerrero",
-    category: 'cultural',
-    description: 'Corrido popular de Los Donnys de Guerrero que narra la noche del huracan, el miedo de la gente y la destruccion de Acapulco al ritmo de la musica de banda guerrerense. Narrativa popular del desastre.',
-    recorder: 'Los Donnys de Guerrero',
-    date: 'Nov 2023',
-    duration: '4:15',
-    tags: ['corrido', 'musica popular', 'Guerrero', 'narrativa popular'],
-    coords: [-98.36167, 16.58778],
-    content_place: "Acapulco y Guerrero",
-    location_review: {"date": "2026-11-30", "basis": "artist_origin", "precision": "locality", "note": "Ubicación aproximada de la localidad de origen del artista; no identifica el estudio de grabación.", "sources": [{"title": "AMS Records: biografía de Los Donnys de Guerrero", "url": "https://amsrecords.com.mx/losdonysdeguerrero/"}], "geocoding": {"provider": "OpenStreetMap / Nominatim", "query_url": "https://nominatim.openstreetmap.org/search?q=Piedra+Ancha%2C+Ometepec%2C+Guerrero%2C+Mexico&format=jsonv2&limit=3&addressdetails=1", "osm_type": "node", "osm_id": 849908994, "display_name": "Piedra Ancha, Ometepec, Guerrero, México"}},
-    spotify: 'https://open.spotify.com/track/6orJCgkvZJbTcShb7So29C',
-  },
-
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     ZIHUATANEJO, GUERRERO â€” Costa Grande
-  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-  {
-    id: 27,
-    title: 'Huracan Otis â€” Pavel Salinas y su Fugitivo Show',
-    location: 'Zihuatanejo, Guerrero',
-    category: 'cultural',
-    description: 'Cancion popular de Pavel Salinas y su Fugitivo Show sobre el huracan Otis desde la Costa Grande de Guerrero. Memoria musical que transforma la tragedia en narrativa sonora colectiva.',
-    recorder: 'Pavel Salinas y su Fugitivo Show',
-    date: 'Nov 2023',
-    duration: '5:51',
-    tags: ['cancion', 'musica popular', 'Costa Grande', 'memorias musicales'],
-    coords: [-101.5547, 17.6404],
-    spotify: 'https://open.spotify.com/track/2ivZgv0GPmNcZ0LcfGqUik',
-  },
-
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     CIUDAD DE MEXICO â€” cobertura mediatica nacional
-  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-  {
-    id: 3,
-    title: '59. El del huracan Otis',
-    location: 'Ciudad de Mexico',
-    category: 'cultural',
-    description: 'Episodio reflexivo del podcast Banal sobre el significado social del huracan Otis, la cobertura mediatica y lo que el desastre revela sobre las prioridades politicas y la indiferencia desde la capital.',
-    recorder: 'Banal',
-    date: 'Nov 2023',
-    duration: '39:28',
-    tags: ['reflexion social', 'medios', 'CDMX', 'cobertura'],
-    coords: [-99.1332, 19.4326],
-    spotify: 'https://open.spotify.com/episode/2NtovO38IHmedxwZA9Gyjq',
-    importance: 5,
+    "id": 20,
+    "title": "Del huracan a la reconstruccion participativa: reflexiones a un ano de Otis",
+    "location": "Ciudad de México",
+    "category": "trabajo",
+    "description": "Podcast comunitario de Cooperacion Comunitaria sobre el proceso de reconstruccion participativa en municipios costeros de Guerrero: asambleas vecinales, toma de decisiones colectiva y organizacion social desde abajo.",
+    "recorder": "Cooperacion Comunitaria",
+    "date": "Oct 2024",
+    "duration": "8:47",
+    "tags": [
+      "reconstruccion participativa",
+      "comunidad",
+      "Costa Grande",
+      "Guerrero"
+    ],
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "spotify": "https://open.spotify.com/episode/5CDFXH4A6XNTXHjPjLRyHc",
+    "program_identity": "spotify:show:7CR5Oh5YQA3gSdsNTVqP9C",
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. La productora Cooperación Comunitaria declara domicilio en Coyoacán; el episodio trata de reconstrucción en Acapulco rural. Coyuca no acredita el origen del programa. La organización realiza trabajo de campo: confirmar si esta pieza salió de la sede editorial o fue producida localmente.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://cooperacioncomunitaria.org/wp-content/uploads/2024/05/Informe-anual-2023_digital_29-mayo-comprimido.pdf"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
   },
   {
-    id: 4,
-    title: '112. Contradebate | Huracan Otis, "fenomeno meteorologico unico"',
-    location: 'Ciudad de Mexico',
-    category: 'urbano',
-    description: 'Debate politico-periodistico de Contralinea Audio que cuestiona la clasificacion oficial del huracan como "fenomeno unico" y analiza la responsabilidad institucional del gobierno federal y estatal.',
-    recorder: 'Contralinea Audio',
-    date: 'Nov 2023',
-    duration: '1:01:22',
-    tags: ['debate', 'institucional', 'critica', 'Contralinea'],
-    coords: [-99.1664, 19.4284],
-    spotify: 'https://open.spotify.com/episode/7zGBSlzmAz58hq5QNFKlJD',
-    importance: 4,
+    "id": 8,
+    "title": "Huracan Otis â€” Derecho en Contexto",
+    "location": "Chihuahua, Chihuahua",
+    "category": "urbano",
+    "description": "Episodio del podcast juridico Derecho en Contexto que analiza el marco legal de la respuesta al desastre, los derechos de los afectados y las obligaciones del Estado mexicano ante la catastrofe.",
+    "recorder": "Derecho en Contexto",
+    "date": "Nov 2023",
+    "duration": "49:23",
+    "tags": [
+      "derecho",
+      "institucional",
+      "Guerrero",
+      "afectados"
+    ],
+    "coords": [
+      -106.07675,
+      28.63687
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. Spotify identifica a Jacques Adrián Jácquez Flores como productor; una emisión del mismo programa y conductores se presenta desde la ciudad de Chihuahua. Chilpancingo no corresponde a ese origen. Estudio y coordenadas exactas sin acreditar.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://www.ivoox.com/anulacion-del-plan-b-audios-mp3_rf_111438064_1.html"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Chihuahua%2C+Chihuahua%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "node",
+        "osm_id": 273587922,
+        "display_name": "Chihuahua, Municipio de Chihuahua, Chihuahua, 31000, México"
+      }
+    },
+    "spotify": "https://open.spotify.com/episode/5RFjW6Hk0cDqVgFVGx87k4",
+    "program_identity": "spotify:show:7guXkG2kBPqyDe4v49xJJi"
   },
   {
-    id: 6,
-    title: 'Huracan Otis arraso con todo en Acapulco, incluso con la droga',
-    location: 'Ciudad de Mexico',
-    category: 'urbano',
-    description: 'Cronica periodistica de Territorio Rojo / Nacion Criminal sobre la destruccion del narcotrafico y sus estructuras en Acapulco. El huracan como elemento disruptor del crimen organizado en la ciudad.',
-    recorder: 'Territorio Rojo / Nacion Criminal',
-    date: 'Nov 2023',
-    duration: '4:26',
-    tags: ['cronica', 'crimen organizado', 'destruccion urbana', 'periodismo'],
-    coords: [-99.1500, 19.3600],
-    spotify: 'https://open.spotify.com/episode/4KvosPoBud1J4Vp0PWUvbe',
+    "id": 12,
+    "title": "Huracan Otis - Resiliencia del estado de Guerrero",
+    "location": "Chilpancingo, Guerrero",
+    "category": "cultural",
+    "description": "Reflexion sobre la capacidad de recuperacion del estado de Guerrero: narrativa de resiliencia comunitaria, memoria del desastre y esperanza en la reconstruccion desde la capital guerrerense.",
+    "recorder": "Huracan Otis â€“ Resiliencia Guerrero",
+    "date": "Nov 2023",
+    "duration": "3:18",
+    "tags": [
+      "resiliencia",
+      "Guerrero",
+      "recuperacion",
+      "memoria"
+    ],
+    "coords": [
+      -99.51,
+      17.54
+    ],
+    "spotify": "https://open.spotify.com/episode/3V25DWHV9kwdJscC5iAleH"
   },
   {
-    id: 7,
-    title: 'Huracan Otis: Acapulco, la destruccion de un paraiso',
-    location: 'Ciudad de Mexico',
-    category: 'urbano',
-    description: 'Podcast analitico de Complot Politica Ficcion sobre el colapso de Acapulco como destino turistico y simbolo nacional, las implicaciones politicas y quien pagara la reconstruccion.',
-    recorder: 'Complot Politica Ficcion',
-    date: 'Nov 2023',
-    duration: '22:22',
-    tags: ['analisis', 'politica', 'colapso territorial', 'turismo'],
-    coords: [-99.2000, 19.4500],
-    spotify: 'https://open.spotify.com/episode/4NaqiorS7mAoD95rVB9zYN',
+    "id": 24,
+    "title": "Huracan Otis la ultima leccion",
+    "location": "Taxco, Guerrero",
+    "category": "cultural",
+    "description": "Ensayo sonoro del podcast Escalona Poetas en extincion. Reflexiona sobre la memoria, el aprendizaje y lo que el huracan Otis revela sobre la fragilidad de lo construido y la permanencia de lo humano en Guerrero.",
+    "recorder": "Escalona Poetas en extincion",
+    "date": "Nov 2023",
+    "duration": "18:04",
+    "tags": [
+      "ensayo",
+      "memoria",
+      "poesia",
+      "Guerrero"
+    ],
+    "coords": [
+      -99.6011,
+      18.5571
+    ],
+    "spotify": "https://open.spotify.com/episode/3eoS94a4IlUKUSq03iJFlz",
+    "importance": 5,
+    "program_identity": "spotify:show:069CpDrk02DuNnSnNeDbpJ"
   },
   {
-    id: 11,
-    title: 'Beneficios Fiscales para afectados por el huracan Otis â€” Educarte Fiscal',
-    location: 'Ciudad de Mexico',
-    category: 'trabajo',
-    description: 'Podcast tecnico del IMEFI TV sobre los decretos fiscales, deducciones especiales y beneficios tributarios para empresas y personas fisicas afectadas por el huracan Otis en el estado de Guerrero.',
-    recorder: 'IMEFI TV',
-    date: 'Nov 2023',
-    duration: '41:17',
-    tags: ['fiscal', 'beneficios', 'IMEFI', 'reconstruccion economica'],
-    coords: [-99.2800, 19.3700],
-    spotify: 'https://open.spotify.com/episode/7yDRJJmvzDnVOVpUeQxpIZ',
+    "id": 26,
+    "title": "El Corrido del Huracan Otis",
+    "location": "Piedra Ancha, Ometepec, Guerrero",
+    "category": "cultural",
+    "description": "Corrido popular de Los Donnys de Guerrero que narra la noche del huracan, el miedo de la gente y la destruccion de Acapulco al ritmo de la musica de banda guerrerense. Narrativa popular del desastre.",
+    "recorder": "Los Donnys de Guerrero",
+    "date": "Nov 2023",
+    "duration": "4:15",
+    "tags": [
+      "corrido",
+      "musica popular",
+      "Guerrero",
+      "narrativa popular"
+    ],
+    "coords": [
+      -98.36167,
+      16.58778
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "artist_origin",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la localidad de origen del artista; no identifica el estudio de grabación.",
+      "sources": [
+        {
+          "title": "AMS Records: biografía de Los Donnys de Guerrero",
+          "url": "https://amsrecords.com.mx/losdonysdeguerrero/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Piedra+Ancha%2C+Ometepec%2C+Guerrero%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "node",
+        "osm_id": 849908994,
+        "display_name": "Piedra Ancha, Ometepec, Guerrero, México"
+      }
+    },
+    "spotify": "https://open.spotify.com/track/6orJCgkvZJbTcShb7So29C"
   },
   {
-    id: 13,
-    title: '71.- Huracan Otis, las victimas de siempre',
-    location: 'Ciudad de Mexico',
-    category: 'urbano',
-    description: 'Episodio critico de Utopia50 sobre como el huracan Otis expuso las desigualdades estructurales de Mexico: la vulnerabilidad de los mas pobres, la lentitud del auxilio y la desproteccion historica.',
-    recorder: 'Utopia50',
-    date: 'Nov 2023',
-    duration: '6:58',
-    tags: ['desigualdad', 'vulnerabilidad', 'critica social', 'victimas'],
-    coords: [-99.1250, 19.4600],
-    spotify: 'https://open.spotify.com/episode/5AMI1ZbvPaUZQ4zWxRBa3F',
-    importance: 4,
+    "id": 27,
+    "title": "Huracan Otis â€” Pavel Salinas y su Fugitivo Show",
+    "location": "Zihuatanejo, Guerrero",
+    "category": "cultural",
+    "description": "Cancion popular de Pavel Salinas y su Fugitivo Show sobre el huracan Otis desde la Costa Grande de Guerrero. Memoria musical que transforma la tragedia en narrativa sonora colectiva.",
+    "recorder": "Pavel Salinas y su Fugitivo Show",
+    "date": "Nov 2023",
+    "duration": "5:51",
+    "tags": [
+      "cancion",
+      "musica popular",
+      "Costa Grande",
+      "memorias musicales"
+    ],
+    "coords": [
+      -101.5547,
+      17.6404
+    ],
+    "spotify": "https://open.spotify.com/track/2ivZgv0GPmNcZ0LcfGqUik"
   },
   {
-    id: 15,
-    title: 'Las lecciones que nos dejo el huracan Otis en materia de riesgos asegurados',
-    location: "Puebla, Puebla",
-    category: 'trabajo',
-    description: 'Analisis de Parmenas Radio sobre el mercado de seguros y las lecciones del huracan Otis: cobertura insuficiente en zonas costeras, riesgos no asegurados y el futuro de la proteccion financiera ante desastres.',
-    recorder: 'Parmenas Radio',
-    date: 'Dic 2023',
-    duration: '27:48',
-    tags: ['seguros', 'riesgo', 'aprendizajes', 'finanzas'],
-    coords: [-98.19815, 19.0438],
-    content_place: "Acapulco y Guerrero",
-    location_review: {"date": "2026-11-30", "basis": "station_origin", "precision": "locality", "note": "Ubicación aproximada de la ciudad de origen del programa o emisora; no identifica el lugar de los testimonios ni un estudio exacto.", "sources": [{"title": "Pármenas Radio: presentación y contacto", "url": "https://parmenasradio.org/"}], "geocoding": {"provider": "OpenStreetMap / Nominatim", "query_url": "https://nominatim.openstreetmap.org/search?q=Puebla%2C+Puebla%2C+Mexico&format=jsonv2&limit=3&addressdetails=1", "osm_type": "node", "osm_id": 245792117, "display_name": "Puebla, Municipio de Puebla, Puebla, 72000, México"}},
-    spotify: 'https://open.spotify.com/episode/3N7vTNXpQ94uJGBj897qRn',
+    "id": 3,
+    "title": "59. El del huracan Otis",
+    "location": "Ciudad de México",
+    "category": "cultural",
+    "description": "Episodio reflexivo del podcast Banal sobre el significado social del huracan Otis, la cobertura mediatica y lo que el desastre revela sobre las prioridades politicas y la indiferencia desde la capital.",
+    "recorder": "Banal",
+    "date": "Nov 2023",
+    "duration": "39:28",
+    "tags": [
+      "reflexion social",
+      "medios",
+      "CDMX",
+      "cobertura"
+    ],
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "spotify": "https://open.spotify.com/episode/2NtovO38IHmedxwZA9Gyjq",
+    "importance": 5,
+    "program_identity": "spotify:show:2078N0Fk3cdM600x3QXlNk",
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. Spotify identifica Antifaz como productor; la productora declara cabina en Hipódromo, CDMX. Estudio y coordenadas exactas sin acreditar.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://antifaz.org.mx/wp-content/uploads/2025/03/convocatoria_antifaz.pdf"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
   },
   {
-    id: 18,
-    title: 'Debemos centrar la discusion del Huracan Otis en el actuar de AMLO?',
-    location: 'Ciudad de Mexico',
-    category: 'urbano',
-    description: 'Debate social del podcast Fuera de Tono sobre si la discusion publica debia centrarse en la respuesta presidencial o en las necesidades urgentes de los sobrevivientes. Debate pÃºblico sobre el rol del Estado.',
-    recorder: 'Fuera de Tono',
-    date: 'Nov 2023',
-    duration: '32:12',
-    tags: ['debate', 'AMLO', 'respuesta gubernamental', 'politica'],
-    coords: [-99.1550, 19.4200],
-    spotify: 'https://open.spotify.com/episode/1lpmcMY33wN6Ka13SMY5Wn',
+    "id": 4,
+    "title": "112. Contradebate | Huracan Otis, \"fenomeno meteorologico unico\"",
+    "location": "Ciudad de México",
+    "category": "urbano",
+    "description": "Debate politico-periodistico de Contralinea Audio que cuestiona la clasificacion oficial del huracan como \"fenomeno unico\" y analiza la responsabilidad institucional del gobierno federal y estatal.",
+    "recorder": "Contralinea Audio",
+    "date": "Nov 2023",
+    "duration": "1:01:22",
+    "tags": [
+      "debate",
+      "institucional",
+      "critica",
+      "Contralinea"
+    ],
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "spotify": "https://open.spotify.com/episode/7zGBSlzmAz58hq5QNFKlJD",
+    "importance": 4,
+    "program_identity": "spotify:show:3nAmd7dJawnjGebdA9pYkz",
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. El directorio del propio medio documenta la redacción de Contralínea en CDMX. Estudio y coordenadas exactas sin acreditar.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://contralinea.com.mx/wp-content/uploads/2026/03/Contralinea-994.pdf"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
   },
   {
-    id: 19,
-    title: 'Reflexiones despues del Huracan Otis â€” la desigualdad en Mexico es asesina',
-    location: 'Ciudad de Mexico',
-    category: 'ritual',
-    description: 'Podcast reflexivo de Calabozos y Dragones sobre la elaboracion emocional colectiva del desastre: como procesar el dolor, la culpa y la rabia, y por que la desigualdad estructural convierte fenomenos naturales en tragedias sociales.',
-    recorder: 'Calabozos y Dragones',
-    date: 'Nov 2023',
-    duration: '44:59',
-    tags: ['elaboracion emocional', 'desigualdad', 'duelo colectivo', 'reflexion'],
-    coords: [-99.1350, 19.4350],
-    spotify: 'https://open.spotify.com/episode/2QU9y1emPbRbMkGRPB772X',
+    "id": 6,
+    "title": "Huracan Otis arraso con todo en Acapulco, incluso con la droga",
+    "location": "Ciudad de México",
+    "category": "urbano",
+    "description": "Cronica periodistica de Territorio Rojo / Nacion Criminal sobre la destruccion del narcotrafico y sus estructuras en Acapulco. El huracan como elemento disruptor del crimen organizado en la ciudad.",
+    "recorder": "Territorio Rojo / Nacion Criminal",
+    "date": "Nov 2023",
+    "duration": "4:26",
+    "tags": [
+      "cronica",
+      "crimen organizado",
+      "destruccion urbana",
+      "periodismo"
+    ],
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "spotify": "https://open.spotify.com/episode/4KvosPoBud1J4Vp0PWUvbe",
+    "program_identity": "spotify:show:2AaPXQaoI5yZKEMeGHMppx",
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. Spotify identifica a MVS como productor; el domicilio institucional de MVS Radio está en CDMX. Estudio y coordenadas exactas sin acreditar.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://mvsradio.com/wp-content/uploads/2021/11/API-MVS-ENTRETENIMIENTO.pdf"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    },
+    "related_episodes": [
+      {
+        "title": "Después de Otis, Guerrero y el tráfico de medicamentos",
+        "date": "2023-11-08",
+        "url": "https://open.spotify.com/episode/61m1Jz2yBZTMUxXl7tkpVV"
+      }
+    ],
+    "merged_point_ids": [
+      49
+    ]
   },
   {
-    id: 21,
-    title: 'Huracan Otis: las claves para evitar la tragedia',
-    location: 'Ciudad de Mexico',
-    category: 'natural',
-    description: 'Podcast periodistico de La Silla Rota sobre las fallas del sistema de alerta temprana, el debate cientifico sobre la intensificacion rapida del huracan y las reformas necesarias para prevenir tragedias similares.',
-    recorder: 'La Silla Rota',
-    date: 'Nov 2023',
-    duration: '50:02',
-    tags: ['prevencion', 'alerta temprana', 'periodismo', 'SMN'],
-    coords: [-99.1450, 19.4200],
-    spotify: 'https://open.spotify.com/episode/22chFTmgGuu97XJJq3K3BD',
+    "id": 7,
+    "title": "Huracan Otis: Acapulco, la destruccion de un paraiso",
+    "location": "Ciudad de Mexico",
+    "category": "urbano",
+    "description": "Podcast analitico de Complot Politica Ficcion sobre el colapso de Acapulco como destino turistico y simbolo nacional, las implicaciones politicas y quien pagara la reconstruccion.",
+    "recorder": "Complot Politica Ficcion",
+    "date": "Nov 2023",
+    "duration": "22:22",
+    "tags": [
+      "analisis",
+      "politica",
+      "colapso territorial",
+      "turismo"
+    ],
+    "coords": [
+      -99.2,
+      19.45
+    ],
+    "spotify": "https://open.spotify.com/episode/4NaqiorS7mAoD95rVB9zYN",
+    "program_identity": "spotify:show:1dl2huh6mflvFdFZK76A4H"
   },
   {
-    id: 23,
-    title: 'La condicion humana ante tragedias como el huracan Otis',
-    location: 'Ciudad de Mexico',
-    category: 'ritual',
-    description: 'Reflexion de Fernanda Familiar y Emilio Vallesvidrio sobre la condicion humana ante las catastrofes: como emerge la solidaridad, como se procesa el trauma y el papel de los medios en la cobertura del dolor ajeno.',
-    recorder: 'Fernanda Familiar / Emilio Vallesvidrio',
-    date: 'Nov 2023',
-    duration: '8:34',
-    tags: ['condicion humana', 'solidaridad', 'medios', 'reflexion'],
-    coords: [-99.2100, 19.4100],
-    spotify: 'https://open.spotify.com/episode/1LUZPckPHIfLgRwICIgCMr',
+    "id": 11,
+    "title": "Beneficios Fiscales para afectados por el huracan Otis â€” Educarte Fiscal",
+    "location": "Ciudad de México",
+    "category": "trabajo",
+    "description": "Podcast tecnico del IMEFI TV sobre los decretos fiscales, deducciones especiales y beneficios tributarios para empresas y personas fisicas afectadas por el huracan Otis en el estado de Guerrero.",
+    "recorder": "IMEFI TV",
+    "date": "Nov 2023",
+    "duration": "41:17",
+    "tags": [
+      "fiscal",
+      "beneficios",
+      "IMEFI",
+      "reconstruccion economica"
+    ],
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "spotify": "https://open.spotify.com/episode/7yDRJJmvzDnVOVpUeQxpIZ",
+    "program_identity": "spotify:show:5ymvfjRSXKyNUbOorsQSRv",
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. IMEFI documenta sede en Coyoacán, CDMX. Hay otras sedes; no está acreditada la posición exacta del marcador actual. Estudio y coordenadas exactas sin acreditar.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://imefi.com/contacto/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
   },
   {
-    id: 25,
-    title: 'Hubo suficiente tiempo para alertar sobre la amenaza del huracan Otis?',
-    location: 'Ciudad de Mexico',
-    category: 'natural',
-    description: 'Periodismo critico de Aristegui Noticias que cuestiona al Servicio Meteorologico Nacional sobre los tiempos de alerta, los protocolos fallidos y la responsabilidad del Estado ante la intensificacion extraordinaria del huracan.',
-    recorder: 'Aristegui',
-    date: 'Nov 2023',
-    duration: '21:07',
-    tags: ['alerta temprana', 'responsabilidad estatal', 'SMN', 'Aristegui'],
-    coords: [-99.1800, 19.4150],
-    spotify: 'https://open.spotify.com/episode/2gwpxrA0Lmrysy9KV8GUMb',
-  },
-
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-     MONTERREY, NUEVO LEON â€” sector construccion
-  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-  {
-    id: 22,
-    title: '165 [Radio] Infraestructura y construccion: danos del huracan Otis',
-    location: 'Monterrey, Nuevo Leon',
-    category: 'trabajo',
-    description: 'Radio tecnica de Viverent desde el sector inmobiliario y de construccion de Monterrey: inventario de danos, retos tecnicos de la reconstruccion y el mercado de vivienda en Acapulco post-desastre.',
-    recorder: 'Viverent',
-    date: 'Nov 2023',
-    duration: '25:02',
-    tags: ['infraestructura', 'construccion', 'inmobiliario', 'Monterrey'],
-    coords: [-100.3161, 25.6866],
-    spotify: 'https://open.spotify.com/episode/19dFpR67zQd7m6PQfVw2VN',
-  },
-
-  /* --------------------------------------------------
-     PUNTO DE IMPACTO A TIERRA -- Autoetnografia Sonora
-  -------------------------------------------------- */
-  {
-    id: 28,
-    title: 'Prueba de Audio - Autoetnografia Sonora (Impacto Otis)',
-    location: 'Costa de Guerrero - Punto de Impacto, Huracan Otis',
-    category: 'ritual',
-    description: 'Autoetnografia sonora propia. Registro desde el punto geografico donde el Huracan Otis toco tierra en la costa de Guerrero el 25 de octubre de 2023. Diario reflexivo de campo.',
-    recorder: 'Gilberto (autoetnografia)',
-    date: 'Oct 2023',
-    duration: '--:--',
-    tags: ['autoetnografia', 'impacto', 'Otis', 'costa', 'Guerrero'],
-    coords: [-99.9, 16.8],
-    spotify: null,
-    audio: 'puntocero-otis-mezcla1.mp3',
-    audio_mobile: 'puntocero-otis-mezcla1.mp3',
-    audio_kind: 'file',
-    importance: 5,
-  },
-
-  /* --------------------------------------------------
-     NUEVOS PUNTOS SONOROS (Bloque 2)
-  -------------------------------------------------- */
-  {
-    id: 29,
-    title: 'Huracán Otis: Los desastres naturales ponen en jaque a los gobiernos',
-    location: 'Ciudad de México',
-    category: 'cultural',
-    description: 'Análisis político sobre cómo el huracán Otis y otros desastres naturales evidencian las fallas de los gobiernos en materia de prevención y respuesta.',
-    recorder: 'Política Déjà Vu',
-    date: 'Nov 2, 2023',
-    duration: '26 min',
-    tags: ['gobierno', 'desastre', 'CDMX', 'SMN', 'Otis'],
-    coords: [-99.14, 19.43],
-    spotify: 'https://open.spotify.com/episode/73HpjLXeanFg4TLjSP4lNM',
+    "id": 13,
+    "title": "71.- Huracan Otis, las victimas de siempre",
+    "location": "Ciudad de Mexico",
+    "category": "urbano",
+    "description": "Episodio critico de Utopia50 sobre como el huracan Otis expuso las desigualdades estructurales de Mexico: la vulnerabilidad de los mas pobres, la lentitud del auxilio y la desproteccion historica.",
+    "recorder": "Utopia50",
+    "date": "Nov 2023",
+    "duration": "6:58",
+    "tags": [
+      "desigualdad",
+      "vulnerabilidad",
+      "critica social",
+      "victimas"
+    ],
+    "coords": [
+      -99.125,
+      19.46
+    ],
+    "spotify": "https://open.spotify.com/episode/5AMI1ZbvPaUZQ4zWxRBa3F",
+    "importance": 4,
+    "program_identity": "spotify:show:6CvwMOO7qFVMkCXPPdubSO"
   },
   {
-    id: 30,
-    title: '26.Oct.23 - El huracán Otis dejó devastado a Acapulco',
-    location: 'Acapulco, Guerrero',
-    category: 'urbano',
-    description: 'Crónica inmediata del día después del impacto: hoteles destrozados, incomunicación total y la magnitud de la devastación en Acapulco.',
-    recorder: 'Tu Shot',
-    date: 'Oct 26, 2023',
-    duration: '10 min',
-    tags: ['Acapulco', 'impacto', 'hoteles', 'devastación', 'Otis'],
-    coords: [-99.8945, 16.8531],
-    spotify: 'https://open.spotify.com/episode/6ewRgtE2rf5HMp7V1R2sqx',
+    "id": 15,
+    "title": "Las lecciones que nos dejo el huracan Otis en materia de riesgos asegurados",
+    "location": "Puebla, Puebla",
+    "category": "trabajo",
+    "description": "Analisis de Parmenas Radio sobre el mercado de seguros y las lecciones del huracan Otis: cobertura insuficiente en zonas costeras, riesgos no asegurados y el futuro de la proteccion financiera ante desastres.",
+    "recorder": "Parmenas Radio",
+    "date": "Dic 2023",
+    "duration": "27:48",
+    "tags": [
+      "seguros",
+      "riesgo",
+      "aprendizajes",
+      "finanzas"
+    ],
+    "coords": [
+      -98.19815,
+      19.0438
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. La propia emisora declara que transmite desde Puebla. La ubicación actual en Ciudad de México contradice ese origen. Estudio y coordenadas exactas sin acreditar.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://parmenasradio.org/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Puebla%2C+Puebla%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "node",
+        "osm_id": 245792117,
+        "display_name": "Puebla, Municipio de Puebla, Puebla, 72000, México"
+      }
+    },
+    "spotify": "https://open.spotify.com/episode/3N7vTNXpQ94uJGBj897qRn",
+    "program_identity": "spotify:show:6lQSEAIceyAkz7IHQE1biA"
   },
   {
-    id: 31,
-    title: 'Huracán Otis en cifras: esto costará la reconstrucción de Acapulco',
-    location: 'Ciudad de México',
-    category: 'urbano',
-    description: 'Análisis económico sobre el costo de la reconstrucción de Acapulco y Guerrero tras el paso del huracán Otis categoría 5.',
-    recorder: 'MVS Noticias - Luis Cárdenas',
-    date: 'Oct 31, 2023',
-    duration: '18 min',
-    tags: ['economía', 'reconstrucción', 'Guerrero', 'Acapulco', 'Otis'],
-    coords: [-99.17, 19.43],
-    spotify: 'https://open.spotify.com/episode/3TwyZetbadhkqXc7fdpcOZ',
+    "id": 18,
+    "title": "Debemos centrar la discusion del Huracan Otis en el actuar de AMLO?",
+    "location": "Ciudad de Mexico",
+    "category": "urbano",
+    "description": "Debate social del podcast Fuera de Tono sobre si la discusion publica debia centrarse en la respuesta presidencial o en las necesidades urgentes de los sobrevivientes. Debate pÃºblico sobre el rol del Estado.",
+    "recorder": "Fuera de Tono",
+    "date": "Nov 2023",
+    "duration": "32:12",
+    "tags": [
+      "debate",
+      "AMLO",
+      "respuesta gubernamental",
+      "politica"
+    ],
+    "coords": [
+      -99.155,
+      19.42
+    ],
+    "spotify": "https://open.spotify.com/episode/1lpmcMY33wN6Ka13SMY5Wn",
+    "program_identity": "spotify:show:2YTw3DmhlZMwrP798p2D1b"
   },
   {
-    id: 32,
-    title: 'N+Diario | Acapulco lucha por levantarse a más de dos meses del impacto del huracán Otis',
-    location: 'Acapulco, Guerrero',
-    category: 'urbano',
-    description: 'Crónica de recuperación: Acapulco dos meses después de Otis, con el turismo comenzando a regresar y los retos que aún enfrentan los habitantes.',
-    recorder: 'N+ Diario',
-    date: 'Ene 2, 2024',
-    duration: '6 min',
-    tags: ['recuperación', 'Acapulco', 'turismo', 'dos meses', 'Otis'],
-    coords: [-99.88, 16.86],
-    spotify: 'https://open.spotify.com/episode/6dIWThG5JfgWLOgHuSjLEc',
+    "id": 19,
+    "title": "Reflexiones despues del Huracan Otis â€” la desigualdad en Mexico es asesina",
+    "location": "Ciudad de Mexico",
+    "category": "ritual",
+    "description": "Podcast reflexivo de Calabozos y Dragones sobre la elaboracion emocional colectiva del desastre: como procesar el dolor, la culpa y la rabia, y por que la desigualdad estructural convierte fenomenos naturales en tragedias sociales.",
+    "recorder": "Calabozos y Dragones",
+    "date": "Nov 2023",
+    "duration": "44:59",
+    "tags": [
+      "elaboracion emocional",
+      "desigualdad",
+      "duelo colectivo",
+      "reflexion"
+    ],
+    "coords": [
+      -99.135,
+      19.435
+    ],
+    "spotify": "https://open.spotify.com/episode/2QU9y1emPbRbMkGRPB772X",
+    "program_identity": "spotify:show:4LHcPKIcvV16AVlkfItwTI"
   },
   {
-    id: 33,
-    title: 'La noche que Acapulco murió',
-    location: "Ciudad de México",
-    category: 'ritual',
-    description: 'Testimonio del marinero Ulises, quien naufragó durante el huracán Otis. Relato de supervivencia en el mar durante la noche del impacto del ciclón categoría 5.',
-    recorder: 'Delirios Crónicos',
-    date: 'Abr 21, 2024',
-    duration: '49 min',
-    tags: ['testimonio', 'marinero', 'náufrago', 'bahía', 'Otis'],
-    coords: [-99.13318, 19.43263],
-    content_place: "Bahía de Acapulco, Guerrero",
-    location_review: {"date": "2026-11-30", "basis": "station_origin", "precision": "locality", "note": "Ubicación aproximada de la ciudad de origen del programa o emisora; no identifica el lugar de los testimonios ni un estudio exacto.", "sources": [{"title": "Ibero 90.9: Delirios Crónicos", "url": "https://ibero909.fm/la-redaccion-dice/delirios-cronicos-busca-historias-para-su-tercera-temporada-podcast-ibero-909/"}, {"title": "Ibero 90.9: domicilio institucional", "url": "https://ibero909.fm/legales/aviso-legal-y-de-privacidad/"}], "geocoding": {"provider": "OpenStreetMap / Nominatim", "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1", "osm_type": "relation", "osm_id": 17483459, "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"}},
-    spotify: 'https://open.spotify.com/episode/4p0XBCS9vUS1hsmdtDXp47',
+    "id": 21,
+    "title": "Huracan Otis: las claves para evitar la tragedia",
+    "location": "Ciudad de México",
+    "category": "natural",
+    "description": "Podcast periodistico de La Silla Rota sobre las fallas del sistema de alerta temprana, el debate cientifico sobre la intensificacion rapida del huracan y las reformas necesarias para prevenir tragedias similares.",
+    "recorder": "La Silla Rota",
+    "date": "Nov 2023",
+    "duration": "50:02",
+    "tags": [
+      "prevencion",
+      "alerta temprana",
+      "periodismo",
+      "SMN"
+    ],
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "spotify": "https://open.spotify.com/episode/22chFTmgGuu97XJJq3K3BD",
+    "program_identity": "spotify:show:5QlBAuAJCIbXwnSSjfwyq1",
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. Spotify identifica la alianza La Silla Rota/Heraldo y su emisión por Heraldo Radio; la sede editorial documentada es CDMX. Estudio y coordenadas exactas sin acreditar.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/166332/8voInforme-CDMX.pdf"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
   },
   {
-    id: 34,
-    title: 'Huracán Otis en Acapulco: Aspirantes a coordinar la 4T hacen pausa a sus giras para apoyar a los afectados',
-    location: 'Acapulco, Guerrero',
-    category: 'urbano',
-    description: 'Nota informativa sobre la respuesta política al huracán Otis: aspirantes de Morena suspenden actividades en solidaridad con los damnificados de Guerrero.',
-    recorder: 'Primera Plana: Noticias',
-    date: 'Oct 27, 2023',
-    duration: '5 min',
-    tags: ['política', '4T', 'Acapulco', 'Morena', 'Otis'],
-    coords: [-99.90, 16.85],
-    spotify: 'https://open.spotify.com/episode/4QQxNJJdyR3LkI6uY4i4DL',
+    "id": 23,
+    "title": "La condicion humana ante tragedias como el huracan Otis",
+    "location": "Ciudad de México",
+    "category": "ritual",
+    "description": "Reflexion de Fernanda Familiar y Emilio Vallesvidrio sobre la condicion humana ante las catastrofes: como emerge la solidaridad, como se procesa el trauma y el papel de los medios en la cobertura del dolor ajeno.",
+    "recorder": "Fernanda Familiar / Emilio Vallesvidrio",
+    "date": "Nov 2023",
+    "duration": "8:34",
+    "tags": [
+      "condicion humana",
+      "solidaridad",
+      "medios",
+      "reflexion"
+    ],
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "spotify": "https://open.spotify.com/episode/1LUZPckPHIfLgRwICIgCMr",
+    "program_identity": "spotify:show:3YQPh0prbxr4bTB0vqfJwy",
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. El catálogo del INE ubica el programa de Fernanda Familiar en Imagen, CDMX. Estudio y coordenadas exactas sin acreditar.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://www.ine.mx/wp-content/uploads/2024/04/INE-DEPP-Catalogo-de-programas-de-campan%CC%83a-PEF-2023-2024-01-04-24.pdf"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
   },
   {
-    id: 35,
-    title: 'Almas que Penan en Catástrofes, tras el Huracán Otis en Acapulco',
-    location: 'Acapulco, Guerrero',
-    category: 'ritual',
-    description: 'La vidente Irma Latham comparte su testimonio sobre las almas que penan tras las catástrofes, incluyendo las víctimas del huracán Otis en Acapulco.',
-    recorder: 'Podcast Sobrenatural',
-    date: 'Nov 2, 2023',
-    duration: '40 min',
-    tags: ['espiritual', 'almas', 'catástrofe', 'Acapulco', 'Otis'],
-    coords: [-99.87, 16.84],
-    spotify: 'https://open.spotify.com/episode/7xhsBUTeJSpIA83HIPG7CQ',
+    "id": 25,
+    "title": "Hubo suficiente tiempo para alertar sobre la amenaza del huracan Otis?",
+    "location": "Ciudad de Mexico",
+    "category": "natural",
+    "description": "Periodismo critico de Aristegui Noticias que cuestiona al Servicio Meteorologico Nacional sobre los tiempos de alerta, los protocolos fallidos y la responsabilidad del Estado ante la intensificacion extraordinaria del huracan.",
+    "recorder": "Aristegui",
+    "date": "Nov 2023",
+    "duration": "21:07",
+    "tags": [
+      "alerta temprana",
+      "responsabilidad estatal",
+      "SMN",
+      "Aristegui"
+    ],
+    "coords": [
+      -99.18,
+      19.415
+    ],
+    "spotify": "https://open.spotify.com/episode/2gwpxrA0Lmrysy9KV8GUMb",
+    "program_identity": "spotify:show:4Gs3zvG9lo14yISBrGAaGh"
   },
   {
-    id: 36,
-    title: 'Huracán Otis deja daños devastadores en Acapulco',
-    location: 'Acapulco, Guerrero',
-    category: 'urbano',
-    description: 'Reporte de la primera plana: el huracán Otis categoría 5 dejó incomunicada la costa de Guerrero causando daños devastadores.',
-    recorder: 'Primera Plana: Noticias',
-    date: 'Oct 26, 2023',
-    duration: '4 min',
-    tags: ['noticias', 'Acapulco', 'devastación', 'incomunicación', 'Otis'],
-    coords: [-99.86, 16.85],
-    spotify: 'https://open.spotify.com/episode/6rbvzWSX35hhWCwJdCIlgS',
+    "id": 22,
+    "title": "165 [Radio] Infraestructura y construccion: danos del huracan Otis",
+    "location": "Monterrey, Nuevo Leon",
+    "category": "trabajo",
+    "description": "Radio tecnica de Viverent desde el sector inmobiliario y de construccion de Monterrey: inventario de danos, retos tecnicos de la reconstruccion y el mercado de vivienda en Acapulco post-desastre.",
+    "recorder": "Viverent",
+    "date": "Nov 2023",
+    "duration": "25:02",
+    "tags": [
+      "infraestructura",
+      "construccion",
+      "inmobiliario",
+      "Monterrey"
+    ],
+    "coords": [
+      -100.3161,
+      25.6866
+    ],
+    "spotify": "https://open.spotify.com/episode/19dFpR67zQd7m6PQfVw2VN",
+    "program_identity": "spotify:show:4aUtLLRv2R4cIF2bb4L99w"
   },
   {
-    id: 37,
-    title: '¡Va que va! - Así vivió nuestro CEO el huracán "Otis" en Acapulco',
-    location: 'Acapulco, Guerrero',
-    category: 'trabajo',
-    description: 'Entrevista con Arturo Tronco, director general de Peña Colorada, sobre cómo vivió el embate del huracán Otis en Acapulco y su periplo para salir de la devastación.',
-    recorder: 'Peña Colorada - Va que va',
-    date: 'Nov 23, 2023',
-    duration: '34 min',
-    tags: ['testimonio', 'empresa', 'CEO', 'Acapulco', 'Otis'],
-    coords: [-99.89, 16.83],
-    spotify: 'https://open.spotify.com/episode/6HUv6smnp2S1TlCel1Jisx',
+    "id": 28,
+    "title": "Prueba de Audio - Autoetnografia Sonora (Impacto Otis)",
+    "location": "Costa de Guerrero - Punto de Impacto, Huracan Otis",
+    "category": "ritual",
+    "description": "Autoetnografia sonora propia. Registro desde el punto geografico donde el Huracan Otis toco tierra en la costa de Guerrero el 25 de octubre de 2023. Diario reflexivo de campo.",
+    "recorder": "Gilberto (autoetnografia)",
+    "date": "Oct 2023",
+    "duration": "--:--",
+    "tags": [
+      "autoetnografia",
+      "impacto",
+      "Otis",
+      "costa",
+      "Guerrero"
+    ],
+    "coords": [
+      -99.9,
+      16.8
+    ],
+    "spotify": null,
+    "audio": "puntocero-otis-mezcla1.mp3",
+    "audio_mobile": "puntocero-otis-mezcla1.mp3",
+    "audio_kind": "file",
+    "importance": 5
   },
   {
-    id: 38,
-    title: 'Solidaridad: Aeroméxico ofrece transporte gratuito a afectados por el huracán Otis',
-    location: 'Ciudad de México',
-    category: 'urbano',
-    description: 'Aeroméxico anuncia puente aéreo gratuito para afectados de Acapulco, dando prioridad a mujeres, niños y personas vulnerables tras el paso de Otis. Producción externa; contenido sobre Acapulco/Otis.',
-    recorder: 'Cafeína x Sopitas.com',
-    date: 'Oct 27, 2023',
-    duration: '5 min',
-    tags: ['aeropuerto', 'ayuda', 'Aeroméxico', 'Acapulco', 'Otis'],
-    coords: [-99.1332, 19.4326],
-    spotify: 'https://open.spotify.com/episode/2cdLeOlXskRhdsomPOX4KU',
+    "id": 29,
+    "title": "Huracán Otis: Los desastres naturales ponen en jaque a los gobiernos",
+    "location": "Ciudad de México",
+    "category": "cultural",
+    "description": "Análisis político sobre cómo el huracán Otis y otros desastres naturales evidencian las fallas de los gobiernos en materia de prevención y respuesta.",
+    "recorder": "Política Déjà Vu",
+    "date": "Nov 2, 2023",
+    "duration": "26 min",
+    "tags": [
+      "gobierno",
+      "desastre",
+      "CDMX",
+      "SMN",
+      "Otis"
+    ],
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "spotify": "https://open.spotify.com/episode/73HpjLXeanFg4TLjSP4lNM",
+    "program_identity": "spotify:show:5qIS4GuPgw4EEaEHoXuOxg",
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. N+ identifica Política Déjà Vu en su catálogo y declara domicilio institucional en CDMX. Estudio y coordenadas exactas sin acreditar.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://www.nmas.com.mx/podcasts/"
+        },
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://www.nmas.com.mx/politica-de-privacidad/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
   },
   {
-    id: 39,
-    title: 'Huracán Otis devasta Acapulco, entrevista con Lía Limón y cambios en Metrobús',
-    location: 'Ciudad de México',
-    category: 'urbano',
-    description: 'Noticiero con entrevista a meteorólogos de Conagua sobre el comportamiento de Otis al pasar de tormenta tropical a huracán categoría 5 en pocas horas.',
-    recorder: 'Noticiero de Nacho Lozano en Chilango',
-    date: 'Oct 25, 2023',
-    duration: '49 min',
-    tags: ['Conagua', 'meteorología', 'CDMX', 'Acapulco', 'Otis'],
-    coords: [-99.16, 19.42],
-    spotify: 'https://open.spotify.com/episode/5OtA9dMbt1rbo6qydHfhNa',
+    "id": 30,
+    "title": "26.Oct.23 - El huracán Otis dejó devastado a Acapulco",
+    "location": "Acapulco, Guerrero",
+    "category": "urbano",
+    "description": "Crónica inmediata del día después del impacto: hoteles destrozados, incomunicación total y la magnitud de la devastación en Acapulco.",
+    "recorder": "Tu Shot",
+    "date": "Oct 26, 2023",
+    "duration": "10 min",
+    "tags": [
+      "Acapulco",
+      "impacto",
+      "hoteles",
+      "devastación",
+      "Otis"
+    ],
+    "coords": [
+      -99.8945,
+      16.8531
+    ],
+    "spotify": "https://open.spotify.com/episode/6ewRgtE2rf5HMp7V1R2sqx",
+    "program_identity": "spotify:show:5Gka9laolwx0TzJ0biYpxz"
   },
   {
-    id: 40,
-    title: 'Huracán Otis suma muertos, desaparecidos y daños en Acapulco y varios municipios de Guerrero',
-    location: 'Guerrero',
-    category: 'urbano',
-    description: 'Edición de Expansión Daily con balance de víctimas, desaparecidos y daños en Acapulco y municipios de Guerrero tras el paso del huracán Otis.',
-    recorder: 'Expansión Daily',
-    date: 'Oct 27, 2023',
-    duration: '20 min',
-    tags: ['víctimas', 'desaparecidos', 'Guerrero', 'Acapulco', 'Otis'],
-    coords: [-99.50, 17.55],
-    spotify: 'https://open.spotify.com/episode/501YOBtl3RCHYDn9LE1bM2',
+    "id": 31,
+    "title": "Huracán Otis en cifras: esto costará la reconstrucción de Acapulco",
+    "location": "Ciudad de México",
+    "category": "urbano",
+    "description": "Análisis económico sobre el costo de la reconstrucción de Acapulco y Guerrero tras el paso del huracán Otis categoría 5.",
+    "recorder": "MVS Noticias - Luis Cárdenas",
+    "date": "Oct 31, 2023",
+    "duration": "18 min",
+    "tags": [
+      "economía",
+      "reconstrucción",
+      "Guerrero",
+      "Acapulco",
+      "Otis"
+    ],
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "spotify": "https://open.spotify.com/episode/3TwyZetbadhkqXc7fdpcOZ",
+    "program_identity": "spotify:show:0c9eUM5yTjZPn7d9dV2PoW",
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. Spotify identifica a MVS como productor; el domicilio institucional de MVS Radio está en CDMX. Estudio y coordenadas exactas sin acreditar.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://mvsradio.com/wp-content/uploads/2021/11/API-MVS-ENTRETENIMIENTO.pdf"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    },
+    "related_episodes": [
+      {
+        "title": "Huracán ‘Otis’: esta es la razón por la que sorprendió a meteorólogos como categoría 5",
+        "date": "2023-10-25",
+        "url": "https://open.spotify.com/episode/1rWgrlE0OWREs583oJcsNJ"
+      }
+    ],
+    "merged_point_ids": [
+      47
+    ]
   },
   {
-    id: 41,
-    title: 'GUERRERO "REPORTE IMPACTO HURACAN OTIS CATEGORIA 5 EN ACAPULCO"',
-    location: 'Acapulco, Guerrero',
-    category: 'urbano',
-    description: 'Reporte especial de La Fórmula es el Turismo sobre el impacto del huracán Otis categoría 5 en Acapulco y sus consecuencias para el sector turístico de Guerrero.',
-    recorder: 'La Fórmula es el Turismo',
-    date: 'Oct 31, 2023',
-    duration: '18 min',
-    tags: ['turismo', 'reporte', 'Acapulco', 'Guerrero', 'Otis'],
-    coords: [-99.89, 16.86],
-    spotify: 'https://open.spotify.com/episode/3XOjqeGfqUUCyZbdZTNXe9',
+    "id": 32,
+    "title": "N+Diario | Acapulco lucha por levantarse a más de dos meses del impacto del huracán Otis",
+    "location": "Ciudad de México",
+    "category": "urbano",
+    "description": "Crónica de recuperación: Acapulco dos meses después de Otis, con el turismo comenzando a regresar y los retos que aún enfrentan los habitantes.",
+    "recorder": "N+ Diario",
+    "date": "Ene 2, 2024",
+    "duration": "6 min",
+    "tags": [
+      "recuperación",
+      "Acapulco",
+      "turismo",
+      "dos meses",
+      "Otis"
+    ],
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "spotify": "https://open.spotify.com/episode/6dIWThG5JfgWLOgHuSjLEc",
+    "program_identity": "spotify:show:43rcJFrIwMyaiJO8VGH3pD",
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. N+ Diario pertenece al catálogo de N+; su responsable declara sede en CDMX. El episodio describe Acapulco, pero no documenta una producción local del programa. Estudio y coordenadas exactas sin acreditar.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://www.nmas.com.mx/podcasts/"
+        },
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://www.nmas.com.mx/politica-de-privacidad/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
   },
   {
-    id: 43,
-    title: '¿Cómo se formó "Otis"? - Martes 31 de octubre del 2023',
-    location: 'Ciudad de México',
-    category: 'natural',
-    description: 'Explicación científica sobre la formación y rápida intensificación del huracán Otis, considerado un evento anormal que tomó por sorpresa a meteorólogos de todo el mundo.',
-    recorder: 'Martha Debayle',
-    date: 'Oct 31, 2023',
-    duration: '40 min',
-    tags: ['meteorología', 'ciencia', 'CDMX', 'cambio climático', 'Otis'],
-    coords: [-99.15, 19.44],
-    spotify: 'https://open.spotify.com/episode/3KPcPhOwiXdpmVWce9GxVP',
+    "id": 33,
+    "title": "La noche que Acapulco murió",
+    "location": "Ciudad de México",
+    "category": "ritual",
+    "description": "Testimonio del marinero Ulises, quien naufragó durante el huracán Otis. Relato de supervivencia en el mar durante la noche del impacto del ciclón categoría 5.",
+    "recorder": "Delirios Crónicos",
+    "date": "Abr 21, 2024",
+    "duration": "49 min",
+    "tags": [
+      "testimonio",
+      "marinero",
+      "náufrago",
+      "bahía",
+      "Otis"
+    ],
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. Ibero identifica el podcast como producción propia y documenta su sede en CDMX. La bahía de Acapulco es el escenario de la historia. Origen de la emisora/productora; las entrevistas de campo pueden haberse grabado en Acapulco.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://ibero909.fm/la-redaccion-dice/delirios-cronicos-busca-historias-para-su-tercera-temporada-podcast-ibero-909/"
+        },
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://ibero909.fm/legales/aviso-legal-y-de-privacidad/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    },
+    "spotify": "https://open.spotify.com/episode/4p0XBCS9vUS1hsmdtDXp47",
+    "program_identity": "spotify:show:3GdUgCeQ6gi2kVWdbDBtuX"
   },
   {
-    id: 44,
-    title: 'Otis, el huracán que llegó y nunca se fue',
-    location: 'Acapulco, Guerrero',
-    category: 'cultural',
-    description: 'A dos años del huracán Otis, la 4T sigue vendiendo discursos entre ruinas. Sin FONDEN, sin prevención y con miles de damnificados olvidados, la tragedia sigue viva.',
-    recorder: 'La Otra Verdad',
-    date: 'Oct 20, 2025',
-    duration: '1 hr 12 min',
-    tags: ['damnificados', 'olvido', 'política', 'dos años', 'Otis'],
-    coords: [-99.88, 16.87],
-    spotify: 'https://open.spotify.com/episode/6TWv4vbeOHWpATKSoGduMa',
+    "id": 34,
+    "title": "Huracán Otis en Acapulco: Aspirantes a coordinar la 4T hacen pausa a sus giras para apoyar a los afectados",
+    "location": "Ciudad de México",
+    "category": "urbano",
+    "description": "Nota informativa sobre la respuesta política al huracán Otis: aspirantes de Morena suspenden actividades en solidaridad con los damnificados de Guerrero.",
+    "recorder": "Primera Plana: Noticias",
+    "date": "Oct 27, 2023",
+    "duration": "5 min",
+    "tags": [
+      "política",
+      "4T",
+      "Acapulco",
+      "Morena",
+      "Otis"
+    ],
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "spotify": "https://open.spotify.com/episode/4QQxNJJdyR3LkI6uY4i4DL",
+    "program_identity": "spotify:show:5ZGlgp8Y6fpXNpg9drwBUs",
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. Primera Plana es un podcast de Heraldo; la sede editorial documentada está en CDMX. Las noticias sobre Acapulco no prueban origen allí. Estudio y coordenadas exactas sin acreditar.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://heraldodemexico.com.mx/u/archivos/mediakit/Media-KIt-Podcast-diciembre.pdf"
+        },
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/166332/8voInforme-CDMX.pdf"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    },
+    "related_episodes": [
+      {
+        "title": "Huracán Otis deja daños devastadores en Acapulco",
+        "date": "2023-10-26",
+        "url": "https://open.spotify.com/episode/6rbvzWSX35hhWCwJdCIlgS"
+      }
+    ],
+    "merged_point_ids": [
+      36
+    ]
   },
   {
-    id: 45,
-    title: 'El Huracán Otis (corrido)',
-    location: 'Guerrero',
-    category: 'cultural',
-    description: 'Corrido de Los Valente sobre el huracán Otis, publicado en 2023 como single conmemorativo del fenómeno meteorológico que devastó Acapulco.',
-    recorder: 'Los Valente',
-    date: '2023',
-    duration: '4:03',
-    tags: ['corrido', 'música', 'Guerrero', 'Acapulco', 'Otis'],
-    coords: [-99.93, 16.83],
-    spotify: 'https://open.spotify.com/track/7zpjSvDgviQF1GFxHoM7d6',
+    "id": 35,
+    "title": "Almas que Penan en Catástrofes, tras el Huracán Otis en Acapulco",
+    "location": "Acapulco, Guerrero",
+    "category": "ritual",
+    "description": "La vidente Irma Latham comparte su testimonio sobre las almas que penan tras las catástrofes, incluyendo las víctimas del huracán Otis en Acapulco.",
+    "recorder": "Podcast Sobrenatural",
+    "date": "Nov 2, 2023",
+    "duration": "40 min",
+    "tags": [
+      "espiritual",
+      "almas",
+      "catástrofe",
+      "Acapulco",
+      "Otis"
+    ],
+    "coords": [
+      -99.87,
+      16.84
+    ],
+    "spotify": "https://open.spotify.com/episode/7xhsBUTeJSpIA83HIPG7CQ",
+    "program_identity": "spotify:show:3g7Qtaa2PJHNYEmRMUdrNX"
   },
   {
-    id: 46,
-    title: 'Acapulco devastado e incomunicado por huracán \'Otis\' | Miércoles 25 de Octubre de 2023',
-    location: "Ciudad de México",
-    category: 'urbano',
-    description: 'Edición especial de López-Dóriga: el huracán Otis tocó tierra con vientos de más de 220 km/h. La costa quedó sin comunicación e internet. Récord de intensificación en menos de 10 horas.',
-    recorder: 'López-Dóriga',
-    date: 'Oct 25, 2023',
-    duration: '1 hr 28 min',
-    tags: ['noticias', 'impacto', 'Acapulco', 'SMN', 'Otis'],
-    coords: [-99.13318, 19.43263],
-    content_place: "Acapulco, Guerrero",
-    location_review: {"date": "2026-11-30", "basis": "station_origin", "precision": "locality", "note": "Ubicación aproximada de la ciudad de origen del programa o emisora; no identifica el lugar de los testimonios ni un estudio exacto.", "sources": [{"title": "IEEM: noticiarios transmitidos desde Ciudad de México", "url": "https://www.ieem.org.mx/consejo_general/cg/2023/AC_23/a115_23.pdf"}], "geocoding": {"provider": "OpenStreetMap / Nominatim", "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1", "osm_type": "relation", "osm_id": 17483459, "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"}},
-    spotify: 'https://open.spotify.com/episode/46UlLVd0GgZRD1Nn9TV2OW',
+    "id": 37,
+    "title": "¡Va que va! - Así vivió nuestro CEO el huracán \"Otis\" en Acapulco",
+    "location": "Manzanillo, Colima",
+    "category": "trabajo",
+    "description": "Entrevista con Arturo Tronco, director general de Peña Colorada, sobre cómo vivió el embate del huracán Otis en Acapulco y su periplo para salir de la devastación.",
+    "recorder": "Peña Colorada - Va que va",
+    "date": "Nov 23, 2023",
+    "duration": "34 min",
+    "tags": [
+      "testimonio",
+      "empresa",
+      "CEO",
+      "Acapulco",
+      "Otis"
+    ],
+    "coords": [
+      -104.316,
+      19.05063
+    ],
+    "spotify": "https://open.spotify.com/episode/6HUv6smnp2S1TlCel1Jisx",
+    "program_identity": "spotify:show:6aLYAH1ENi2v1A7BGIdrKt",
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. Peña Colorada es la productora y declara sede en Manzanillo. El CEO relata lo vivido en Acapulco; su experiencia no determina el origen del programa. El municipio de la sede empresarial no certifica el estudio del podcast. Confirmar que no fue una producción de campo o de otra unidad.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://www.pcolorada.com/aviso-de-privacidad/"
+        },
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://www.pcolorada.com/medios-2/documentos-para-descargar-operaciones/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Manzanillo%2C+Colima%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "node",
+        "osm_id": 1966018591,
+        "display_name": "Manzanillo, Colima, 28200, México"
+      }
+    }
   },
   {
-    id: 47,
-    title: 'Huracán \'Otis\': esta es la razón por la que sorprendió a meteorólogos como categoría 5',
-    location: 'Ciudad de México',
-    category: 'natural',
-    description: 'Entrevista con el capitán Leonardo Sánchez para MVS Noticias: por qué el huracán Otis tomó por sorpresa a los meteorólogos que esperaban categoría 1, no 5. Producción externa; contenido sobre Acapulco/Otis.',
-    recorder: 'MVS Noticias - Luis Cárdenas',
-    date: 'Oct 25, 2023',
-    duration: '7 min',
-    tags: ['meteorología', 'intensificación', 'SMN', 'categoría 5', 'Otis'],
-    coords: [-99.1332, 19.4326],
-    spotify: 'https://open.spotify.com/episode/1rWgrlE0OWREs583oJcsNJ',
+    "id": 38,
+    "title": "Solidaridad: Aeroméxico ofrece transporte gratuito a afectados por el huracán Otis",
+    "location": "Ciudad de México",
+    "category": "urbano",
+    "description": "Aeroméxico anuncia puente aéreo gratuito para afectados de Acapulco, dando prioridad a mujeres, niños y personas vulnerables tras el paso de Otis. Producción externa; contenido sobre Acapulco/Otis.",
+    "recorder": "Cafeína x Sopitas.com",
+    "date": "Oct 27, 2023",
+    "duration": "5 min",
+    "tags": [
+      "aeropuerto",
+      "ayuda",
+      "Aeroméxico",
+      "Acapulco",
+      "Otis"
+    ],
+    "coords": [
+      -99.1332,
+      19.4326
+    ],
+    "spotify": "https://open.spotify.com/episode/2cdLeOlXskRhdsomPOX4KU",
+    "program_identity": "spotify:show:6SVAeMaKdzhA9DIY8ZFZTh"
   },
   {
-    id: 48,
-    title: 'Impacto de Otis deja incomunicado a Acapulco | Miércoles 25 de Octubre de 2023',
-    location: 'Ciudad de México',
-    category: 'urbano',
-    description: 'Ciro Gómez Leyva cubre el impacto del huracán Otis en Guerrero: turista del hotel Princess relata cómo vivió la llegada del huracán; zonas del estado quedan incomunicadas. Producción externa; contenido sobre Acapulco/Otis.',
-    recorder: 'Ciro Gómez Leyva por la Mañana',
-    date: 'Oct 25, 2023',
-    duration: '1 hr 55 min',
-    tags: ['radio', 'noticias', 'Acapulco', 'testimonios', 'Otis'],
-    coords: [-99.1332, 19.4326],
-    spotify: 'https://open.spotify.com/episode/3vy11M0vNjwRVOdq8VDlDg',
+    "id": 39,
+    "title": "Huracán Otis devasta Acapulco, entrevista con Lía Limón y cambios en Metrobús",
+    "location": "Ciudad de México",
+    "category": "urbano",
+    "description": "Noticiero con entrevista a meteorólogos de Conagua sobre el comportamiento de Otis al pasar de tormenta tropical a huracán categoría 5 en pocas horas.",
+    "recorder": "Noticiero de Nacho Lozano en Chilango",
+    "date": "Oct 25, 2023",
+    "duration": "49 min",
+    "tags": [
+      "Conagua",
+      "meteorología",
+      "CDMX",
+      "Acapulco",
+      "Otis"
+    ],
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "spotify": "https://open.spotify.com/episode/5OtA9dMbt1rbo6qydHfhNa",
+    "program_identity": "spotify:show:32HcdLhhmEj8YWPfQfmPqe",
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. Spotify identifica Chilango Radio 105.3 como productor; la plaza de transmisión es Ciudad de México. Estudio y coordenadas exactas sin acreditar.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://airelibre.fm/chilango-radio-105-3/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
   },
   {
-    id: 49,
-    title: 'Después de Otis, Guerrero y el tráfico de medicamentos',
-    location: 'Coyuca de Benítez, Guerrero',
-    category: 'trabajo',
-    description: 'A dos semanas de la tragedia en Coyuca Benítez, Guerrero, se vive una contradicción criminal por el tráfico de medicamentos en medio de la crisis humanitaria postOtis.',
-    recorder: 'Territorio Rojo / Nación Criminal',
-    date: 'Nov 8, 2023',
-    duration: '4 min',
-    tags: ['salud', 'medicamentos', 'crimen', 'Guerrero', 'Coyuca'],
-    coords: [-100.09, 17.02],
-    spotify: 'https://open.spotify.com/episode/61m1Jz2yBZTMUxXl7tkpVV',
+    "id": 40,
+    "title": "Huracán Otis suma muertos, desaparecidos y daños en Acapulco y varios municipios de Guerrero",
+    "location": "Ciudad de México",
+    "category": "urbano",
+    "description": "Edición de Expansión Daily con balance de víctimas, desaparecidos y daños en Acapulco y municipios de Guerrero tras el paso del huracán Otis.",
+    "recorder": "Expansión Daily",
+    "date": "Oct 27, 2023",
+    "duration": "20 min",
+    "tags": [
+      "víctimas",
+      "desaparecidos",
+      "Guerrero",
+      "Acapulco",
+      "Otis"
+    ],
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "spotify": "https://open.spotify.com/episode/501YOBtl3RCHYDn9LE1bM2",
+    "program_identity": "spotify:show:4zJjzOg3ZMMxjLZqAmIh1F",
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. Spotify identifica Grupo Expansión como productor y su contacto institucional está en CDMX. La coordenada actual cerca de Chilpancingo sigue el territorio narrado. Estudio y coordenadas exactas sin acreditar.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://grupoexpansion.com/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
   },
   {
-    id: 50,
-    title: 'Entrevista con Abelina López. El antes, durante y después del huracán Otis',
-    location: 'Acapulco, Guerrero',
-    category: 'ritual',
-    description: 'Entrevista a fondo con Abelina López sobre su experiencia del antes, durante y después del huracán Otis en Acapulco. Testimonio personal de la catástrofe.',
-    recorder: 'Anews Radio',
-    date: 'Dic 1, 2023',
-    duration: '55 min',
-    tags: ['testimonio', 'Abelina López', 'Acapulco', 'experiencia', 'Otis'],
-    coords: [-99.86, 16.84],
-    spotify: 'https://open.spotify.com/episode/0v2UjwXA9OBkwiGHJabhKo',
+    "id": 41,
+    "title": "GUERRERO \"REPORTE IMPACTO HURACAN OTIS CATEGORIA 5 EN ACAPULCO\"",
+    "location": "Acapulco, Guerrero",
+    "category": "urbano",
+    "description": "Reporte especial de La Fórmula es el Turismo sobre el impacto del huracán Otis categoría 5 en Acapulco y sus consecuencias para el sector turístico de Guerrero.",
+    "recorder": "La Fórmula es el Turismo",
+    "date": "Oct 31, 2023",
+    "duration": "18 min",
+    "tags": [
+      "turismo",
+      "reporte",
+      "Acapulco",
+      "Guerrero",
+      "Otis"
+    ],
+    "coords": [
+      -99.89,
+      16.86
+    ],
+    "spotify": "https://open.spotify.com/episode/3XOjqeGfqUUCyZbdZTNXe9",
+    "program_identity": "spotify:show:775MBX8auKM7QQ9mJj9wud"
   },
   {
-    id: 51,
-    title: 'OTIS (cumbia)',
-    location: 'Guerrero',
-    category: 'cultural',
-    description: 'Pieza musical tropical del artista Canciones Sanjuanico titulada OTIS, publicada en 2025 en homenaje/memoria del huracán que marcó a Guerrero.',
-    recorder: 'Canciones Sanjuanico',
-    date: '2025',
-    duration: '4:43',
-    tags: ['cumbia', 'música', 'Guerrero', 'tropical', 'Otis'],
-    coords: [-99.91, 16.83],
-    spotify: 'https://open.spotify.com/track/7d2duiq16GGAxz8RMEcj5N',
+    "id": 43,
+    "title": "¿Cómo se formó \"Otis\"? - Martes 31 de octubre del 2023",
+    "location": "Ciudad de México",
+    "category": "natural",
+    "description": "Explicación científica sobre la formación y rápida intensificación del huracán Otis, considerado un evento anormal que tomó por sorpresa a meteorólogos de todo el mundo.",
+    "recorder": "Martha Debayle",
+    "date": "Oct 31, 2023",
+    "duration": "40 min",
+    "tags": [
+      "meteorología",
+      "ciencia",
+      "CDMX",
+      "cambio climático",
+      "Otis"
+    ],
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "spotify": "https://open.spotify.com/episode/3KPcPhOwiXdpmVWce9GxVP",
+    "program_identity": "spotify:show:40y17ac2O4ILlp9n62PErK",
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. El catálogo del INE sitúa Martha Debayle en W en Ciudad de México. Estudio y coordenadas exactas sin acreditar.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://ine.mx/wp-content/uploads/2023/07/INE-CG391-2023-Anexo2-Catalogodeprogramas.pdf"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
   },
   {
-    id: 52,
-    title: 'El huracán Otis en voz del Zorro Zorreño',
-    location: 'Acapulco, Guerrero',
-    category: 'natural',
-    description: 'El personaje Zorro Zorreño comparte su memoria del huracán Otis en Acapulco y explica el cambio climático y por qué ocurren estos huracanes. Podcast infantil educativo.',
-    recorder: 'MICRODOSIS EDUCATIVA KIDS',
-    date: 'Dic 19, 2024',
-    duration: '3 min',
-    tags: ['educativo', 'infantil', 'cambio climático', 'Acapulco', 'Otis'],
-    coords: [-99.93, 16.86],
-    spotify: 'https://open.spotify.com/episode/5Ecoabympz0zyUXweOOyxr',
+    "id": 44,
+    "title": "Otis, el huracán que llegó y nunca se fue",
+    "location": "Acapulco, Guerrero",
+    "category": "cultural",
+    "description": "A dos años del huracán Otis, la 4T sigue vendiendo discursos entre ruinas. Sin FONDEN, sin prevención y con miles de damnificados olvidados, la tragedia sigue viva.",
+    "recorder": "La Otra Verdad",
+    "date": "Oct 20, 2025",
+    "duration": "1 hr 12 min",
+    "tags": [
+      "damnificados",
+      "olvido",
+      "política",
+      "dos años",
+      "Otis"
+    ],
+    "coords": [
+      -99.88,
+      16.87
+    ],
+    "spotify": "https://open.spotify.com/episode/6TWv4vbeOHWpATKSoGduMa",
+    "program_identity": "spotify:show:5BYLqJVLURMj1xw1JDhROs"
   },
   {
-    id: 53,
-    title: 'Huracan Otis 1',
-    location: 'Acapulco, Guerrero',
-    category: 'cultural',
-    description: 'Producción musical de Edgar MH & Popoyosky titulada "Huracan Otis 1", publicada en 2025. Pieza electrónica en memoria del fenómeno que devastó Acapulco.',
-    recorder: 'Edgar MH & Popoyosky',
-    date: '2025',
-    duration: '4:32',
-    tags: ['electrónica', 'música', 'Acapulco', 'producción', 'Otis'],
-    coords: [-99.88, 16.83],
-    spotify: 'https://open.spotify.com/track/18K7gK15nDBDb8LcR8G0BW',
+    "id": 45,
+    "title": "El Huracán Otis (corrido)",
+    "location": "Guerrero",
+    "category": "cultural",
+    "description": "Corrido de Los Valente sobre el huracán Otis, publicado en 2023 como single conmemorativo del fenómeno meteorológico que devastó Acapulco.",
+    "recorder": "Los Valente",
+    "date": "2023",
+    "duration": "4:03",
+    "tags": [
+      "corrido",
+      "música",
+      "Guerrero",
+      "Acapulco",
+      "Otis"
+    ],
+    "coords": [
+      -99.93,
+      16.83
+    ],
+    "spotify": "https://open.spotify.com/track/7zpjSvDgviQF1GFxHoM7d6"
   },
   {
-    id: 54,
-    title: 'Huracan Otis 2',
-    location: 'Acapulco, Guerrero',
-    category: 'cultural',
-    description: 'Producción musical de Edgar MH & Popoyosky titulada "Huracan Otis 2", publicada en 2025. Segunda parte de la pieza electrónica en memoria del desastre en Acapulco.',
-    recorder: 'Edgar MH & Popoyosky',
-    date: '2025',
-    duration: '5:08',
-    tags: ['electrónica', 'música', 'Acapulco', 'producción', 'Otis'],
-    coords: [-99.89, 16.84],
-    spotify: 'https://open.spotify.com/track/0ofJAxuSaJjxmMyLLh2pXh',
+    "id": 46,
+    "title": "Acapulco devastado e incomunicado por huracán 'Otis' | Miércoles 25 de Octubre de 2023",
+    "location": "Ciudad de México",
+    "category": "urbano",
+    "description": "Edición especial de López-Dóriga: el huracán Otis tocó tierra con vientos de más de 220 km/h. La costa quedó sin comunicación e internet. Récord de intensificación en menos de 10 horas.",
+    "recorder": "López-Dóriga",
+    "date": "Oct 25, 2023",
+    "duration": "1 hr 28 min",
+    "tags": [
+      "noticias",
+      "impacto",
+      "Acapulco",
+      "SMN",
+      "Otis"
+    ],
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. El catálogo institucional de 2023 identifica López-Dóriga entre noticiarios transmitidos desde Ciudad de México. Acapulco es el lugar cubierto. Estudio y coordenadas exactas sin acreditar.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://www.ieem.org.mx/consejo_general/cg/2023/AC_23/a115_23.pdf"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    },
+    "spotify": "https://open.spotify.com/episode/46UlLVd0GgZRD1Nn9TV2OW",
+    "program_identity": "spotify:show:5G7sO0yl49TLRb0m4qk548"
   },
   {
-    id: 55,
-    title: 'El Huracán Otis (Chuy Diaz)',
-    location: "Huehuetán, Azoyú, Guerrero",
-    category: 'cultural',
-    description: 'Corrido interpretado por Chuy Diaz Y Su Estilo Huehueteco sobre el huracán Otis, publicado en 2023 desde la perspectiva de la música tradicional de Guerrero.',
-    recorder: 'Chuy Diaz Y Su Estilo Huehueteco',
-    date: '2023',
-    duration: '4:08',
-    tags: ['corrido', 'música', 'Guerrero', 'huapango', 'Otis'],
-    coords: [-98.56139, 16.63472],
-    content_place: "Acapulco y Guerrero",
-    location_review: {"date": "2026-11-30", "basis": "artist_origin", "precision": "locality", "note": "Ubicación aproximada de la localidad de origen del artista; no identifica el estudio de grabación.", "sources": [{"title": "El Faro de la Costa Chica: identificación territorial de Chuy Díaz", "url": "https://www.elfarodelacostachica.com.mx/2021/10/liberan-al-musico-chuy-diaz-detenido-por-la-upoeg/"}], "geocoding": {"provider": "OpenStreetMap / Nominatim", "query_url": "https://nominatim.openstreetmap.org/search?q=Huehuetan%2C+Guerrero%2C+Mexico&format=jsonv2&limit=3&addressdetails=1", "osm_type": "node", "osm_id": 849911996, "display_name": "Huehuetán, Azoyú, Guerrero, México"}},
-    spotify: 'https://open.spotify.com/track/0eB5yOiVoW2Up9qWcbgaxe',
+    "id": 48,
+    "title": "Impacto de Otis deja incomunicado a Acapulco | Miércoles 25 de Octubre de 2023",
+    "location": "Ciudad de México",
+    "category": "urbano",
+    "description": "Ciro Gómez Leyva cubre el impacto del huracán Otis en Guerrero: turista del hotel Princess relata cómo vivió la llegada del huracán; zonas del estado quedan incomunicadas. Producción externa; contenido sobre Acapulco/Otis.",
+    "recorder": "Ciro Gómez Leyva por la Mañana",
+    "date": "Oct 25, 2023",
+    "duration": "1 hr 55 min",
+    "tags": [
+      "radio",
+      "noticias",
+      "Acapulco",
+      "testimonios",
+      "Otis"
+    ],
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "spotify": "https://open.spotify.com/episode/3vy11M0vNjwRVOdq8VDlDg",
+    "program_identity": "spotify:show:7B5754I5W4UlzQsPrKm3JW",
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. La versión pública ya muestra CDMX. La auditoría local registra la corrección previa de Ciro Gómez Leyva. La fuente institucional respalda la plaza de Radio Fórmula; no acredita el punto exacto. No contar como error actual.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://www.ieem.org.mx/consejo_general/cg/2023/AC_23/a115_23.pdf"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
   },
   {
-    id: 56,
-    title: 'el huracan otis (podcast estudiantil)',
-    location: 'Acapulco, Guerrero',
-    category: 'urbano',
-    description: 'Podcast breve que se centra en cómo afectó el huracán Otis a la población, más que en su formación como fenómeno meteorológico.',
-    recorder: 'Huracan otis (podcast)',
-    date: 'Oct 5, 2024',
-    duration: '5 min',
-    tags: ['educativo', 'afectados', 'Acapulco', 'comunidad', 'Otis'],
-    coords: [-99.84, 16.85],
-    spotify: 'https://open.spotify.com/episode/53lRLZ14Z4dbMP2YziW6Bw',
+    "id": 50,
+    "title": "Entrevista con Abelina López. El antes, durante y después del huracán Otis",
+    "location": "Acapulco, Guerrero",
+    "category": "ritual",
+    "description": "Entrevista a fondo con Abelina López sobre su experiencia del antes, durante y después del huracán Otis en Acapulco. Testimonio personal de la catástrofe.",
+    "recorder": "Anews Radio",
+    "date": "Dic 1, 2023",
+    "duration": "55 min",
+    "tags": [
+      "testimonio",
+      "Abelina López",
+      "Acapulco",
+      "experiencia",
+      "Otis"
+    ],
+    "coords": [
+      -99.89402,
+      16.86805
+    ],
+    "spotify": "https://open.spotify.com/episode/0v2UjwXA9OBkwiGHJabhKo",
+    "program_identity": "spotify:show:5MvaQhJ3iPnEGEd8t9EAwG",
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. La presentación del propio productor ANews MX identifica su medio de Acapulco y Guerrero. Punto aproximado de ciudad.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://open.spotify.com/episode/0v2UjwXA9OBkwiGHJabhKo"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Acapulco%2C+Guerrero%2C+Mexico&format=jsonv2&limit=1&addressdetails=1",
+        "osm_type": "node",
+        "osm_id": 269913250,
+        "display_name": "Acapulco, Acapulco de Juárez, Guerrero, 39300, México"
+      }
+    }
   },
   {
-    id: 57,
-    title: 'Corrido del Huracan Otis / Laurita Garza / Aquilino Petatan',
-    location: "Huehuetán, Azoyú, Guerrero",
-    category: 'cultural',
-    description: 'Corrido en vivo de Chuy Diaz Y Su Estilo Huehueteco con los temas "Corrido del Huracan Otis", "Laurita Garza" y "Aquilino Petatan". Música regional guerrerense.',
-    recorder: 'Chuy Diaz Y Su Estilo Huehueteco',
-    date: '2025',
-    duration: '7:58',
-    tags: ['corrido', 'música en vivo', 'Guerrero', 'regional', 'Otis'],
-    coords: [-98.56139, 16.63472],
-    content_place: "Acapulco y Guerrero",
-    location_review: {"date": "2026-11-30", "basis": "artist_origin", "precision": "locality", "note": "Ubicación aproximada de la localidad de origen del artista; no identifica el estudio de grabación.", "sources": [{"title": "El Faro de la Costa Chica: identificación territorial de Chuy Díaz", "url": "https://www.elfarodelacostachica.com.mx/2021/10/liberan-al-musico-chuy-diaz-detenido-por-la-upoeg/"}], "geocoding": {"provider": "OpenStreetMap / Nominatim", "query_url": "https://nominatim.openstreetmap.org/search?q=Huehuetan%2C+Guerrero%2C+Mexico&format=jsonv2&limit=3&addressdetails=1", "osm_type": "node", "osm_id": 849911996, "display_name": "Huehuetán, Azoyú, Guerrero, México"}},
-    spotify: 'https://open.spotify.com/track/49uzfO7GknFf7AcO80xjiK',
+    "id": 51,
+    "title": "OTIS (cumbia)",
+    "location": "Guerrero",
+    "category": "cultural",
+    "description": "Pieza musical tropical del artista Canciones Sanjuanico titulada OTIS, publicada en 2025 en homenaje/memoria del huracán que marcó a Guerrero.",
+    "recorder": "Canciones Sanjuanico",
+    "date": "2025",
+    "duration": "4:43",
+    "tags": [
+      "cumbia",
+      "música",
+      "Guerrero",
+      "tropical",
+      "Otis"
+    ],
+    "coords": [
+      -99.91,
+      16.83
+    ],
+    "spotify": "https://open.spotify.com/track/7d2duiq16GGAxz8RMEcj5N"
   },
   {
-    id: 58,
-    title: 'El Huracán Otis (podcast ambiental)',
-    location: 'Acapulco, Guerrero',
-    category: 'natural',
-    description: 'Podcast sobre el huracán Otis y algunas instituciones que protegen el medio ambiente, producido por Santiago Guzmán Márquez.',
-    recorder: 'Santiago Guzmán Márquez',
-    date: 'Dic 1, 2023',
-    duration: '6 min',
-    tags: ['medio ambiente', 'educativo', 'Acapulco', 'instituciones', 'Otis'],
-    coords: [-99.85, 16.83],
-    spotify: 'https://open.spotify.com/show/6Qp5sDapr4WO9VeBnymilM',
+    "id": 52,
+    "title": "El huracán Otis en voz del Zorro Zorreño",
+    "location": "Acapulco, Guerrero",
+    "category": "natural",
+    "description": "El personaje Zorro Zorreño comparte su memoria del huracán Otis en Acapulco y explica el cambio climático y por qué ocurren estos huracanes. Podcast infantil educativo.",
+    "recorder": "MICRODOSIS EDUCATIVA KIDS",
+    "date": "Dic 19, 2024",
+    "duration": "3 min",
+    "tags": [
+      "educativo",
+      "infantil",
+      "cambio climático",
+      "Acapulco",
+      "Otis"
+    ],
+    "coords": [
+      -99.93,
+      16.86
+    ],
+    "spotify": "https://open.spotify.com/episode/5Ecoabympz0zyUXweOOyxr",
+    "program_identity": "spotify:show:6vifyNPQhuT76aJ7ce1rGj"
   },
   {
-    id: 59,
-    title: 'Episodio 1, Especial Desde el Ojo del Huracán Otis',
-    location: 'Acapulco, Guerrero',
-    category: 'ritual',
-    description: 'Primer episodio especial del podcast "Fuera de tu ZONA de confort": testimonio de lo vivido durante el huracán Otis que azotó Acapulco.',
-    recorder: 'Fuera de tu ZONA de confort',
-    date: 'Nov 30, 2024',
-    duration: '39 min',
-    tags: ['testimonio', 'experiencia', 'Acapulco', 'desde adentro', 'Otis'],
-    coords: [-99.87, 16.87],
-    spotify: 'https://open.spotify.com/episode/4OlkIm91HcVRLgC8sfEOn9',
+    "id": 53,
+    "title": "Huracan Otis 1",
+    "location": "Acapulco, Guerrero",
+    "category": "cultural",
+    "description": "Producción musical de Edgar MH & Popoyosky titulada \"Huracan Otis 1\", publicada en 2025. Pieza electrónica en memoria del fenómeno que devastó Acapulco.",
+    "recorder": "Edgar MH & Popoyosky",
+    "date": "2025",
+    "duration": "4:32",
+    "tags": [
+      "electrónica",
+      "música",
+      "Acapulco",
+      "producción",
+      "Otis"
+    ],
+    "coords": [
+      -99.88,
+      16.83
+    ],
+    "spotify": "https://open.spotify.com/track/18K7gK15nDBDb8LcR8G0BW"
   },
   {
-    id: 60,
-    title: 'Huracán Otis (ambient / electrónico)',
-    location: 'Acapulco, Guerrero',
-    category: 'cultural',
-    description: 'Pieza electrónica / ambient del productor Mogo titulada "Huracán Otis", publicada en 2024 en el álbum "Un Sistema de Predicciones".',
-    recorder: 'Mogo',
-    date: '2024',
-    duration: '6:36',
-    tags: ['electrónica', 'ambient', 'producción', 'Acapulco', 'Otis'],
-    coords: [-99.86, 16.82],
-    spotify: 'https://open.spotify.com/track/2EiYpUwYaUsMuF5vmKCBfV',
+    "id": 54,
+    "title": "Huracan Otis 2",
+    "location": "Acapulco, Guerrero",
+    "category": "cultural",
+    "description": "Producción musical de Edgar MH & Popoyosky titulada \"Huracan Otis 2\", publicada en 2025. Segunda parte de la pieza electrónica en memoria del desastre en Acapulco.",
+    "recorder": "Edgar MH & Popoyosky",
+    "date": "2025",
+    "duration": "5:08",
+    "tags": [
+      "electrónica",
+      "música",
+      "Acapulco",
+      "producción",
+      "Otis"
+    ],
+    "coords": [
+      -99.89,
+      16.84
+    ],
+    "spotify": "https://open.spotify.com/track/0ofJAxuSaJjxmMyLLh2pXh"
   },
   {
-    id: 61,
-    title: 'Impacto del huracán OTIS en Acapulco',
-    location: 'Acapulco, Guerrero',
-    category: 'natural',
-    description: 'Podcast de Lia Alfaro que informa sobre el gran impacto del huracán Otis categoría 5, de manera inesperada, y las muchas pérdidas que provocó en Acapulco.',
-    recorder: 'Lia Alfaro',
-    date: '2024',
-    duration: '21 min',
-    tags: ['educativo', 'impacto', 'pérdidas', 'Acapulco', 'Otis'],
-    coords: [-99.93, 16.87],
-    spotify: 'https://open.spotify.com/show/7F63z7fFH8838ary6zMzn5',
+    "id": 55,
+    "title": "El Huracán Otis (Chuy Diaz)",
+    "location": "Huehuetán, Azoyú, Guerrero",
+    "category": "cultural",
+    "description": "Corrido interpretado por Chuy Diaz Y Su Estilo Huehueteco sobre el huracán Otis, publicado en 2023 desde la perspectiva de la música tradicional de Guerrero.",
+    "recorder": "Chuy Diaz Y Su Estilo Huehueteco",
+    "date": "2023",
+    "duration": "4:08",
+    "tags": [
+      "corrido",
+      "música",
+      "Guerrero",
+      "huapango",
+      "Otis"
+    ],
+    "coords": [
+      -98.56139,
+      16.63472
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "artist_origin",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la localidad de origen del artista; no identifica el estudio de grabación.",
+      "sources": [
+        {
+          "title": "El Faro de la Costa Chica: identificación territorial de Chuy Díaz",
+          "url": "https://www.elfarodelacostachica.com.mx/2021/10/liberan-al-musico-chuy-diaz-detenido-por-la-upoeg/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Huehuetan%2C+Guerrero%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "node",
+        "osm_id": 849911996,
+        "display_name": "Huehuetán, Azoyú, Guerrero, México"
+      }
+    },
+    "spotify": "https://open.spotify.com/track/0eB5yOiVoW2Up9qWcbgaxe"
   },
+  {
+    "id": 56,
+    "title": "el huracan otis (podcast estudiantil)",
+    "location": "Acapulco, Guerrero",
+    "category": "urbano",
+    "description": "Podcast breve que se centra en cómo afectó el huracán Otis a la población, más que en su formación como fenómeno meteorológico.",
+    "recorder": "Huracan otis (podcast)",
+    "date": "Oct 5, 2024",
+    "duration": "5 min",
+    "tags": [
+      "educativo",
+      "afectados",
+      "Acapulco",
+      "comunidad",
+      "Otis"
+    ],
+    "coords": [
+      -99.84,
+      16.85
+    ],
+    "spotify": "https://open.spotify.com/episode/53lRLZ14Z4dbMP2YziW6Bw",
+    "program_identity": "spotify:show:1CB6Egq8CLMLuBYRW5Y4zq"
+  },
+  {
+    "id": 57,
+    "title": "Corrido del Huracan Otis / Laurita Garza / Aquilino Petatan",
+    "location": "Huehuetán, Azoyú, Guerrero",
+    "category": "cultural",
+    "description": "Corrido en vivo de Chuy Diaz Y Su Estilo Huehueteco con los temas \"Corrido del Huracan Otis\", \"Laurita Garza\" y \"Aquilino Petatan\". Música regional guerrerense.",
+    "recorder": "Chuy Diaz Y Su Estilo Huehueteco",
+    "date": "2025",
+    "duration": "7:58",
+    "tags": [
+      "corrido",
+      "música en vivo",
+      "Guerrero",
+      "regional",
+      "Otis"
+    ],
+    "coords": [
+      -98.56139,
+      16.63472
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "artist_origin",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la localidad de origen del artista; no identifica el estudio de grabación.",
+      "sources": [
+        {
+          "title": "El Faro de la Costa Chica: identificación territorial de Chuy Díaz",
+          "url": "https://www.elfarodelacostachica.com.mx/2021/10/liberan-al-musico-chuy-diaz-detenido-por-la-upoeg/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Huehuetan%2C+Guerrero%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "node",
+        "osm_id": 849911996,
+        "display_name": "Huehuetán, Azoyú, Guerrero, México"
+      }
+    },
+    "spotify": "https://open.spotify.com/track/49uzfO7GknFf7AcO80xjiK"
+  },
+  {
+    "id": 58,
+    "title": "El Huracán Otis (podcast ambiental)",
+    "location": "Acapulco, Guerrero",
+    "category": "natural",
+    "description": "Podcast sobre el huracán Otis y algunas instituciones que protegen el medio ambiente, producido por Santiago Guzmán Márquez.",
+    "recorder": "Santiago Guzmán Márquez",
+    "date": "Dic 1, 2023",
+    "duration": "6 min",
+    "tags": [
+      "medio ambiente",
+      "educativo",
+      "Acapulco",
+      "instituciones",
+      "Otis"
+    ],
+    "coords": [
+      -99.85,
+      16.83
+    ],
+    "spotify": "https://open.spotify.com/show/6Qp5sDapr4WO9VeBnymilM",
+    "program_identity": "spotify:show:6Qp5sDapr4WO9VeBnymilM"
+  },
+  {
+    "id": 59,
+    "title": "Episodio 1, Especial Desde el Ojo del Huracán Otis",
+    "location": "Acapulco, Guerrero",
+    "category": "ritual",
+    "description": "Primer episodio especial del podcast \"Fuera de tu ZONA de confort\": testimonio de lo vivido durante el huracán Otis que azotó Acapulco.",
+    "recorder": "Fuera de tu ZONA de confort",
+    "date": "Nov 30, 2024",
+    "duration": "39 min",
+    "tags": [
+      "testimonio",
+      "experiencia",
+      "Acapulco",
+      "desde adentro",
+      "Otis"
+    ],
+    "coords": [
+      -99.87,
+      16.87
+    ],
+    "spotify": "https://open.spotify.com/episode/4OlkIm91HcVRLgC8sfEOn9",
+    "program_identity": "spotify:show:5EHwYZLYQZ9fzBrLYpXJ9r"
+  },
+  {
+    "id": 60,
+    "title": "Huracán Otis (ambient / electrónico)",
+    "location": "Acapulco, Guerrero",
+    "category": "cultural",
+    "description": "Pieza electrónica / ambient del productor Mogo titulada \"Huracán Otis\", publicada en 2024 en el álbum \"Un Sistema de Predicciones\".",
+    "recorder": "Mogo",
+    "date": "2024",
+    "duration": "6:36",
+    "tags": [
+      "electrónica",
+      "ambient",
+      "producción",
+      "Acapulco",
+      "Otis"
+    ],
+    "coords": [
+      -99.86,
+      16.82
+    ],
+    "spotify": "https://open.spotify.com/track/2EiYpUwYaUsMuF5vmKCBfV"
+  },
+  {
+    "id": 61,
+    "title": "Impacto del huracán OTIS en Acapulco",
+    "location": "Acapulco, Guerrero",
+    "category": "natural",
+    "description": "Podcast de Lia Alfaro que informa sobre el gran impacto del huracán Otis categoría 5, de manera inesperada, y las muchas pérdidas que provocó en Acapulco.",
+    "recorder": "Lia Alfaro",
+    "date": "2024",
+    "duration": "21 min",
+    "tags": [
+      "educativo",
+      "impacto",
+      "pérdidas",
+      "Acapulco",
+      "Otis"
+    ],
+    "coords": [
+      -99.93,
+      16.87
+    ],
+    "spotify": "https://open.spotify.com/show/7F63z7fFH8838ary6zMzn5",
+    "program_identity": "spotify:show:7F63z7fFH8838ary6zMzn5"
+  },
+  {
+    "id": 62,
+    "title": "Especial: la devastación del huracán Otis en Guerrero",
+    "category": "urbano",
+    "description": "Especial de El Heraldo de Aguascalientes sobre la devastación causada por el huracán Otis en Guerrero.",
+    "recorder": "Heraldocast",
+    "producer": "Heraldoags",
+    "program_identity": "apple:1546030001",
+    "date": "Oct 2023",
+    "published_at": "2023-10-26",
+    "duration": "3:38",
+    "tags": [
+      "Otis",
+      "periodismo",
+      "sede documentada"
+    ],
+    "spotify": null,
+    "audio": "https://anchor.fm/s/45226aec/podcast/play/77770370/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-9-26%2Fa8a041e0-b817-4052-59b2-fa66e08791d9.mp3",
+    "audio_kind": "file",
+    "source_url": "https://podcasts.apple.com/mx/podcast/especial-la-devastaci%C3%B3n-del-hurac%C3%A1n-otis-en-guerrero/id1546030001?i=1000632759788&uo=4",
+    "importance": 3,
+    "location": "Aguascalientes, Aguascalientes",
+    "coords": [
+      -102.29672,
+      21.88049
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. La descripción del programa lo identifica como producción de El Heraldo de Aguascalientes. No confundir con El Heraldo de México.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://podcasts.apple.com/gt/podcast/heraldocast/id1546030001"
+        },
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://heraldo.mx/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Aguascalientes%2C+Aguascalientes%2C+Mexico&format=jsonv2&limit=1&addressdetails=1",
+        "osm_type": "node",
+        "osm_id": 4392412822,
+        "display_name": "Aguascalientes, Municipio de Aguascalientes, Aguascalientes, 20000, México"
+      }
+    }
+  },
+  {
+    "id": 63,
+    "title": "Huracán ‘Otis’ deja 27 personas fallecidas y 4 desaparecidas en Guerrero",
+    "category": "urbano",
+    "description": "Emisión de MVS sobre las primeras noticias y el saldo reportado tras el paso de Otis por Guerrero.",
+    "recorder": "Duro y a la cabeza",
+    "producer": "MVS Radio",
+    "program_identity": "apple:639891047",
+    "date": "Oct 2023",
+    "published_at": "2023-10-26",
+    "duration": "24:53",
+    "tags": [
+      "Otis",
+      "periodismo",
+      "sede documentada"
+    ],
+    "spotify": null,
+    "audio": "https://traffic.omny.fm/d/clips/a586ab2b-f2d1-4bc7-abd8-affd00c083a1/2ff02b15-ad7e-42d5-b1ff-b00b011b0115/e211c640-45c6-48ea-93fa-b0a7015899d2/audio.mp3?utm_source=Podcast&in_playlist=13786f92-1f1a-4dc9-8197-b00b011b0143",
+    "audio_kind": "file",
+    "source_url": "https://podcasts.apple.com/mx/podcast/hurac%C3%A1n-otis-deja-27-personas-fallecidas-y-4-desaparecidas/id639891047?i=1000632758902&uo=4",
+    "importance": 3,
+    "location": "Ciudad de México",
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. MVS identifica la producción y su domicilio institucional en CDMX; no se acredita el estudio de esta emisión.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://mvsradio.com/wp-content/uploads/2021/11/API-MVS-ENTRETENIMIENTO.pdf"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
+  },
+  {
+    "id": 64,
+    "title": "Huracán Otis en Acapulco: Lecciones sobre la Crisis Climática con Adrián Fernández - 0005",
+    "category": "natural",
+    "description": "Conversación con Adrián Fernández sobre Otis, la crisis climática, la infraestructura y la prevención de desastres.",
+    "recorder": "El Estuario",
+    "producer": "Instituto Mexicano Para La Justicia",
+    "program_identity": "apple:1707246302",
+    "date": "Oct 2023",
+    "published_at": "2023-10-31",
+    "duration": "1:25:24",
+    "tags": [
+      "Otis",
+      "memoria",
+      "sede documentada"
+    ],
+    "spotify": null,
+    "audio": "https://anchor.fm/s/e8e4a7e4/podcast/play/77946187/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-9-30%2F353423733-44100-2-7b882de827f1.m4a",
+    "audio_kind": "file",
+    "source_url": "https://podcasts.apple.com/mx/podcast/hurac%C3%A1n-otis-en-acapulco-lecciones-sobre-la-crisis/id1707246302?i=1000633160579&uo=4",
+    "importance": 3,
+    "location": "Ciudad de México",
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. IMJUS es el productor; declara domicilio en Coyoacán. No se acredita una cabina del episodio.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://imjus.org.mx/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
+  },
+  {
+    "id": 65,
+    "title": "Devastación dejó el paso del huracán Otis en Guerrero.",
+    "category": "urbano",
+    "description": "Reporte informativo sobre la devastación que dejó el huracán Otis en Guerrero.",
+    "recorder": "MVS Noticias / Lo más relevante",
+    "producer": "MVS Radio",
+    "program_identity": "apple:1543026816",
+    "date": "Oct 2023",
+    "published_at": "2023-10-26",
+    "duration": "4:35",
+    "tags": [
+      "Otis",
+      "periodismo",
+      "sede documentada"
+    ],
+    "spotify": null,
+    "audio": "https://traffic.omny.fm/d/clips/a586ab2b-f2d1-4bc7-abd8-affd00c083a1/f14528b6-5dae-4569-9617-b00b0161d179/29b01957-4b0b-4f5c-b058-b0a700d223ef/audio.mp3?utm_source=Podcast&in_playlist=d225e0c9-1be4-4631-916f-b00b0161d1ee",
+    "audio_kind": "file",
+    "source_url": "https://podcasts.apple.com/mx/podcast/devastaci%C3%B3n-dej%C3%B3-el-paso-del-hurac%C3%A1n-otis-en-guerrero/id1543026816?i=1000632697855&uo=4",
+    "importance": 3,
+    "location": "Ciudad de México",
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. MVS identifica la producción y su domicilio institucional en CDMX; no se acredita el estudio de esta emisión.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://mvsradio.com/wp-content/uploads/2021/11/API-MVS-ENTRETENIMIENTO.pdf"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
+  },
+  {
+    "id": 66,
+    "title": "Acapulco: A seis meses del huracán Otis. Cámara de Diputados modifica reformas a la Ley de Amparo. México presenta retrocesos graves en derechos humanos.",
+    "category": "urbano",
+    "description": "El informativo conversa con Flor Miranda sobre la recuperación de Acapulco a seis meses de Otis. La emisión incluye otros asuntos de actualidad.",
+    "recorder": "Noticiero de Luciana Wainer en Chilango",
+    "producer": "Chilango Radio",
+    "program_identity": "apple:1705101261",
+    "date": "Abr 2024",
+    "published_at": "2024-04-25",
+    "duration": "1:35:25",
+    "tags": [
+      "Otis",
+      "periodismo",
+      "sede documentada"
+    ],
+    "spotify": null,
+    "audio": "https://traffic.megaphone.fm/CAPITALDIGITALSAPIDECV6412996403.mp3?updated=1717411278",
+    "audio_kind": "file",
+    "source_url": "https://podcasts.apple.com/mx/podcast/acapulco-a-seis-meses-del-hurac%C3%A1n-otis-c%C3%A1mara/id1705101261?i=1000653604993&uo=4",
+    "importance": 3,
+    "location": "Ciudad de México",
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. Programa de Chilango Radio 105.3, plaza de transmisión Ciudad de México.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://airelibre.fm/chilango-radio-105-3/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
+  },
+  {
+    "id": 67,
+    "title": "Acapulco: Las cicatrices de los huracanes Otis y John",
+    "category": "urbano",
+    "description": "Entrevista con Manu Ureste sobre las afectaciones y los retos de Acapulco tras los huracanes Otis y John.",
+    "recorder": "Pamela Cerdeira",
+    "producer": "MVS Radio",
+    "program_identity": "apple:1533110216",
+    "date": "Oct 2024",
+    "published_at": "2024-10-25",
+    "duration": "9:50",
+    "tags": [
+      "Otis",
+      "periodismo",
+      "sede documentada"
+    ],
+    "spotify": null,
+    "audio": "https://traffic.omny.fm/d/clips/a586ab2b-f2d1-4bc7-abd8-affd00c083a1/b0cadfd1-433b-40f0-b9c6-b00b011abbe1/c6f879bd-1e56-4c63-b74a-b214000d2b2b/audio.mp3?utm_source=Podcast&in_playlist=c73c3905-1dbc-4b75-bd6e-b00b011abc15",
+    "audio_kind": "file",
+    "source_url": "https://podcasts.apple.com/mx/podcast/acapulco-las-cicatrices-de-los-huracanes-otis-y-john/id1533110216?i=1000674378426&uo=4",
+    "importance": 3,
+    "location": "Ciudad de México",
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. MVS identifica la producción y su domicilio institucional en CDMX; no se acredita el estudio de esta emisión.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://mvsradio.com/wp-content/uploads/2021/11/API-MVS-ENTRETENIMIENTO.pdf"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
+  },
+  {
+    "id": 68,
+    "title": "193. Cobertura periodística del huracán Otis en Acapulco, Guerrero",
+    "category": "trabajo",
+    "description": "Entrevista con el reportero Francisco Rubio sobre su experiencia al cubrir los efectos de Otis en Acapulco.",
+    "recorder": "Periodismo hoy",
+    "producer": "Radio Educación",
+    "program_identity": "radio:periodismo-hoy",
+    "date": "Nov 2023",
+    "published_at": "2023-11-14",
+    "duration": "--:--",
+    "tags": [
+      "Otis",
+      "memoria",
+      "sede documentada"
+    ],
+    "spotify": null,
+    "audio": "https://e-radio.edu.mx/files/Periodismo-hoy/193-Cobertura-periodistica-del-huracan-Otis-en-Acapaulco-Guerrero.mp3",
+    "audio_kind": "file",
+    "source_url": "https://e-radio.edu.mx/Periodismo-hoy?id_podcast=41609&step=80",
+    "importance": 3,
+    "location": "Ciudad de México",
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. Producción de Radio Educación; sede emisora en Ciudad de México. Las entrevistas sobre Guerrero no determinan origen del programa.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://e-radio.edu.mx/Periodismo-hoy?id_podcast=41609&step=80"
+        },
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://radioeducacion.edu.mx/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
+  },
+  {
+    "id": 69,
+    "title": "214 Prisma RU J261023: entrevistas sobre el huracán Otis",
+    "category": "urbano",
+    "description": "Informativo de Radio UNAM del 26 de octubre de 2023. Incluye entrevistas sobre la intensificación de Otis y las afectaciones en Acapulco.",
+    "recorder": "Prisma RU",
+    "producer": "Radio UNAM",
+    "program_identity": "radio:prisma-ru",
+    "date": "Oct 2023",
+    "published_at": "2023-10-26",
+    "duration": "1:53:30",
+    "tags": [
+      "Otis",
+      "periodismo",
+      "sede documentada"
+    ],
+    "spotify": null,
+    "audio": "https://hito.radiopodcast.unam.mx//mp3nfs/214_Prisma_RU_J261023.mp3",
+    "audio_kind": "file",
+    "source_url": "https://www.radiopodcast.unam.mx/podcast/audio/34466",
+    "importance": 3,
+    "location": "Ciudad de México",
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. Producción de Radio UNAM, emisora de CDMX. Los testimonios telefónicos desde Guerrero son lugares de reporteo.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://www.radiopodcast.unam.mx/podcast/audio/34466"
+        },
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://www.radio.unam.mx/contacto/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
+  },
+  {
+    "id": 70,
+    "title": "Otis, 3a parte: El desastre anunciado",
+    "category": "natural",
+    "description": "Tercera parte de El huracán Otis: El desastre anunciado. Especialistas analizan la emergencia desde la protección civil y la gestión de riesgos.",
+    "recorder": "Radio Resiliente MX",
+    "producer": "IMER / Ciudadana 660",
+    "program_identity": "radio:radio-resiliente-mx",
+    "date": "Feb 2024",
+    "published_at": "2024-02-02",
+    "duration": "--:--",
+    "tags": [
+      "Otis",
+      "memoria",
+      "sede documentada"
+    ],
+    "spotify": null,
+    "audio": "https://www.imer.mx/programas/wp-content/uploads/sites/77/2024/05/ResilienteMX_123_Otis-3a-Parte_Elia-Luna-y-otros_02022024.mp3",
+    "audio_kind": "file",
+    "source_url": "https://www.imer.mx/programas/otis-3a-parte/",
+    "importance": 3,
+    "location": "Ciudad de México",
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. Emisión del IMER/Ciudadana 660. La ficha de Otis presenta inconsistencia entre grabación y transmisión; año 2024 inequívoco.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://www.imer.mx/programas/otis-3a-parte/"
+        },
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://www.imer.mx/programas/una-resiliencia-reconocida/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
+  },
+  {
+    "id": 71,
+    "title": "Huracán Otis, fenómeno natural atípico",
+    "category": "natural",
+    "description": "Análisis de Otis, los sistemas de alerta, la solidaridad ante la emergencia y la desinformación durante los desastres.",
+    "recorder": "Se abre hilo",
+    "producer": "Radio Educación",
+    "program_identity": "radio:se-abre-hilo",
+    "date": "Nov 2023",
+    "published_at": "2023-11-06",
+    "duration": "--:--",
+    "tags": [
+      "Otis",
+      "memoria",
+      "sede documentada"
+    ],
+    "spotify": null,
+    "audio": "https://e-radio.edu.mx/files/Se-abre-hilo/seabrehilo06112023.mp3",
+    "audio_kind": "file",
+    "source_url": "https://e-radio.edu.mx/index.php?id_podcast=41555&id_program=185",
+    "importance": 3,
+    "location": "Ciudad de México",
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. Producción de Radio Educación; sede emisora en Ciudad de México. Las entrevistas sobre Guerrero no determinan origen del programa.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://e-radio.edu.mx/index.php?id_podcast=41555&id_program=185"
+        },
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://radioeducacion.edu.mx/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
+  },
+  {
+    "id": 72,
+    "title": "343. Otis en la Costa de Guerrero: testimonios",
+    "category": "cultural",
+    "description": "Programa 343 de Radio Educación: testimonios y análisis de las condiciones de riesgo y del desastre causado por Otis en la costa de Guerrero.",
+    "recorder": "Voces y cantos de la tierra viva",
+    "producer": "Radio Educación",
+    "program_identity": "radio:voces-y-cantos-de-la-tierra-viva",
+    "date": "Nov 2023",
+    "published_at": "2023-11-10",
+    "duration": "--:--",
+    "tags": [
+      "Otis",
+      "memoria",
+      "sede documentada"
+    ],
+    "spotify": null,
+    "audio": "https://e-radio.edu.mx/files/Voces-y-cantos-de-la-tierra-viva/VOCES-Y-CANTOS-343-10-NOVIEMBRE-2023-96.mp3",
+    "audio_kind": "file",
+    "source_url": "https://e-radio.edu.mx/index.php?id_podcast=41567&id_program=172",
+    "importance": 3,
+    "location": "Ciudad de México",
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. Producción de Radio Educación; sede emisora en Ciudad de México. Las entrevistas sobre Guerrero no determinan origen del programa.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://e-radio.edu.mx/index.php?id_podcast=41567&id_program=172"
+        },
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://radioeducacion.edu.mx/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
+  },
+  {
+    "id": 73,
+    "title": "El huracán Otis en México. Las elecciones municipales y regionales en Colombia. Estrasburgo, una ciudad modelo para andar a pie",
+    "category": "urbano",
+    "description": "Informativo del Georgetown Americas Institute que aborda el huracán Otis en México junto con noticias de Colombia y Estrasburgo. Su sede editorial está en Washington y participan periodistas desde distintas ciudades.",
+    "recorder": "'Y esto no es todo'",
+    "producer": "Georgetown University | Georgetown Americas Institute",
+    "program_identity": "apple:1693275402",
+    "date": "Oct 2023",
+    "published_at": "2023-10-27",
+    "duration": "16:40",
+    "tags": [
+      "Otis",
+      "periodismo",
+      "sede documentada"
+    ],
+    "spotify": null,
+    "audio": "https://s3.amazonaws.com/global-db-public/global-db-public/podcast/audio/1561/2023%2010%2027%20VIERNES_02.mp3",
+    "audio_kind": "file",
+    "source_url": "https://podcasts.apple.com/mx/podcast/el-hurac%C3%A1n-otis-en-m%C3%A9xico-las-elecciones-municipales/id1693275402?i=1000655689354&uo=4",
+    "importance": 3,
+    "location": "Washington, D. C., Estados Unidos",
+    "coords": [
+      -77.03638,
+      38.8951
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. Sede editorial del Georgetown Americas Institute; participan conductores desde varias ciudades. No se atribuye toda la grabación a Washington.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://americas.georgetown.edu/series/y-esto-no-es-todo-podcast"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Washington%2C+District+of+Columbia%2C+United+States&format=jsonv2&limit=1&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 5396194,
+        "display_name": "Washington, District of Columbia, United States"
+      }
+    }
+  },
+  {
+    "id": 74,
+    "title": "Otis y los millones perdidos - (Episodio 59)",
+    "category": "urbano",
+    "description": "Programa de MCCI sobre la fiscalización de los recursos destinados a reconstruir Acapulco después de Otis. La emisión incluye otros asuntos de actualidad.",
+    "recorder": "El Brunch",
+    "producer": "Mexicanos Contra la Corrupción y la Impunidad (MCCI)",
+    "program_identity": "spotify:show:0PqsWRIsdFnuLuQMnmgWfI",
+    "date": "Jul 2026",
+    "published_at": "2026-07-18",
+    "duration": "35:02",
+    "tags": [
+      "Otis",
+      "periodismo",
+      "sede documentada"
+    ],
+    "spotify": "https://open.spotify.com/episode/3MZZfyMjuTitSWDYcSI3f0",
+    "audio": "https://feeds.soundcloud.com/stream/2363420879-mxvscorrupcion-otis-y-los-millones-perdidos.mp3",
+    "audio_kind": "file",
+    "source_url": "https://contralacorrupcion.mx/otis-y-los-millones-perdidos/",
+    "importance": 3,
+    "location": "Ciudad de México",
+    "coords": [
+      -99.13318,
+      19.43263
+    ],
+    "content_place": "Acapulco y Guerrero",
+    "location_review": {
+      "date": "2026-11-30",
+      "basis": "producer_base",
+      "precision": "locality",
+      "note": "Ubicación aproximada de la ciudad sede del programa o de su productora. No identifica un estudio ni el lugar de los testimonios. MCCI publica El Brunch y declara su domicilio en Ciudad de México. La sede de la productora se utiliza como ubicación del programa.",
+      "sources": [
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://contralacorrupcion.mx/aviso-de-privacidad/"
+        },
+        {
+          "title": "Fuente documental de la sede",
+          "url": "https://contralacorrupcion.mx/otis-y-los-millones-perdidos/"
+        }
+      ],
+      "geocoding": {
+        "provider": "OpenStreetMap / Nominatim",
+        "query_url": "https://nominatim.openstreetmap.org/search?q=Ciudad+de+Mexico%2C+Mexico&format=jsonv2&limit=3&addressdetails=1",
+        "osm_type": "relation",
+        "osm_id": 17483459,
+        "display_name": "Ciudad de México, Cuauhtémoc, Ciudad de México, México"
+      }
+    }
+  }
 ];
 
 SOUND_POINTS.forEach(function(point) {
@@ -1332,10 +3021,10 @@ function updateStats(pts) {
   /* Por zona geográfica */
   var zones = { 'Acapulco / Guerrero': 0, 'Ciudad de México': 0, 'Otro': 0 };
   pts.forEach(function(p) {
-    var loc = (p.location || '').toLowerCase();
+    var loc = (p.location || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     if (loc.includes('acapulco') || loc.includes('guerrero') || loc.includes('coyuca') || loc.includes('chilpancingo') || loc.includes('taxco') || loc.includes('iguala') || loc.includes('zihuatanejo')) {
       zones['Acapulco / Guerrero']++;
-    } else if (loc.includes('ciudad de mexico') || loc.includes('cdmx') || loc.includes('mexico')) {
+    } else if (loc.includes('ciudad de mexico') || loc.includes('cdmx')) {
       zones['Ciudad de México']++;
     } else {
       zones['Otro']++;
@@ -1361,7 +3050,8 @@ var PERIODS = [
   { key: 'nov23', label: 'Nov 2023', color: '#ffa657' },
   { key: 'dic23', label: 'Dic 2023', color: '#f0c000' },
   { key: '2024',  label: '2024',     color: '#3fb950' },
-  { key: '2025',  label: '2025',     color: '#58a6ff' }
+  { key: '2025',  label: '2025',     color: '#58a6ff' },
+  { key: '2026',  label: '2026',     color: '#d2a8ff' }
 ];
 
 function buildTimeline() {
@@ -1693,7 +3383,7 @@ var map = new maplibregl.Map({
   zoom: 7,
   minZoom: 3,
   maxZoom: 18,
-  maxBounds: [[-122.0, 12.0], [-83.0, 34.0]],
+  maxBounds: [[-122.0, 12.0], [-75.0, 41.0]],
 });
 window.puntoCeroMap = map;
 
@@ -1978,6 +3668,7 @@ function renderList(points) {
 /* Parsea la fecha de un punto y devuelve el período clave: 'oct23','nov23','dic23','2024','2025','other' */
 function getPeriod(p) {
   var d = (p.date || '').toLowerCase();
+  if (d.includes('2026')) return '2026';
   if (d.includes('2025')) return '2025';
   if (d.includes('2024')) return '2024';
   if (d.includes('dic') || d.includes('dec')) return 'dic23';
@@ -2381,7 +4072,7 @@ map.on('load', function() {
     var idParam = rawId && /^\d+$/.test(rawId) ? parseInt(rawId, 10) : rawId;
     if (idParam) {
       initialApprovedLoad.then(function() {
-        var p = SOUND_POINTS.find(function(sp) { return String(sp.id) === String(idParam); });
+        var p = SOUND_POINTS.find(function(sp) { return String(sp.id) === String(idParam) || (sp.merged_point_ids || []).some(function(id) { return String(id) === String(idParam); }); });
         if (p) setTimeout(function() { flyToPoint(p); }, 900);
       });
     }
@@ -2957,6 +4648,24 @@ function getSourceType(p) {
   return { label: 'Documental', color: '#8b949e', icon: '🎧' };
 }
 
+function programEpisodesHTML(p) {
+  function esc(value) {
+    return String(value || '').replace(/[&<>"']/g, function(c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  var html = '';
+  if (/^https:\/\//i.test(p.source_url || '')) {
+    html += '<p><a href="' + esc(p.source_url) + '" target="_blank" rel="noopener noreferrer">Consultar la publicación original</a></p>';
+  }
+  var episodes = (p.related_episodes || []).filter(function(e) { return /^https:\/\//i.test(e.url || ''); });
+  if (episodes.length) {
+    html += '<details class="program-episodes"><summary>Más episodios de este programa sobre Otis</summary><ul>' +
+      episodes.map(function(e) { return '<li><a href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' + esc(e.title) + '</a> (' + esc(e.date) + ')</li>'; }).join('') + '</ul></details>';
+  }
+  return html ? '<div class="program-episode-sources" style="font-size:.8rem;line-height:1.5;margin:10px 0">' + html + '</div>' : '';
+}
+
 function soundLocationDetailsHTML(p) {
   if (!p.location_review) return '';
   function escapeText(value) {
@@ -3105,6 +4814,7 @@ function buildPopupHTML(p) {
     '</div>' +
     durBar +
     audioBlock +
+    programEpisodesHTML(p) +
     '<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:4px">' + tags + '</div>' +
     '<div style="margin-top:10px;display:flex;justify-content:flex-end">' +
       '<button onclick="sharePoint(' + JSON.stringify(p.id) + ')" style="background:none;border:none;color:#8b949e;font-size:.7rem;cursor:pointer;display:flex;align-items:center;gap:4px;padding:0" title="Copiar enlace a este punto">' +
@@ -3189,6 +4899,7 @@ function buildMobileSheetHTML(p) {
     soundLocationDetailsHTML(p) +
     player +
     listenButton +
+    programEpisodesHTML(p) +
     '<p class="mobile-sheet-desc">' + p.description + '</p>' +
     '<div class="mobile-sheet-meta">' +
       '<span>Fecha: ' + p.date + '</span>' +
@@ -3232,6 +4943,12 @@ document.getElementById('btn-export').addEventListener('click', function() {
           date: p.date, duration: p.duration,
           description: p.description, tags: p.tags.join(', '),
           spotify: p.spotify || '',
+          audio: isCitizenSubmission(p) ? '' : (p.audio || ''),
+          audio_kind: p.audio_kind || '',
+          source_url: p.source_url || '',
+          program_identity: p.program_identity || '',
+          related_episodes: p.related_episodes || [],
+          merged_point_ids: p.merged_point_ids || [],
           content_place: p.content_place || '',
           location_review: p.location_review || null
         }
