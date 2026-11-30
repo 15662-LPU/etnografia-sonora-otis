@@ -194,6 +194,22 @@
     .spotify-wrap { margin-top: 10px; border-radius: 10px; overflow: hidden; }
     .spotify-wrap iframe { display: block; width: 100%; border: none; border-radius: 10px; }
     .spotify-no-audio { background: #0d1117; border: 1px dashed #30363d; border-radius: 8px; padding: 10px 12px; font-size: .72rem; color: #484f58; font-style: italic; margin-top: 10px; text-align: center; }
+    .sound-group h2 { margin: 4px 22px 8px 0; font-size: 1.1rem; color: #f0f6fc; }
+    .sound-group-popup .maplibregl-popup-content { width: 420px; max-width: calc(100vw - 40px); max-height: 75vh; }
+    .sound-group > p { margin: 0 0 12px; color: #b5c0ce; font-size: .85rem; line-height: 1.5; }
+    .sound-group-list { margin: 0; padding: 0; list-style: none; max-height: 48vh; overflow-y: auto; overscroll-behavior: contain; }
+    .sound-group-list li + li { margin-top: 7px; }
+    .sound-group-item { display: block; width: 100%; padding: 12px; border: 1px solid #394452; border-radius: 8px; background: #21262d; color: #f0f6fc; text-align: left; cursor: pointer; font: inherit; overflow-wrap: anywhere; touch-action: manipulation; }
+    .sound-group-item:hover, .sound-group-item:focus-visible { background: #293849; border-color: #79b8ff; outline: 2px solid #79b8ff; outline-offset: -2px; }
+    .sound-group-item strong, .sound-group-item span, .sound-group-item small { display: block; }
+    .sound-group-item strong { font-size: .9rem; margin-bottom: 4px; }
+    .sound-group-item span { font-size: .82rem; line-height: 1.4; }
+    .sound-group-item small { margin-top: 5px; color: #9ac8ff; font-size: .74rem; }
+    .sound-group-back { display: block; position: sticky; top: 0; z-index: 2; width: 100%; margin: 0 0 12px; padding: 10px; background: #243b53; color: #e2f0ff; border: 1px solid #79b8ff; border-radius: 7px; font: inherit; font-size: .85rem; cursor: pointer; touch-action: manipulation; }
+    #audio-sheet.sound-group-sheet { height: min(75dvh, 720px); max-height: 75dvh; }
+    #audio-sheet.sound-group-sheet #audio-sheet-body { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+    .sound-group-sheet .sound-group { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+    .sound-group-sheet .sound-group-list { flex: 1; min-height: 0; max-height: none; }
     .spotify-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; font-size: .72rem; color: #1db954; text-decoration: none; font-weight: 600; }
     .spotify-link:hover { text-decoration: underline; }
 
@@ -1728,7 +1744,7 @@
 (function () {
   var MAPLIBRE_CSS = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';
   var MAPLIBRE_JS = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js';
-  var MAP_CORE_JS = 'map-core.js?v=programs-by-producer-20261130-r1';
+  var MAP_CORE_JS = 'map-core.js?v=select-overlapping-audios-20261130-r1';
   var mapAssetsPromise = null;
   var mapCorePromise = null;
   var mapInitPromise = null;

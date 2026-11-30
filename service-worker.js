@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'punto-cero-';
-const CACHE_NAME = 'punto-cero-shell-v16-program-origins';
+const CACHE_NAME = 'punto-cero-shell-v17-sound-groups';
 const SHELL_ASSETS = [
   './',
   './index.html'

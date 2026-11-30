@@ -3702,6 +3702,12 @@ function getFilteredPoints() {
 
 function applyFilter() {
   var filtered = getFilteredPoints();
+  if (soundGroupContext) {
+    var allowedIds = new Set(filtered.map(function(p) { return String(p.id); }));
+    if (soundGroupContext.filterKey !== soundGroupFilterKey() || soundGroupContext.ids.some(function(id) { return !allowedIds.has(id); })) {
+      clearSoundGroup();
+    }
+  }
   /* Con clustering activo, actualizamos los datos de la fuente en lugar de setFilter */
   if (map.getSource('sounds')) {
     map.getSource('sounds').setData(
@@ -3718,7 +3724,7 @@ function applyFilter() {
   updateStats(filtered);
   syncMobileControls();
   noResults.style.display = filtered.length === 0 ? 'block' : 'none';
-  if (currentPopup && !filtered.some(function(p) { return String(p.id) === String(activePointId); })) {
+  if (currentPopup && !currentPopup.getElement().querySelector('.sound-group') && !filtered.some(function(p) { return String(p.id) === String(activePointId); })) {
     currentPopup.remove(); currentPopup = null;
   }
 }
@@ -3828,7 +3834,7 @@ function addMapLayers() {
     type: 'geojson',
     data: pointsToGeoJSON(SOUND_POINTS.filter(function(p) { return p.id !== 28; })),
     cluster: true,
-    clusterMaxZoom: 10,
+    clusterMaxZoom: 17,
     clusterRadius: 28
   });
 
@@ -4003,14 +4009,15 @@ map.on('load', function() {
   addMapLayers();
   initPcMarker();
 
-  /* Clic en CLUSTER — hacer zoom para expandir */
+  /* Los grupos se abren como lista: el zoom no separa coordenadas idénticas. */
+  var groupTouchAt = 0;
+  map.on('touchend', 'clusters', function(e) {
+    groupTouchAt = Date.now();
+    openSoundCluster(e);
+  });
   map.on('click', 'clusters', function(e) {
-    var features = map.queryRenderedFeatures(e.point, { layers: ['clusters'] });
-    var clusterId = features[0].properties.cluster_id;
-    map.getSource('sounds').getClusterExpansionZoom(clusterId, function(err, zoom) {
-      if (err) return;
-      map.easeTo({ center: features[0].geometry.coordinates, zoom: zoom + 0.5 });
-    });
+    if (Date.now() - groupTouchAt < 600) return;
+    openSoundCluster(e);
   });
 
   /* Clic/tap en PUNTO INDIVIDUAL — abrir popup.
@@ -4019,15 +4026,11 @@ map.on('load', function() {
   var _ptTouchTs = 0;
   map.on('touchend', 'unclustered-point', function(e) {
     _ptTouchTs = Date.now();
-    var props = e.features[0].properties;
-    var p = SOUND_POINTS.find(function(sp) { return String(sp.id) === String(props.id); });
-    if (p) flyToPoint(p);
+    openSoundPointSelection(e);
   });
   map.on('click', 'unclustered-point', function(e) {
     if (Date.now() - _ptTouchTs < 600) return; // ya manejado por touchend
-    var props = e.features[0].properties;
-    var p = SOUND_POINTS.find(function(sp) { return String(sp.id) === String(props.id); });
-    if (p) flyToPoint(p);
+    openSoundPointSelection(e);
   });
 
   map.on('mouseenter', 'clusters', function() { map.getCanvas().style.cursor = 'pointer'; });
@@ -4302,6 +4305,7 @@ function closeMobilePointDetails(options) {
   var sheetBody = bottomSheet.body || document.getElementById('audio-sheet-body');
   if (sheet) {
     sheet.classList.remove('open');
+    sheet.classList.remove('sound-group-sheet');
     sheet.setAttribute('aria-hidden', 'true');
   }
   if (sheetBody) {
@@ -4327,6 +4331,7 @@ function openMobilePointDetails(p) {
   bottomSheet.body = bottomSheet.body || document.getElementById('audio-sheet-body');
   var sheetBody = bottomSheet.body || document.getElementById('audio-sheet-body');
   if (!bottomSheet.sheet || !sheetBody) return;
+  bottomSheet.sheet.classList.remove('sound-group-sheet');
   sheetBody.innerHTML = buildMobileSheetHTML(p);
   bindAudioAnalytics(sheetBody, p);
   bindMobileSheetControls(sheetBody);
@@ -4498,15 +4503,142 @@ function initMobileAudioSheet() {
 window.openMobilePointDetails = openMobilePointDetails;
 window.closeMobilePointDetails = closeMobilePointDetails;
 
+/* Selección de audios que comparten una sede o se superponen en pantalla. */
+var soundGroupContext = null;
+var soundGroupRequest = 0;
+
+function soundGroupFilterKey() {
+  return JSON.stringify([activeCategory, activeImportance, activePeriod, isMobileViewport() ? mobileContentType : 'all', searchQuery]);
+}
+
+function pointsForSoundFeatures(features) {
+  var ids = new Set((features || []).map(function(f) { return String(f.properties.id); }));
+  return getFilteredPoints().filter(function(p) { return ids.has(String(p.id)); });
+}
+
+function clearSoundGroup() {
+  soundGroupRequest++;
+  soundGroupContext = null;
+  if (currentPopup && currentPopup.getElement().querySelector('.sound-group')) {
+    currentPopup.remove();
+    currentPopup = null;
+  }
+  var sheet = document.getElementById('audio-sheet-body');
+  if (sheet && sheet.querySelector('.sound-group')) closeMobilePointDetails();
+  document.querySelectorAll('[data-sound-group-back]').forEach(function(button) { button.remove(); });
+}
+
+function openSoundGroup(points, coordinates) {
+  if (!points.length) return;
+  if (points.length === 1) { flyToPoint(points[0]); return; }
+  points = points.slice().sort(function(a, b) {
+    return (a.recorder || a.title).localeCompare(b.recorder || b.title, 'es') ||
+      a.title.localeCompare(b.title, 'es');
+  });
+  soundGroupContext = { ids: points.map(function(p) { return String(p.id); }), coordinates: coordinates.slice(), filterKey: soundGroupFilterKey() };
+  if (currentPopup) { currentPopup.remove(); currentPopup = null; }
+  closeMobilePointDetails();
+  var root = document.createElement('section');
+  root.className = 'sound-group';
+  root.setAttribute('aria-label', 'Elegir un audio del grupo');
+  var heading = document.createElement('h2');
+  heading.textContent = points.length + ' audios en este grupo';
+  root.appendChild(heading);
+  var help = document.createElement('p');
+  help.textContent = 'Varios programas comparten una referencia de ciudad. Elige uno para escucharlo.';
+  root.appendChild(help);
+  var list = document.createElement('ol');
+  list.className = 'sound-group-list';
+  points.forEach(function(p) {
+    var item = document.createElement('li');
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'sound-group-item';
+    button.dataset.soundPointId = String(p.id);
+    button.setAttribute('aria-label', 'Escuchar ' + (p.recorder || p.title) + ': ' + p.title);
+    var name = document.createElement('strong');
+    name.textContent = p.recorder || p.title;
+    var title = document.createElement('span');
+    title.textContent = p.title;
+    var action = document.createElement('small');
+    action.textContent = p.location + ' · Escuchar →';
+    button.appendChild(name); button.appendChild(title); button.appendChild(action);
+    button.addEventListener('click', function() { flyToPoint(p); });
+    item.appendChild(button); list.appendChild(item);
+  });
+  root.appendChild(list);
+  if (isMobileViewport()) {
+    var sheet = document.getElementById('audio-sheet');
+    var body = document.getElementById('audio-sheet-body');
+    body.replaceChildren(root);
+    sheet.classList.add('open', 'sound-group-sheet');
+    sheet.setAttribute('aria-hidden', 'false');
+    bottomSheet.state = 'open';
+    body.scrollTop = 0;
+    setMobileSheetState('collapsed');
+  } else {
+    map.easeTo({ center: coordinates, duration: 200 });
+    var popup = new maplibregl.Popup({ className: 'sound-group-popup', closeButton: true, closeOnClick: false, maxWidth: '420px', anchor: 'center' })
+      .setLngLat(coordinates).setDOMContent(root).addTo(map);
+    currentPopup = popup;
+    popup.on('close', function() { if (currentPopup === popup) currentPopup = null; });
+  }
+  root.querySelector('button').focus({ preventScroll: true });
+}
+
+function openSoundCluster(event) {
+  var feature = (event.features || map.queryRenderedFeatures(event.point, { layers: ['clusters'] }))[0];
+  if (!feature) return;
+  var request = ++soundGroupRequest;
+  var filterKey = soundGroupFilterKey();
+  var coordinates = feature.geometry.coordinates.slice();
+  // MapLibre 4 devuelve una promesa; no invoca callbacks de versiones antiguas.
+  map.getSource('sounds').getClusterLeaves(feature.properties.cluster_id, feature.properties.point_count, 0)
+    .then(function(features) {
+      if (request !== soundGroupRequest || filterKey !== soundGroupFilterKey()) return;
+      openSoundGroup(pointsForSoundFeatures(features), coordinates);
+    }).catch(function(error) {
+      if (request !== soundGroupRequest || filterKey !== soundGroupFilterKey()) return;
+      console.warn('No se pudo abrir el grupo de audios', error);
+      var message = document.createElement('p');
+      message.textContent = 'No se pudo abrir el grupo. Toca el número de nuevo para reintentar.';
+      currentPopup = new maplibregl.Popup({ closeOnClick: true }).setLngLat(coordinates).setDOMContent(message).addTo(map);
+    });
+}
+
+function openSoundPointSelection(event) {
+  soundGroupRequest++;
+  var features = map.queryRenderedFeatures(event.point, { layers: ['unclustered-point'] });
+  var points = pointsForSoundFeatures(features);
+  if (points.length > 1) openSoundGroup(points, features[0].geometry.coordinates);
+  else if (points.length === 1) flyToPoint(points[0]);
+}
+
+function soundGroupBackHTML(p) {
+  if (!soundGroupContext || soundGroupContext.ids.indexOf(String(p.id)) === -1) return '';
+  return '<button type="button" class="sound-group-back" data-sound-group-back>← Volver a los ' + soundGroupContext.ids.length + ' audios</button>';
+}
+
+function bindSoundGroupBack(container) {
+  var button = container.querySelector('[data-sound-group-back]');
+  if (!button) return;
+  button.addEventListener('click', function() {
+    if (!soundGroupContext) return;
+    var context = soundGroupContext;
+    var points = getFilteredPoints().filter(function(p) { return context.ids.indexOf(String(p.id)) !== -1; });
+    openSoundGroup(points, context.coordinates);
+  });
+}
+
 function flyToPoint(p) {
+  soundGroupRequest++;
+  if (currentPopup) { currentPopup.remove(); currentPopup = null; }
   activePointId = p.id;
   trackAnalyticsEvent('open_point', p.id);
   map.flyTo({ center: p.coords, zoom: Math.max(map.getZoom(), 11), speed: 1.2, curve: 1.4 });
   document.querySelectorAll('.point-item').forEach(function(el) {
     el.classList.toggle('active', String(el.dataset.id) === String(p.id));
   });
-  if (currentPopup) { currentPopup.remove(); currentPopup = null; }
-
   var isMobile = window.matchMedia('(max-width: 768px)').matches;
 
   if (isMobile) {
@@ -4524,6 +4656,7 @@ function flyToPoint(p) {
 
 function bindAudioAnalytics(container, point) {
   if (!container || !point) return;
+  bindSoundGroupBack(container);
   bindProtectedAudioPlayers(container, point);
   container.querySelectorAll('audio').forEach(function(audioEl) {
     audioEl.addEventListener('play', function() {
@@ -4785,7 +4918,7 @@ function buildPopupHTML(p) {
   var periodBadge = period ?
     '<span style="background:' + period.color + '18;border:1px solid ' + period.color + '44;color:' + period.color + ';padding:2px 7px;border-radius:10px;font-size:.65rem">' + period.label + '</span>' : '';
 
-  return closebar + coverImg +
+  return closebar + soundGroupBackHTML(p) + coverImg +
     '<div style="display:flex;justify-content:flex-start;gap:6px;flex-wrap:wrap;margin-bottom:8px">' +
       '<span class="origin-pill ' + origin.dotClass + '"><span class="origin-dot ' + origin.dotClass + '"></span>' + origin.label + '</span>' +
       participantBadges +
@@ -4885,7 +5018,7 @@ function buildMobileSheetHTML(p) {
     }
   }
 
-  return (
+  return (soundGroupBackHTML(p) +
     '<div style="margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap">' +
       '<span class="origin-pill ' + origin.dotClass + '"><span class="origin-dot ' + origin.dotClass + '"></span>' + origin.label + '</span>' +
       participantBadges +
