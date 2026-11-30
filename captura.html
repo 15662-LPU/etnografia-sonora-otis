@@ -1376,6 +1376,20 @@
         font-size: .9rem;
       }
     }
+    .capture-consent { margin: 14px 0; padding: 14px; border: 1px solid var(--line); border-radius: 14px; font-size: .9rem; line-height: 1.5; }
+    .capture-consent h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .capture-consent p { margin: 7px 0; }
+    .capture-consent .check-row { margin-top: 10px; }
+    .capture-consent a { color: var(--ink); text-decoration: underline; }
+    .capture-consent a[aria-disabled="true"] { color: var(--muted); text-decoration: none; }
+    .recording-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .recording-indicator { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; }
+    .recording-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--primary-red); }
+    #recording-clock { font-variant-numeric: tabular-nums; }
+    #stop-recording { min-height: 58px; padding: 12px 18px; font-size: 1rem; }
+    .recording-local-note { color: var(--muted); font-size: .85rem; line-height: 1.5; }
+    .recording-recovery { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .recording-controls [hidden], .recording-recovery[hidden], .capture-consent [hidden] { display: none !important; }
   </style>
 </head>
 <body>
@@ -1398,7 +1412,7 @@
           <div class="capture-hero-copy">
             <h2 id="capture-hero-title">COMPARTE TU HISTORIA EN AUDIO</h2>
             <p>Tu voz forma parte de la memoria de Acapulco.</p>
-            <div class="duration-badge" aria-label="Duración sugerida">SOLO 30 SEGUNDOS A 1 MINUTO</div>
+            <div class="duration-badge" aria-label="Duración sugerida">TÓMATE EL TIEMPO QUE NECESITES</div>
             <p class="hero-helper">No necesitas escribir mucho. Habla como si mandaras una nota de voz.</p>
           </div>
           <div class="hero-quote" aria-hidden="true">
@@ -1515,14 +1529,32 @@
 
         <div class="step-block" id="step-audio">
           <div class="step-title"><span class="step-number">①</span><span>Graba o sube tu audio</span></div>
+          <section class="capture-consent" aria-labelledby="voice-rights-title">
+            <h3 id="voice-rights-title">Tu voz, tus derechos</h3>
+            <p>Tu participación es voluntaria. Tu relato contribuirá a una investigación doctoral sobre las experiencias y respuestas sociales ante el huracán Otis, vinculada a la Universitat Rovira i Virgili.</p>
+            <p>No solicitamos tu nombre ni tu número de teléfono. Sin embargo, tu voz podría permitir identificarte. Evita compartir información personal propia o de terceros que no desees divulgar.</p>
+            <p>Puedes detener tu grabación o decidir no enviarla en cualquier momento.</p>
+            <p class="consent-document-links"><a id="consent-document-link" aria-disabled="true">Consentimiento informado completo</a> · <a id="privacy-document-link" aria-disabled="true">Aviso de privacidad</a> · <a id="consent-methodology-link" href="metodologia.html#etica">Metodología y ética</a></p>
+            <p id="consent-document-status" role="status">Propuesta del investigador para revisión. Los enlaces muestran el texto compartido; aún no se han incorporado documentos completos aprobados de consentimiento y privacidad.</p>
+            <label class="check-row"><input type="checkbox" id="consent-archive" required disabled /><span>He leído el consentimiento informado y el aviso de privacidad y acepto participar voluntariamente en esta investigación</span></label>
+            <label class="check-row"><input type="checkbox" id="consent-public" /><span>Autorizo la difusión pública de mi audio en el proyecto Punto Cero Acapulco</span></label>
+          </section>
           <div class="quick-actions">
-            <button type="button" id="record-button" class="big-action record-action">🎤 GRABAR MI HISTORIA</button>
-            <button type="button" id="upload-button" class="big-action upload-action">📤 SUBIR AUDIO DE MI TELÉFONO</button>
+            <button type="button" id="record-button" class="big-action record-action" disabled>🎤 GRABAR MI HISTORIA</button>
+            <button type="button" id="upload-button" class="big-action upload-action" disabled>📤 SUBIR AUDIO DE MI TELÉFONO</button>
           </div>
-          <input id="audio-file" class="visually-hidden" name="audio-file" type="file" accept=".mp3,.m4a,.wav,.ogg,audio/mpeg,audio/mp4,audio/wav,audio/ogg" />
+          <input id="audio-file" class="visually-hidden" disabled name="audio-file" type="file" accept=".mp3,.m4a,.wav,.ogg,audio/mpeg,audio/mp4,audio/wav,audio/ogg" />
           <div id="record-status" class="record-status" aria-live="polite">Busca un lugar tranquilo. Habla claro, como nota de voz.</div>
           <div id="audio-file-status" class="file-status">Aún no has agregado audio.</div>
-          <audio id="audio-preview" class="audio-preview" controls hidden></audio>
+          <audio id="audio-preview" class="audio-preview" controls playsinline preload="metadata" hidden></audio>
+          <div class="recording-controls">
+            <span id="recording-indicator" class="recording-indicator" hidden><span class="recording-dot" aria-hidden="true"></span><span>Grabación activa</span> <output id="recording-clock" aria-label="Tiempo grabado" aria-live="off">00:00:00</output> <output id="recording-size" aria-label="Tamaño registrado" aria-live="off"></output></span>
+            <button type="button" id="stop-recording" class="big-action record-action" hidden>DETENER GRABACIÓN</button>
+          </div>
+          <p class="recording-local-note">Mientras grabas se conserva un borrador temporal en este dispositivo para recuperar el audio ante una interrupción. Puedes descargarlo o eliminarlo antes de decidir si deseas enviarlo. Máximo: 100 MB.</p>
+          <div id="recording-recovery" class="recording-recovery" hidden><a id="download-recording">Descargar mi audio</a> <button type="button" id="discard-recording">Eliminar borrador</button></div>
+          <button type="button" id="restore-recording" hidden>Recuperar borrador local</button>
+
 
           <div class="guide-grid" aria-label="Preguntas guía">
             <div class="guide-card"><span>📍</span>¿Dónde estabas cuando llegó Otis?</div>
@@ -1668,20 +1700,12 @@
           <div class="support-note">Solo confirma esto para guardar tu audio en revisión.</div>
           <div class="consent-list">
             <label class="check-row">
-              <input type="checkbox" id="consent-archive" required />
-              <span>Acepto que mi audio se guarde de forma privada para revisión.</span>
-            </label>
-            <label class="check-row">
               <input type="checkbox" id="consent-review" required />
               <span>Entiendo que no se publicará automáticamente.</span>
             </label>
             <label class="check-row">
               <input type="checkbox" id="consent-contact" />
               <span>El equipo puede contactarme si hace falta aclarar algo.</span>
-            </label>
-            <label class="check-row">
-              <input type="checkbox" id="consent-public" />
-              <span>Autorizo que se considere para publicación pública después de revisarla.</span>
             </label>
           </div>
         </div>
@@ -1706,6 +1730,8 @@
     </section>
   </main>
 
+  <script src="capture-consent-config.js?v=20261130-capture-v1"></script>
+  <script src="audio-recorder.js?v=20261130-capture-v1"></script>
   <script>
     var form = document.getElementById('capture-form');
     var previewButton = document.getElementById('preview-button');
@@ -1748,11 +1774,14 @@
     var audioPreviewUrl = null;
     var audioCanSubmit = false;
     var selectedLocationMode = 'none';
-    var mediaRecorder = null;
-    var recordingStream = null;
-    var recordingChunks = [];
-    var recordingStartedAt = null;
-    var recordingTimer = null;
+    var recorderSession = null;
+    var recordingDurationSeconds = null;
+    var recordingDraftId = null;
+    var recordingDownloadUrl = null;
+    var recordingWasSent = false;
+    var consentAcceptedAt = null;
+    var publicationDecisionAt = null;
+    var stopRecordingButton = document.getElementById('stop-recording');
     var MAPLIBRE_CSS = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';
     var MAPLIBRE_JS = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js';
     var mapLibrePromise = null;
@@ -1903,6 +1932,7 @@
       }
       previewButton.disabled = active;
       downloadButton.disabled = active;
+      updateCaptureConsent();
     }
 
     function value(id) {
@@ -1997,7 +2027,8 @@
       }
 
       var extension = getAudioExtension(file);
-      var extensionAllowed = ALLOWED_AUDIO_EXTENSIONS.indexOf(extension) !== -1;
+      var nativeRecording = file === recordedAudioFile && extension === 'webm' && /^audio\/webm/i.test(file.type);
+      var extensionAllowed = ALLOWED_AUDIO_EXTENSIONS.indexOf(extension) !== -1 || nativeRecording;
       var typeAllowed = !file.type || file.type.indexOf('audio/') === 0 || file.type === 'application/ogg' || ALLOWED_AUDIO_TYPES.indexOf(file.type) !== -1;
       var sizeAllowed = file.size <= MAX_AUDIO_BYTES;
 
@@ -2299,25 +2330,12 @@
       if (!value('interviewer')) document.getElementById('interviewer').value = 'Participante';
       document.getElementById('coordinate-type').value = 'unknown';
       document.getElementById('consent-contact').checked = false;
-      document.getElementById('consent-public').checked = true;
+      document.getElementById('consent-public').checked = false;
     }
 
     function audioReady() {
       revealStep(stepTopic);
       if (recordStatus) recordStatus.textContent = 'Audio listo. Ahora elige de qué trata.';
-    }
-
-    function preferredRecordingType() {
-      if (!window.MediaRecorder) return '';
-      var options = [
-        'audio/ogg;codecs=opus',
-        'audio/webm;codecs=opus',
-        'audio/webm'
-      ];
-      for (var i = 0; i < options.length; i++) {
-        if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(options[i])) return options[i];
-      }
-      return '';
     }
 
     function updateAudioPreview(file) {
@@ -2334,82 +2352,6 @@
       audioPreviewUrl = URL.createObjectURL(file);
       audioPreview.src = audioPreviewUrl;
       audioPreview.hidden = false;
-    }
-
-    function normalizeRecordingMimeType(blob, mimeType) {
-      var detected = mimeType || blob.type || 'audio/webm';
-      return detected.split(';')[0] || 'audio/webm';
-    }
-
-    function writeAscii(view, offset, text) {
-      for (var i = 0; i < text.length; i++) {
-        view.setUint8(offset + i, text.charCodeAt(i));
-      }
-    }
-
-    function audioBufferToWavBlob(audioBuffer) {
-      var numChannels = Math.min(audioBuffer.numberOfChannels || 1, 2);
-      var sampleRate = audioBuffer.sampleRate;
-      var bytesPerSample = 2;
-      var blockAlign = numChannels * bytesPerSample;
-      var dataSize = audioBuffer.length * blockAlign;
-      var buffer = new ArrayBuffer(44 + dataSize);
-      var view = new DataView(buffer);
-      var offset = 0;
-
-      writeAscii(view, offset, 'RIFF'); offset += 4;
-      view.setUint32(offset, 36 + dataSize, true); offset += 4;
-      writeAscii(view, offset, 'WAVE'); offset += 4;
-      writeAscii(view, offset, 'fmt '); offset += 4;
-      view.setUint32(offset, 16, true); offset += 4;
-      view.setUint16(offset, 1, true); offset += 2;
-      view.setUint16(offset, numChannels, true); offset += 2;
-      view.setUint32(offset, sampleRate, true); offset += 4;
-      view.setUint32(offset, sampleRate * blockAlign, true); offset += 4;
-      view.setUint16(offset, blockAlign, true); offset += 2;
-      view.setUint16(offset, 16, true); offset += 2;
-      writeAscii(view, offset, 'data'); offset += 4;
-      view.setUint32(offset, dataSize, true); offset += 4;
-
-      var channels = [];
-      for (var channel = 0; channel < numChannels; channel++) {
-        channels.push(audioBuffer.getChannelData(channel));
-      }
-      for (var sample = 0; sample < audioBuffer.length; sample++) {
-        for (var ch = 0; ch < numChannels; ch++) {
-          var value = Math.max(-1, Math.min(1, channels[ch][sample] || 0));
-          view.setInt16(offset, value < 0 ? value * 0x8000 : value * 0x7fff, true);
-          offset += bytesPerSample;
-        }
-      }
-
-      return new Blob([buffer], { type: 'audio/wav' });
-    }
-
-    async function convertRecordingToWavFile(blob) {
-      var AudioContextCtor = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextCtor || !blob.arrayBuffer) return null;
-      var audioContext = new AudioContextCtor();
-      try {
-        var arrayBuffer = await blob.arrayBuffer();
-        var decoded = await audioContext.decodeAudioData(arrayBuffer.slice(0));
-        var wavBlob = audioBufferToWavBlob(decoded);
-        return new File([wavBlob], 'historia-punto-cero.wav', { type: 'audio/wav' });
-      } finally {
-        if (audioContext.close) audioContext.close();
-      }
-    }
-
-    async function buildRecordedFile(blob, mimeType) {
-      var normalizedType = normalizeRecordingMimeType(blob, mimeType);
-      if (normalizedType.indexOf('webm') !== -1) {
-        var wavFile = await convertRecordingToWavFile(blob);
-        if (wavFile) return wavFile;
-        throw new Error('No se pudo convertir webm a wav');
-      }
-      var extension = normalizedType.indexOf('ogg') !== -1 ? 'ogg' : 'wav';
-      var outputType = normalizedType.indexOf('ogg') !== -1 ? normalizedType : 'audio/wav';
-      return new File([blob], 'historia-punto-cero.' + extension, { type: outputType });
     }
 
     function setRecordedFile(file) {
@@ -2430,71 +2372,190 @@
       updatePreview();
     }
 
-    function stopRecording() {
-      if (mediaRecorder && mediaRecorder.state === 'recording') mediaRecorder.stop();
+    function consentDocumentsReady() {
+      var config = window.PuntoCeroConsentConfig || {};
+      return [config.informedConsent, config.privacyNotice].every(function(doc) {
+        if (!doc || !doc.url || !doc.version) return false;
+        try { var url = new URL(doc.url, location.href); return url.protocol === 'https:' || url.origin === location.origin; } catch (error) { return false; }
+      });
     }
 
-    function startRecordingTimer() {
-      recordingStartedAt = Date.now();
-      window.clearInterval(recordingTimer);
-      recordingTimer = window.setInterval(function() {
-        var elapsed = Math.floor((Date.now() - recordingStartedAt) / 1000);
-        if (recordStatus) recordStatus.textContent = 'Grabando... ' + elapsed + ' segundos. Toca otra vez para detener.';
-        if (elapsed >= 60) stopRecording();
-      }, 500);
+    function captureConsentAccepted() {
+      return consentDocumentsReady() && checked('consent-archive');
+    }
+
+    function recordingActive() {
+      return recorderSession && ['starting', 'recording', 'stopping'].indexOf(recorderSession.status) !== -1;
+    }
+
+    function updateCaptureConsent() {
+      var accepted = captureConsentAccepted();
+      var busy = recordingActive();
+      recordButton.disabled = !accepted || busy || isSubmitting;
+      uploadButton.disabled = !accepted || busy || isSubmitting;
+      audioInput.disabled = !accepted || busy || isSubmitting;
+      if (submitButton) submitButton.disabled = !accepted || busy || isSubmitting || !audioCanSubmit;
+      if (stopRecordingButton) stopRecordingButton.disabled = !recorderSession || recorderSession.status !== 'recording';
+    }
+
+    function setupCaptureConsent() {
+      var config = window.PuntoCeroConsentConfig || {};
+      [['consent-document-link', config.informedConsent], ['privacy-document-link', config.privacyNotice]].forEach(function(pair) {
+        var link = document.getElementById(pair[0]), doc = pair[1];
+        if (doc && doc.url && doc.version) { link.href = doc.url; link.removeAttribute('aria-disabled'); }
+        else { link.removeAttribute('href'); link.setAttribute('aria-disabled', 'true'); }
+      });
+      document.getElementById('consent-methodology-link').href = config.methodologyUrl || 'metodologia.html#etica';
+      var ready = consentDocumentsReady();
+      var first = document.getElementById('consent-archive');
+      first.checked = false;
+      first.disabled = !ready;
+      document.getElementById('consent-document-status').hidden = ready && config.documentStatus !== 'draft';
+      if (!ready) document.getElementById('consent-document-status').textContent = 'No se pudo cargar la propuesta de consentimiento y privacidad con su versión. La grabación y carga permanecerán deshabilitadas hasta que esté disponible.';
+      first.addEventListener('change', function() {
+        consentAcceptedAt = first.checked ? new Date().toISOString() : null;
+        if (!first.checked && recordingActive()) stopRecording();
+        updateCaptureConsent(); updatePreview();
+      });
+      document.getElementById('consent-public').addEventListener('change', function() {
+        publicationDecisionAt = new Date().toISOString(); updatePreview();
+      });
+      updateCaptureConsent();
+    }
+
+    function consentReceipt() {
+      var config = window.PuntoCeroConsentConfig || {};
+      return {
+        ui_version: config.uiVersion || null,
+        document_status: config.documentStatus || null,
+        participation_accepted: captureConsentAccepted(),
+        public_audio_authorized: checked('consent-public'),
+        participation_accepted_at: consentAcceptedAt,
+        publication_decision_at: publicationDecisionAt,
+        informed_consent: config.informedConsent || null,
+        privacy_notice: config.privacyNotice || null
+      };
+    }
+
+    function recordingFile(result) {
+      return new File([result.blob], 'historia-punto-cero.' + PuntoCeroRecorder.extension(result.blob.type), { type: result.blob.type.split(';')[0] });
+    }
+
+    function prepareRecordingRecovery(file) {
+      if (recordingDownloadUrl) URL.revokeObjectURL(recordingDownloadUrl);
+      recordingDownloadUrl = URL.createObjectURL(file);
+      var link = document.getElementById('download-recording');
+      link.href = recordingDownloadUrl; link.download = file.name;
+      document.getElementById('recording-recovery').hidden = false;
+    }
+
+    function completedRecording(result) {
+      recordingDraftId = result.id;
+      recordingDurationSeconds = result.duration;
+      recordingWasSent = false;
+      var file = recordingFile(result);
+      setRecordedFile(file);
+      prepareRecordingRecovery(file);
+      document.getElementById('recording-indicator').hidden = true;
+      stopRecordingButton.hidden = true;
+      recordStatus.textContent = 'Audio registrado: ' + PuntoCeroRecorder.formatTime(result.duration) + '. Puedes escucharlo completo antes de continuar.';
+      if (result.overLimit) setMessage('Se alcanzó el límite técnico. El audio se conservó completo para descargarlo, pero supera los 100 MB permitidos para el envío.', 'err');
+      else if (result.reason === 'storage' || result.persisted === false) setMessage('El audio completo está disponible en esta página. Descárgalo antes de cerrarla: no se pudo guardar un borrador completo en el dispositivo.', 'info');
+      else if (result.reason !== 'voluntary') setMessage('La grabación se detuvo por un límite o interrupción técnica. Escucha y descarga el audio recuperado antes de continuar.', 'info');
+      else setMessage('Audio guardado en este dispositivo. Puedes escucharlo, descargarlo o enviarlo para revisión.', 'ok');
+      updateCaptureConsent();
+    }
+
+    function stopRecording() {
+      if (recorderSession) return recorderSession.stop('voluntary');
     }
 
     async function toggleRecording() {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
-        setMessage('Tu navegador no permite grabar aqui. Usa "Subir audio de mi telefono".', 'err');
-        audioInput.click();
-        return;
+      if (!captureConsentAccepted()) { setMessage('Lee los documentos de consentimiento y privacidad y acepta participar antes de grabar.', 'err'); return; }
+      if (recordingActive() || isSubmitting) return;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder || !window.PuntoCeroRecorder) {
+        setMessage('Tu navegador no permite grabar aquí. Puedes usar «Subir audio de mi teléfono».', 'err'); return;
       }
-
-      if (mediaRecorder && mediaRecorder.state === 'recording') {
-        stopRecording();
-        return;
-      }
-
       try {
-        recordingChunks = [];
-        var mimeType = preferredRecordingType();
-        recordingStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        mediaRecorder = new MediaRecorder(recordingStream, mimeType ? { mimeType: mimeType } : undefined);
-        mediaRecorder.addEventListener('dataavailable', function(event) {
-          if (event.data && event.data.size) recordingChunks.push(event.data);
-        });
-        mediaRecorder.addEventListener('stop', async function() {
-          window.clearInterval(recordingTimer);
-          if (recordingStream) recordingStream.getTracks().forEach(function(track) { track.stop(); });
-          var finalType = mediaRecorder.mimeType || mimeType || 'audio/webm';
-          var blob = new Blob(recordingChunks, { type: finalType });
-          recordButton.classList.remove('is-recording');
-          recordButton.textContent = '🎤 GRABAR MI HISTORIA';
-          if (blob.size > 0) {
-            try {
-              if (normalizeRecordingMimeType(blob, finalType).indexOf('webm') !== -1) {
-                setMessage('Audio grabado. Preparandolo para envio...', 'info');
-              }
-              var recordedFile = await buildRecordedFile(blob, finalType);
-              setRecordedFile(recordedFile);
-              setMessage('Audio grabado. Puedes escucharlo, enviarlo o volver a grabar.', 'ok');
-            } catch (error) {
-              setMessage('No se pudo preparar la grabacion. Intenta otra vez o sube un audio mp3, m4a, wav u ogg.', 'err');
-            }
-          } else {
-            setMessage('No se pudo guardar la grabacion. Intenta otra vez o sube un audio.', 'err');
+        audioPreview.pause();
+        audioPreview.hidden = true;
+        recorderSession = new PuntoCeroRecorder.RecorderSession({
+          onState: function(state) {
+            document.getElementById('recording-indicator').hidden = false;
+            stopRecordingButton.hidden = false;
+            if (state === 'recording') recordStatus.textContent = 'Grabación activa. Detén la grabación cuando lo desees. Máximo: 100 MB.';
+            if (state === 'stopping') recordStatus.textContent = 'Conservando el último fragmento de tu grabación…';
+            updateCaptureConsent();
+          },
+          onProgress: function(progress) {
+            document.getElementById('recording-clock').textContent = PuntoCeroRecorder.formatTime(progress.seconds);
+            document.getElementById('recording-size').textContent = formatBytes(progress.bytes) + ' / 100 MB';
+          },
+          onWarning: function(text) { setMessage(text, 'info'); },
+          onComplete: completedRecording,
+          onError: function(error) {
+            audioPreview.hidden = !getAudioFile();
+            document.getElementById('recording-indicator').hidden = true;
+            stopRecordingButton.hidden = true;
+            setMessage(error.message + ' Puedes intentar recuperar el borrador local.', 'err');
+            refreshRecordingDrafts(); updateCaptureConsent();
           }
         });
-        mediaRecorder.start();
-        recordButton.classList.add('is-recording');
-        recordButton.textContent = '■ DETENER GRABACION';
-        setMessage('Grabando audio...', 'info');
-        startRecordingTimer();
+        document.getElementById('recording-clock').textContent = '00:00:00';
+        var starting = recorderSession.start();
+        updateCaptureConsent();
+        await starting;
+        recorderSession.completion.catch(function() {});
+        setMessage('Grabando. El audio se conserva temporalmente en este dispositivo para poder recuperarlo.', 'info');
       } catch (error) {
-        setMessage('No se pudo usar el microfono. Puedes subir un audio de tu telefono.', 'err');
+        audioPreview.hidden = !getAudioFile();
+        setMessage('No se pudo iniciar el micrófono. Revisa el permiso del navegador o sube un audio de tu teléfono.', 'err');
+        updateCaptureConsent();
       }
     }
+
+    async function refreshRecordingDrafts() {
+      if (!window.PuntoCeroRecorder) return;
+      try {
+        var drafts = await PuntoCeroRecorder.listDrafts();
+        var latest = drafts.sort(function(a, b) { return b.startedAt - a.startedAt; })[0];
+        var button = document.getElementById('restore-recording');
+        button.hidden = !latest;
+        button.dataset.draftId = latest ? latest.id : '';
+      } catch (error) { /* The active recording can still be recovered from memory. */ }
+    }
+
+    function setupRecordingControls() {
+      stopRecordingButton.addEventListener('click', stopRecording);
+      document.getElementById('restore-recording').addEventListener('click', async function() {
+        try {
+          var result = await PuntoCeroRecorder.recoverDraft(this.dataset.draftId);
+          completedRecording(result);
+          setMessage('Borrador recuperado de este dispositivo. Revisa el audio antes de decidir si deseas enviarlo.', 'ok');
+        } catch (error) { setMessage('No se pudo recuperar el borrador. No cierres esta página si aún puedes descargar el audio.', 'err'); }
+      });
+      document.getElementById('discard-recording').addEventListener('click', async function() {
+        if (recordingActive()) return;
+        if (recordingDraftId) await PuntoCeroRecorder.removeDraft(recordingDraftId);
+        recordedAudioFile = null; recordingDurationSeconds = null; recordingDraftId = null; recorderSession = null;
+        audioInput.value = ''; uploadedAudioCache = null;
+        updateAudioPreview(null); document.getElementById('recording-recovery').hidden = true;
+        if (recordingDownloadUrl) URL.revokeObjectURL(recordingDownloadUrl);
+        recordingDownloadUrl = null;
+        validateAudioFile(); updatePreview(); refreshRecordingDrafts();
+        setMessage('Borrador eliminado de este dispositivo.', 'ok');
+      });
+      audioInput.addEventListener('change', function() {
+        recordingDurationSeconds = null; recordingDraftId = null;
+        document.getElementById('recording-recovery').hidden = true;
+      });
+      window.addEventListener('beforeunload', function(event) {
+        if (recordingActive() || (recordedAudioFile && !recordingWasSent)) { event.preventDefault(); event.returnValue = ''; }
+      });
+      window.addEventListener('pagehide', function() { if (recordingActive()) recorderSession.stop('interrupted'); });
+      refreshRecordingDrafts();
+    }
+
 
     function getAudioFile() {
       if (recordedAudioFile && recordedAudioFile.size) return recordedAudioFile;
@@ -2565,8 +2626,8 @@
         audio_original_filename: submission.audio.file_name,
         audio_mime_type: submission.audio.mime_type,
         audio_size_bytes: submission.audio.size_bytes,
-        audio_duration_original: null,
-        audio_duration_seconds: null,
+        audio_duration_original: recordingDurationSeconds == null ? null : PuntoCeroRecorder.formatTime(recordingDurationSeconds),
+        audio_duration_seconds: recordingDurationSeconds == null ? null : Math.round(recordingDurationSeconds),
         audio_language: null,
         transcript_status: 'none',
         consent_archive_pending_review: checked('consent-archive'),
@@ -2575,7 +2636,7 @@
         consent_may_consider_publication_after_review: checked('consent-public'),
         consent_method: 'web_form_checkbox',
         consent_recorded_at: submission.consent.recorded_at,
-        consent_notes: null,
+        consent_notes: JSON.stringify(consentReceipt()),
         ethical_review_status: 'pending',
         ethical_notes: null,
         reviewed_by: null,
@@ -2656,15 +2717,16 @@
           may_request_more_information: checked('consent-contact'),
           may_consider_publication_after_review: checked('consent-public'),
           method: 'web_form_checkbox',
-          recorded_at: now
+          recorded_at: consentAcceptedAt || now,
+          receipt: consentReceipt()
         },
         audio: Object.assign({
           type: 'community',
           platform: 'user_upload',
           local_file: null,
           url: null,
-          duration_original: null,
-          duration_seconds: null,
+          duration_original: recordingDurationSeconds,
+          duration_seconds: recordingDurationSeconds,
           language: null,
           transcript: null,
           transcript_status: 'none'
@@ -2774,6 +2836,8 @@
 
     async function sendToSupabase() {
       if (isSubmitting) return;
+      if (!captureConsentAccepted()) { setMessage('Es necesario leer los documentos de consentimiento y privacidad y aceptar participar antes de enviar.', 'err'); return; }
+      if (recordingActive()) { setMessage('Detén la grabación y escucha el audio antes de enviarlo.', 'info'); return; }
 
       var file = getAudioFile();
       if (!file || !file.size) {
@@ -2826,6 +2890,8 @@
         submission.database_payload = payload;
         preview.textContent = JSON.stringify(submission, null, 2);
 
+        recordingWasSent = true;
+        if (recordingDraftId && window.PuntoCeroRecorder) PuntoCeroRecorder.removeDraft(recordingDraftId).catch(function() {});
         setMessage('Testimonio enviado para revisión. No fue publicado automáticamente en el mapa.', 'ok');
         currentSubmissionId = createUuid();
         uploadedAudioCache = null;
@@ -2893,7 +2959,7 @@
 
     if (uploadButton) {
       uploadButton.addEventListener('click', function() {
-        audioInput.click();
+        if (captureConsentAccepted()) audioInput.click();
       });
     }
 
@@ -2954,6 +3020,8 @@
 
     initWelcomeAudioPlayer();
     setDefaultCaptureValues();
+    setupCaptureConsent();
+    setupRecordingControls();
     setupChoiceButtons();
     setupLocationChoices();
     validateAudioFile();
