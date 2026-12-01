@@ -478,7 +478,7 @@
     @media (max-width: 768px) {
       body { display: flex; flex-direction: column; height: auto; min-height: 100dvh; overflow-x: clip; overflow-y: auto; }
       body.map-cover-active { height:100dvh; overflow:hidden; }
-      body:has(#audio-sheet.open) { height:100dvh; overflow:hidden; }
+      body:has(#audio-sheet.open:not(.minimized)) { height:100dvh; overflow:hidden; }
 
       /* UX móvil: mapa protagonista y controles como bottom sheet. */
       #map {
@@ -486,7 +486,7 @@
         position: relative;
         flex: none;
         width: 100%;
-        height: calc(100dvh - 76px - env(safe-area-inset-bottom));
+        height: calc(100dvh - 52px - env(safe-area-inset-bottom));
         min-height: 0;
         border-bottom: none;
       }
@@ -511,15 +511,6 @@
         backdrop-filter: blur(10px);
       }
       #sidebar.sheet-mid, #sidebar.sheet-expanded { min-height: 100dvh; }
-      #sidebar::before {
-        content: '';
-        width: 46px;
-        height: 4px;
-        border-radius: 999px;
-        background: #484f58;
-        display: block;
-        margin: 8px auto 4px;
-      }
 
       /* Ocultar elementos pesados en móvil */
       #sidebar-header  { display: none; }
@@ -578,7 +569,33 @@
         border-color: #1f6feb66;
         text-decoration: none;
       }
-      #sidebar:is(.sheet-mid,.sheet-expanded) #mobile-panel-close { display:block; grid-column:1/-1; }
+      #mobile-panel-close {
+        grid-column: 1/-1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: #c9d1d9;
+        font-size: .85rem;
+        touch-action: none;
+      }
+      #mobile-panel-close::before, #audio-sheet-toggle::before {
+        content: '';
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: translateY(-2px) rotate(45deg);
+      }
+      #mobile-panel-close[aria-expanded="false"]::before,
+      #audio-sheet-toggle[aria-expanded="false"]::before { transform: rotate(225deg); }
+      #sidebar.panel-folded > :not(#mobile-nav),
+      #sidebar.panel-folded #mobile-nav > :not(#mobile-panel-close),
+      #sidebar.panel-folded ~ #map #content-legend { display: none; }
+      #sidebar.panel-folded #mobile-nav {
+        padding: 3px 10px calc(3px + env(safe-area-inset-bottom));
+      }
 
       #mobile-filter-panel {
         display: none;
@@ -836,19 +853,48 @@
       }
       #audio-sheet-bar {
         order: 1;
+        gap: 8px;
         padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
         border-top: 1px solid #30363d;
         border-bottom: 0;
         cursor: default;
         touch-action: manipulation;
       }
-      #audio-sheet-close {
-        width: 100%;
+      #audio-sheet-close, #audio-sheet-toggle {
+        flex: 1;
+        min-width: 0;
         min-height: 44px;
         border-radius: 8px;
         font-size: .93rem;
         font-weight: 800;
       }
+      #audio-sheet-toggle {
+        background: #161b22;
+        border: 1px solid #484f58;
+        color: #c9d1d9;
+        font-family: inherit;
+        touch-action: none;
+      }
+      #audio-sheet-toggle::before { margin-right: 6px; }
+      #audio-sheet.minimized {
+        height: auto;
+        bottom: calc(52px + env(safe-area-inset-bottom));
+        left: 8px;
+        right: 8px;
+        border: 1px solid #484f58;
+        border-radius: 12px;
+      }
+      #audio-sheet.minimized #audio-sheet-body { display: none; }
+      #audio-sheet.minimized #audio-sheet-bar { padding: 3px; border: 0; }
+      #audio-sheet.minimized #audio-sheet-close { flex: 0 0 auto; }
+      #audio-sheet.minimized #audio-sheet-toggle {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+      body:has(#sidebar:not(.panel-folded)) #audio-sheet.minimized { visibility: hidden; pointer-events: none; }
+      body:has(#audio-sheet.minimized) #sidebar.panel-folded ~ #map :is(.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right) { bottom: 54px; }
+      @media (prefers-reduced-motion: reduce) { #audio-sheet { transition: none; } }
       #audio-sheet-body {
         padding: 14px;
         overflow-wrap: anywhere;
@@ -1503,14 +1549,14 @@
 </div>
 
 <!-- SIDEBAR -->
-<aside id="sidebar">
+<aside id="sidebar" class="panel-folded">
   <!-- MOBILE NAV: solo visible en móvil -->
   <div id="mobile-nav">
+    <button id="mobile-panel-close" class="mobile-sheet-btn" type="button" aria-expanded="false" aria-controls="mob-search-inp mobile-filters-btn mobile-list-btn mobile-capture-btn archive-about">Abrir panel</button>
     <input id="mob-search-inp" type="search" placeholder="Buscar" aria-label="Buscar voces o lugares" enterkeyhint="search" autocomplete="off" />
     <button id="mobile-filters-btn" class="mobile-sheet-btn" type="button" aria-controls="mobile-filter-panel" aria-expanded="false">Filtros</button>
     <button id="mobile-list-btn" class="mobile-sheet-btn" type="button" aria-controls="point-list" aria-expanded="false">Lista</button>
     <a id="mobile-capture-btn" class="mobile-sheet-btn primary" href="captura.html">Aportar</a>
-    <button id="mobile-panel-close" class="mobile-sheet-btn" type="button">↑ Volver al mapa</button>
   </div>
   <div id="mobile-filter-panel" aria-label="Filtros móviles">
     <div class="mobile-filter-section">
@@ -1699,6 +1745,7 @@
 <div id="audio-sheet" role="dialog" aria-modal="true" aria-label="Ficha sonora" aria-hidden="true">
   <div id="audio-sheet-body"></div>
   <div id="audio-sheet-bar">
+    <button id="audio-sheet-toggle" type="button" aria-expanded="true" aria-controls="audio-sheet-body">Minimizar</button>
     <button id="audio-sheet-close" type="button">← Volver al mapa</button>
   </div>
 </div>
@@ -1715,7 +1762,7 @@
 (function () {
   var MAPLIBRE_CSS = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';
   var MAPLIBRE_JS = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js';
-  var MAP_CORE_JS = 'map-core.js?v=navegacion-movil-1';
+  var MAP_CORE_JS = 'map-core.js?v=panel-movil-2';
   var mapAssetsPromise = null;
   var mapCorePromise = null;
   var mapInitPromise = null;
@@ -1774,7 +1821,8 @@
       url.searchParams.delete('id');
       if (prev.name === 'map' && location.search !== url.search) record('replaceState',prev,url);
       if (next.name === 'detail') url.searchParams.set('id',next.id);
-      record(prev.name === 'map' ? 'pushState' : 'replaceState',next,url);
+      var openingTools = prev.minimized && next.name === 'tools';
+      record(prev.name === 'map' || openingTools ? 'pushState' : 'replaceState',next,url);
     },
     back:function() {
       if (mobile.matches && view() && !['cover','menu','map'].includes(view().name)) history.back();

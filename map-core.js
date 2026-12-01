@@ -3141,10 +3141,44 @@ function setMobileSheetState(state, options) {
   document.getElementById('mobile-list-btn').setAttribute('aria-expanded',String(state === 'mid'));
 }
 
+function setMobilePanelFolded(folded) {
+  document.getElementById('sidebar').classList.toggle('panel-folded',folded);
+  var button = document.getElementById('mobile-panel-close');
+  button.setAttribute('aria-expanded',String(!folded));
+  button.textContent = folded ? 'Abrir panel' : 'Minimizar panel';
+}
+
+// El gesto pertenece al botón. El resto de la ficha y de la lista conserva su desplazamiento.
+function bindPanelHandle(button, toggle) {
+  var start = null;
+  var dragged = false;
+  button.addEventListener('pointerdown',function(event) {
+    if (!event.isPrimary || event.button !== 0) return;
+    start = {id:event.pointerId,x:event.clientX,y:event.clientY};
+    dragged = false;
+    button.setPointerCapture(event.pointerId);
+  });
+  button.addEventListener('pointercancel',function() { start = null; });
+  button.addEventListener('pointerup',function(event) {
+    if (!start || start.id !== event.pointerId) return;
+    var dy = event.clientY - start.y;
+    var dx = event.clientX - start.x;
+    start = null;
+    dragged = Math.max(Math.abs(dx),Math.abs(dy)) >= 24;
+    if (dragged && Math.abs(dy) > Math.abs(dx) &&
+        (dy > 0) === (button.getAttribute('aria-expanded') === 'true')) toggle();
+  });
+  button.addEventListener('click',function(event) {
+    if (!dragged || event.detail === 0) toggle();
+    dragged = false;
+  });
+}
+
 function openMobilePanel(name) {
   if (!isMobileViewport()) return;
-  var filters = name === 'filters';
-  setMobileSheetState(filters ? 'expanded' : 'mid',{filters:filters});
+  setMobilePanelFolded(false);
+  setMobileSheetState(name === 'filters' ? 'expanded' : name === 'list' ? 'mid' : 'collapsed',
+    {filters:name === 'filters'});
   window.mapMobileNavigation.panel({name:name});
   document.getElementById('sidebar').scrollIntoView({block:'start'});
 }
@@ -3504,7 +3538,11 @@ searchClear.addEventListener('click', function() {
   mobInp.addEventListener('focus', function() {
     openMobilePanel('list');
   });
-  document.getElementById('mobile-panel-close').addEventListener('click',window.mapMobileNavigation.back);
+  var panelHandle = document.getElementById('mobile-panel-close');
+  bindPanelHandle(panelHandle,function() {
+    if (panelHandle.getAttribute('aria-expanded') === 'false') openMobilePanel('tools');
+    else window.mapMobileNavigation.back();
+  });
 
   mobInp.addEventListener('input', function () {
     searchQuery = this.value.trim();
@@ -3994,11 +4032,12 @@ map.on('load', function() {
             map.jumpTo({center:p.coords,zoom:Math.max(map.getZoom(),11)});
           }
           flyToPoint(p,{mapTap:true});
+          if (savedDetail && savedDetail.minimized) resizeMobileAudioSheet(true);
         }, 900);
       });
     } else if (isMobileViewport() && history.state && history.state.puntoCeroView) {
       var savedView = history.state.puntoCeroView;
-      if (['list','filters','group'].includes(savedView.name)) {
+      if (['tools','list','filters','group'].includes(savedView.name)) {
         initialApprovedLoad.then(function() {
           if (history.state?.puntoCeroView?.name === savedView.name) window.restoreMobileMapView(savedView);
         });
@@ -4225,12 +4264,41 @@ function setSheetBackground(inert) {
   document.getElementById('sidebar').inert = inert;
 }
 
+function setAudioSheetMinimized(minimized) {
+  var sheet = bottomSheet.sheet;
+  var toggle = document.getElementById('audio-sheet-toggle');
+  var group = sheet.classList.contains('sound-group-sheet');
+  var heading = bottomSheet.body.querySelector(group ? '.sound-group h2' : '.mobile-sheet-title');
+  sheet.classList.toggle('minimized',minimized);
+  sheet.setAttribute('role',minimized ? 'region' : 'dialog');
+  if (minimized) sheet.removeAttribute('aria-modal');
+  else sheet.setAttribute('aria-modal','true');
+  sheet.setAttribute('aria-label',group ? 'Grupo de audios' : 'Ficha sonora');
+  toggle.setAttribute('aria-expanded',String(!minimized));
+  toggle.textContent = minimized ? (group ? 'Abrir grupo' : 'Abrir ficha') + ' · ' + heading.textContent : 'Minimizar';
+  bottomSheet.close.textContent = minimized ? 'Cerrar' : '← Volver al mapa';
+  setSheetBackground(!minimized);
+}
+
+function restoreReturnCamera() {
+  if (!mobileReturnCamera) return;
+  map.stop().jumpTo(mobileReturnCamera);
+  mobileReturnCamera = null;
+}
+
+function resizeMobileAudioSheet(minimized) {
+  if (minimized) restoreReturnCamera();
+  setAudioSheetMinimized(minimized);
+  var view = history.state && history.state.puntoCeroView;
+  if (view) window.mapMobileNavigation.panel(Object.assign({},view,{minimized:minimized,returnCamera:mobileReturnCamera}));
+  document.getElementById('audio-sheet-toggle').focus({preventScroll:true});
+}
+
 function closeMobilePointDetails(options) {
   var sheet = bottomSheet.sheet || document.getElementById('audio-sheet');
   var sheetBody = bottomSheet.body || document.getElementById('audio-sheet-body');
   if (sheet) {
-    sheet.classList.remove('open');
-    sheet.classList.remove('sound-group-sheet');
+    sheet.classList.remove('open','minimized','sound-group-sheet');
     sheet.setAttribute('aria-hidden', 'true');
   }
   if (sheetBody) {
@@ -4241,10 +4309,7 @@ function closeMobilePointDetails(options) {
   if (bottomSheet.state === 'open') setSheetBackground(false);
   bottomSheet.state = 'closed';
   clearMobilePointCard();
-  if (mobileReturnCamera) {
-    map.stop().jumpTo(mobileReturnCamera);
-    mobileReturnCamera = null;
-  }
+  restoreReturnCamera();
   if (!(options && options.keepActive)) activePointId = null;
 }
 
@@ -4262,6 +4327,7 @@ function openMobilePointDetails(p) {
   bottomSheet.body = bottomSheet.body || document.getElementById('audio-sheet-body');
   var sheetBody = bottomSheet.body || document.getElementById('audio-sheet-body');
   if (!bottomSheet.sheet || !sheetBody) return;
+  sheetBody.querySelectorAll('audio').forEach(function(audio) { audio.pause(); });
   bottomSheet.sheet.classList.remove('sound-group-sheet');
   sheetBody.innerHTML = buildMobileSheetHTML(p);
   bindAudioAnalytics(sheetBody, p);
@@ -4269,7 +4335,8 @@ function openMobilePointDetails(p) {
   bottomSheet.sheet.classList.add('open');
   bottomSheet.sheet.setAttribute('aria-hidden', 'false');
   bottomSheet.state = 'open';
-  setSheetBackground(true);
+  setMobilePanelFolded(true);
+  setAudioSheetMinimized(false);
   sheetBody.scrollTop = 0;
   clearMobilePointCard();
   window.mapMobileNavigation.panel({name:'detail',id:String(p.id),returnCamera:mobileReturnCamera,
@@ -4342,6 +4409,10 @@ function initMobileAudioSheet() {
   bottomSheet.close = document.getElementById('audio-sheet-close');
   if (!bottomSheet.sheet || !bottomSheet.body || !bottomSheet.close) return;
 
+  var handle = document.getElementById('audio-sheet-toggle');
+  bindPanelHandle(handle,function() {
+    resizeMobileAudioSheet(!bottomSheet.sheet.classList.contains('minimized'));
+  });
   bottomSheet.close.addEventListener('click', function(e) {
     e.preventDefault();
     e.stopPropagation();
@@ -4431,7 +4502,8 @@ function openSoundGroup(points, coordinates) {
     sheet.classList.add('open', 'sound-group-sheet');
     sheet.setAttribute('aria-hidden', 'false');
     bottomSheet.state = 'open';
-    setSheetBackground(true);
+    setMobilePanelFolded(true);
+    setAudioSheetMinimized(false);
     body.scrollTop = 0;
     setMobileSheetState('collapsed');
     window.mapMobileNavigation.panel({name:'group',ids:soundGroupContext.ids,coordinates:coordinates});
@@ -4522,9 +4594,24 @@ function flyToPoint(p, options) {
 window.restoreMobileMapView = function(state) {
   soundGroupRequest++;
   if (state.name !== 'help') closeOnboarding(true);
+  var docked = bottomSheet.sheet && bottomSheet.sheet.classList.contains('minimized');
+  var tools = ['tools','list','filters'].includes(state.name);
+  if (docked && tools) { openMobilePanel(state.name); return; }
+  var fromPanel = document.getElementById('sidebar').contains(document.activeElement);
+  setMobilePanelFolded(true);
+  if (docked && state.minimized && (
+    (state.name === 'detail' && String(activePointId) === state.id) ||
+    (state.name === 'group' && bottomSheet.sheet.classList.contains('sound-group-sheet') &&
+      soundGroupContext && state.ids.join() === soundGroupContext.ids.join())
+  )) {
+    setMobileSheetState('collapsed');
+    window.scrollTo(0,0);
+    document.getElementById('audio-sheet-toggle').focus({preventScroll:true});
+    return;
+  }
   closeMobilePointDetails();
   window.scrollTo(0,0);
-  if (state.name === 'list' || state.name === 'filters') openMobilePanel(state.name);
+  if (tools) openMobilePanel(state.name);
   else if (state.name === 'help') openOnboarding();
   else if (state.name === 'detail') {
     var point = SOUND_POINTS.find(function(p){ return String(p.id) === state.id; });
@@ -4532,10 +4619,18 @@ window.restoreMobileMapView = function(state) {
     mobileReturnCamera = state.returnCamera || null;
     if (point) flyToPoint(point,{mapTap:true});
   } else if (state.name === 'group') {
-    openSoundGroup(getFilteredPoints().filter(function(p){return state.ids.includes(String(p.id));}),state.coordinates);
+    var points = getFilteredPoints().filter(function(p){return state.ids.includes(String(p.id));});
+    if (!points.length) { window.mapMobileNavigation.back(); return; }
+    openSoundGroup(points,state.coordinates);
   } else {
     soundGroupContext = null;
-    if (state.name === 'map') map.getCanvas().focus({preventScroll:true});
+    if (state.name === 'map') {
+      var target = fromPanel ? document.getElementById('mobile-panel-close') : map.getCanvas();
+      target.focus({preventScroll:true});
+    }
+  }
+  if (state.minimized && bottomSheet.state === 'open') {
+    resizeMobileAudioSheet(true);
   }
 };
 
